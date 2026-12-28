@@ -1,0 +1,72 @@
+name: Verify status PR
+
+on:
+  push:
+    branches: [main]       # main への push のたびに、stale な verify を調べる
+  workflow_dispatch:       # 手動実行も可
+
+concurrency:
+  group: verify-status-pr
+  cancel-in-progress: true
+
+env:
+  BRANCH: verify-status                  # verify/status.json の更新を載せるブランチ
+  TITLE: 'chore: update verify status'   # コミットメッセージと PR タイトル
+
+jobs:
+  pull-request:
+    # main の内容で hash を計算するので、main 以外では動かさない
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # 更新用ブランチの push・削除
+      pull-requests: write   # PR の作成・更新
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # stale な verify を本文用に書き出し、その verify だけ更新（未登録は対象外）
+      - name: Mark stale verify files
+        env:
+          TZ: Asia/Tokyo   # verified_at を手元と同じ +09:00 で記録する
+        run: |
+          uv run scripts/verify.py stale > "$RUNNER_TEMP/stale.md"
+          uv run scripts/verify.py mark --stale
+
+      # PR を作成（開いていれば更新）
+      - name: Create or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- verify/status.json; then
+            # stale がない: 前回のブランチが残っていれば消す（開いている PR も閉じる）
+            if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+              git push origin --delete "$BRANCH"
+            fi
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git commit -m "$TITLE" -- verify/status.json
+          git push --force origin "$BRANCH"
+
+          {
+            cat "$RUNNER_TEMP/stale.md"
+            echo
+            echo "main に push があるたびに、GitHub Actions がこの PR を作り直します。"
+          } > "$RUNNER_TEMP/body.md"
+
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -F body=@"$RUNNER_TEMP/body.md" --silent
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi

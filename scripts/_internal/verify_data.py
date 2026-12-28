@@ -5,6 +5,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TextIO
 
 from bundle_header import bundle_header_to_string
 from .project_paths import INCLUDE_ROOT, JUDGES_PATH, ROOT, STATUS_PATH, VERIFY_ROOT
@@ -100,3 +101,20 @@ def unverified_files(status: dict) -> list[str]:
         if key not in status:
             files.append(key)
     return files
+
+
+def report_verify_status(status: dict, file: TextIO) -> list[tuple[str, str]]:
+    """Print stale and unregistered verify files, and return the stale entries."""
+    stale = stale_status_entries(status)
+    if stale:
+        print("[verify] stale verify detected:", file=file)
+        for key, verified_at in stale:
+            suffix = f" (last verified: {verified_at})" if verified_at else ""
+            print(f"[verify]   - {key}{suffix}", file=file)
+
+    unverified = unverified_files(status)
+    if unverified:
+        print("[verify] unverified verify detected:", file=file)
+        for key in unverified:
+            print(f"[verify]   - {key}", file=file)
+    return stale

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ from _internal.verify_data import (
     parse_judge_dir,
     save_status,
     slugify_title,
+    stale_status_entries,
     to_status_key,
 )
 
@@ -62,11 +64,13 @@ def cmd_add(args: argparse.Namespace) -> int:
 
 def cmd_mark(args: argparse.Namespace) -> int:
     status = load_status()
-    files = discover_verify_files() if args.all else _resolve_verify_args(list(args.verify_files))
-
-    if not files:
-        print("No verify files specified. Use --all or pass file paths.", file=sys.stderr)
-        return 1
+    if args.stale:
+        files = [ROOT / key for key, _ in stale_status_entries(status)]
+    else:
+        files = discover_verify_files() if args.all else _resolve_verify_args(list(args.verify_files))
+        if not files:
+            print("No verify files specified. Use --all, --stale, or pass file paths.", file=sys.stderr)
+            return 1
 
     judge_url = getattr(args, "judge_url", None)
     now = current_timestamp()
@@ -95,6 +99,21 @@ def cmd_mark(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_stale(args: argparse.Namespace) -> int:
+    """Print the stale verify files as a Markdown checklist (used as the body of the verify status PR)."""
+    status = load_status()
+    mkdocs_config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    site_url = re.search(r"^site_url:\s*(\S+)", mkdocs_config, re.MULTILINE).group(1).rstrip("/")
+    for key, _ in stale_status_entries(status):
+        entry = status[key]
+        title = entry.get("title", derive_title(Path(key)))
+        judge_url = entry.get("judge_url", "")
+        problem = f"[{title}]({judge_url})" if judge_url else title
+        page = f"{site_url}/{key.removesuffix('.cpp')}/"
+        print(f"- [ ] {problem} ([code]({page})) `{key}`")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Manage verify status")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -106,8 +125,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_mark = sub.add_parser("mark", help="mark verify code as verified")
     p_mark.add_argument("verify_files", nargs="*", type=Path, help="verify files to mark")
-    p_mark.add_argument("--all", action="store_true", help="mark all verify files")
+    target = p_mark.add_mutually_exclusive_group()
+    target.add_argument("--all", action="store_true", help="mark all verify files")
+    target.add_argument("--stale", action="store_true", help="mark only the registered verify files whose hash changed")
     p_mark.add_argument("--judge-url", type=str, help="URL of the judge problem")
+
+    sub.add_parser("stale", help="list stale verify code as a Markdown checklist")
     return parser
 
 
@@ -118,6 +141,8 @@ def main() -> int:
         return cmd_add(args)
     elif args.command == "mark":
         return cmd_mark(args)
+    elif args.command == "stale":
+        return cmd_stale(args)
     return 1
 
 

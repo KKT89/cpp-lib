@@ -15,7 +15,11 @@ struct dynamic_modint {
     static u64 get_mod() { return mod; }
 
     dynamic_modint() : x(0) {}
-    dynamic_modint(long long y) : x(y % (long long)mod + (y < 0 ? mod : 0)) {}
+    dynamic_modint(long long y) {
+        long long z = y % (long long)mod;
+        if (z < 0) z += (long long)mod;
+        x = (u64)z;
+    }
 
     u64 val() const { return x; }
 

@@ -15,9 +15,11 @@ $ uv run mkdocs serve
 
 ### 開発用スクリプト
 
-提出用コードの生成・検証状況の管理は [`scripts/README.md`](scripts/README.md) を参照してください。
+規約の検査・提出用コードの生成・検証状況の管理は [`scripts/README.md`](scripts/README.md) を参照してください。
 
 ## ライブラリ使用方法
+
+C++20 以降を対象にしています。
 
 ### CMakeLists を使用する場合
 
@@ -32,6 +34,13 @@ target_include_directories(cpplib INTERFACE
 add_executable(main main.cpp)
 target_link_libraries(main PRIVATE cpplib)
 ```
+
+## ライブラリの追加・編集
+
+規約は [`AGENTS.md`](AGENTS.md) にあります。
+
+- 規約の検査: `uv run scripts/check.py`
+- Claude Code の skill: `/new-lib <category>/<name>`（追加）、`/align <category>/<name>`（既存の書き方に揃える）
 
 ## Verify
 
@@ -49,7 +58,9 @@ uv run scripts/verify.py add main.cpp \
 
 ### 検証
 
-ライブラリ変更後、ジャッジで再度 AC を確認したら次のスクリプトを実行します。
+main に push すると、stale な verify があるときは GitHub Actions が `verify/status.json` を更新する PR を作ります。AC を確認したらマージします。PR の作成には、リポジトリ設定の「Allow GitHub Actions to create and approve pull requests」が必要です。
+
+手元で記録する場合は、次のスクリプトを実行します。
 
 ```shell
 uv run scripts/verify.py mark --all
