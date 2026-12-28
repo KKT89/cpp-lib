@@ -1,0 +1,67 @@
+name: Mark verify
+
+on:
+  workflow_dispatch:       # ジャッジで AC を確認した後に手動で実行する
+    inputs:
+      files:
+        description: '更新する verify ファイル（空白区切り）。空なら hash が変わったものすべて'
+        required: false
+        default: ''
+
+concurrency:
+  group: verify-mark
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    # main の内容で AC を確認した前提なので、main 以外では動かさない
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # verify/status.json のコミットを push
+      actions: write    # Deploy MkDocs を起動
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # hash と検証日時を更新
+      - name: Mark verify files
+        env:
+          FILES: ${{ inputs.files }}
+          TZ: Asia/Tokyo   # verified_at を手元と同じ +09:00 で記録する
+        run: |
+          set -o pipefail
+          # shellcheck disable=SC2086
+          uv run scripts/verify.py mark ${FILES:---all} | tee "$RUNNER_TEMP/mark.log"
+          {
+            echo '```'
+            cat "$RUNNER_TEMP/mark.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push
+        id: commit
+        run: |
+          if git diff --quiet -- verify/status.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verify/status.json
+          git commit -m "chore: update verify status"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN による push では Deploy MkDocs が起動しないため、明示的に起動する
+      - name: Redeploy docs
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-docs.yml --ref main

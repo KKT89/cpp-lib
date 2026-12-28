@@ -54,3 +54,5 @@ uv run scripts/verify.py add main.cpp \
 ```shell
 uv run scripts/verify.py mark --all
 ```
+
+手元で実行する代わりに、GitHub の Actions タブで `Mark verify` を実行してもかまいません（`gh workflow run verify-mark.yml` でも同じです）。ワークフローが同じ更新を `chore: update verify status` として main にコミットし、ドキュメントを再デプロイします。実行後は `git pull` で取り込みます。
