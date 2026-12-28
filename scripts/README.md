@@ -28,6 +28,12 @@ uv run scripts/verify.py mark verify/library_checker/lowest_common_ancestor.cpp
 uv run scripts/verify.py mark --all
 ```
 
+再提出が必要な Verify を Markdown のチェックリストで出力（Actions が作る PR の本文に使います）：
+
+```shell
+uv run scripts/verify.py stale
+```
+
 ## 内部処理
 
 - `mkdocs_hooks.py`

@@ -60,10 +60,12 @@ uv run scripts/verify.py add main.cpp \
 
 ### 検証
 
-ライブラリ変更後、ジャッジで再度 AC を確認したら次のスクリプトを実行します。
+ライブラリを変更して main に push すると、stale になった verify があるとき、GitHub Actions が `verify/status.json` を更新する PR（`chore: update verify status`）を作ります。PR に並ぶ問題へ再提出し、AC を確認したらマージします。main に push があるたびに、Actions はこの PR を作り直します。
+
+Actions が PR を作れるように、リポジトリの Settings → Actions → General → Workflow permissions で「Allow GitHub Actions to create and approve pull requests」を有効にしておきます。
+
+PR を使わずに手元で記録するときは、AC を確認したあとに次のスクリプトを実行します。
 
 ```shell
 uv run scripts/verify.py mark --all
 ```
-
-手元で実行する代わりに、GitHub の Actions タブで `Mark verify` を実行してもかまいません（`gh workflow run verify-mark.yml` でも同じです）。ワークフローが同じ更新を `chore: update verify status` として main にコミットし、ドキュメントを再デプロイします。実行後は `git pull` で取り込みます。
