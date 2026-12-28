@@ -4,6 +4,8 @@
 
 ドキュメントの閲覧には `uv run mkdocs serve` を使います。
 
+- `check.py`
+  規約のうち機械的に判定できるものを検査し、stale / 未登録の Verify を一覧で出します。検査項目は `uv run scripts/check.py --help` で確認できます。コンパイラ（既定は `g++`、環境変数 `CXX` で変更）と `clang-format` を使います。
 - `verify.py`
   Verify コードを登録し、AC 後に検証状況を更新します。
 - `combine.py`
