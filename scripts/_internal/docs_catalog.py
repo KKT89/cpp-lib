@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import posixpath
 from collections import defaultdict
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 
 from .docs_common import read_meta, read_title, write_if_changed
 from .project_paths import DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT

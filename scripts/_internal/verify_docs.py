@@ -57,7 +57,6 @@ def generate_verify_pages(
     generator_name: str = "scripts/mkdocs_hooks.py",
 ) -> None:
     for key, entry in status.items():
-        verify_path = Path(key)
         out_path = DOCSRC / "verify" / _verify_doc_path(key)
         title = _entry_title(key, entry)
         judge_url = entry.get("judge_url", "")
