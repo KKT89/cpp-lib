@@ -1,10 +1,7 @@
-#!/usr/bin/env python3
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 import re
-import sys
 
 
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*$')
@@ -73,7 +70,7 @@ def bundle_file(
     out_lines.append(f"// ---- end: {rel}")
 
 
-def _bundle_to_string(
+def bundle_header_to_string(
     input_path: Path,
     include_dirs: list[Path] | None = None,
     project_root: Path | None = None,
@@ -107,9 +104,6 @@ def _bundle_to_string(
     return "\n".join(out_lines).rstrip() + "\n"
 
 
-bundle_header_to_string = _bundle_to_string
-
-
 def bundle_header(
     input_path: Path,
     output_path: Path,
@@ -117,7 +111,7 @@ def bundle_header(
     project_root: Path | None = None,
     keep_system_includes: bool = False,
 ) -> None:
-    out_text = _bundle_to_string(
+    out_text = bundle_header_to_string(
         input_path,
         include_dirs,
         project_root,
@@ -131,39 +125,3 @@ def bundle_header(
         if current == out_text:
             return
     output_path.write_text(out_text, encoding="utf-8")
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Bundle C++ header by inlining local includes.")
-    parser.add_argument("input", type=Path, help="entry header path")
-    parser.add_argument("output", type=Path, help="output bundled header path")
-    parser.add_argument(
-        "--include-dir",
-        action="append",
-        type=Path,
-        default=[],
-        help="additional include directories (repeatable)",
-    )
-    parser.add_argument(
-        "--keep-system-includes",
-        action="store_true",
-        help="keep system includes from expanded local headers",
-    )
-    args = parser.parse_args()
-
-    include_dirs = [d.resolve() for d in args.include_dir]
-    try:
-        bundle_header(
-            args.input,
-            args.output,
-            include_dirs,
-            keep_system_includes=args.keep_system_includes,
-        )
-    except FileNotFoundError:
-        print(f"input not found: {args.input}", file=sys.stderr)
-        return 1
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
