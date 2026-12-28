@@ -142,6 +142,7 @@ T ans = ex.query();   // 答えを取得
 ## コミット
 
 - 変更を終えて `uv run scripts/check.py` が通ったら、変更の要約、stale になる verify、メッセージ案を示し、ユーザーの承認を得てからコミットする。Claude Code では `git commit` 実行時の確認ダイアログが承認にあたる。
+- Claude Code では、`git commit` の直前にフック（`.claude/hooks/check_before_commit.py`）が `check.py` を実行し、通らなければコミットを止める。
 - push は、ユーザーに頼まれたときだけ行う。
 - 1 コミット 1 目的にする。hpp と、対になる md の変更は同じコミットに入れる。
 - メッセージは英語で `<type>(<scope>): <summary>` の 1 行にする（例: `feat(segtree): add max_right and min_left`）。理由が 1 行で伝わらない修正だけ本文を付ける。
