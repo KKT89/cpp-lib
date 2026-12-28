@@ -20,7 +20,6 @@ from _internal.docs_catalog import (  # noqa: E402
     generate_note_index,
     scan_library_docs,
     scan_note_docs,
-    strip_managed_library_sections,
 )
 from _internal.project_paths import BUNDLE_ROOT, INCLUDE_ROOT, ROOT, VERIFY_ROOT  # noqa: E402
 from _internal.verify_data import load_status, stale_status_entries, unverified_files  # noqa: E402
@@ -84,13 +83,7 @@ def _bundle_generated_sources() -> None:
         )
 
 
-def _report_verify_status(status: dict) -> None:
-    stale = stale_status_entries(status)
-    unverified = unverified_files(status)
-
-    if not stale and not unverified:
-        return
-
+def _report_verify_status(stale: list[tuple[str, str]], unverified: list[str]) -> None:
     if stale:
         print("[verify] stale verify detected:", file=sys.stderr)
         for key, verified_at in stale:
@@ -113,13 +106,14 @@ def on_pre_build(config):
     _refresh_doc_state()
     status = load_status()
     _refresh_nav(config, status)
-    _report_verify_status(status)
+    stale = stale_status_entries(status)
+    _report_verify_status(stale, unverified_files(status))
 
     generate_library_index(STATE.library_groups)
     generate_note_index(STATE.note_entries)
     _bundle_generated_sources()
     generate_verify_pages(status, STATE.library_titles, STATE.parent_of)
-    generate_verify_index(status)
+    generate_verify_index(status, {key for key, _ in stale})
     STATE.verify_map = build_verify_map(status, STATE.parent_of)
 
 
@@ -132,7 +126,6 @@ def on_page_markdown(markdown, page, config, files):
     if not (INCLUDE_ROOT / lib_header).exists():
         return markdown
 
-    body = strip_managed_library_sections(markdown, lib_header)
     parent_hpp = STATE.parent_of.get(lib_header)
     if parent_hpp:
         parent_title = STATE.library_titles.get(parent_hpp, parent_hpp)
@@ -144,4 +137,4 @@ def on_page_markdown(markdown, page, config, files):
             STATE.verify_map.get(lib_header, []),
             STATE.sub_library_map.get(lib_header, []),
         )
-    return body.rstrip() + "\n\n" + sections + "\n"
+    return markdown.rstrip() + "\n\n" + sections + "\n"
