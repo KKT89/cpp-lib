@@ -44,7 +44,8 @@ u64 pollard_rho(u64 n) {
         u64 r = 1, q = 1, g = 1, x = 0, ys = 0;
         constexpr u64 batch = 128;
 
-        auto f = [&](u64 v) { return (mod_mul(v, v, n) + c) % n; };
+        // n >= 2^63 では (v^2 mod n) + c が 64bit を超えうるため、128bit で計算する。
+        auto f = [&](u64 v) { return (u64)(((u128)v * v + c) % n); };
 
         while (g == 1) {
             x = y;
