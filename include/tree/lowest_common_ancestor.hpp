@@ -97,13 +97,13 @@ struct LowestCommonAncestor {
             x = v;
         } else {
             mask = msb_minus_1_mask(ascendant[v] & (j - 1));
-            x = head[(idx[v] & ~mask | (mask + 1)) - 1];
+            x = head[((idx[v] & ~mask) | (mask + 1)) - 1];
         }
         if (j == hIu) {
             y = u;
         } else {
             mask = msb_minus_1_mask(ascendant[u] & (j - 1));
-            y = head[(idx[u] & ~mask | (mask + 1)) - 1];
+            y = head[((idx[u] & ~mask) | (mask + 1)) - 1];
         }
         return idx[x] < idx[y] ? x : y;
     }
