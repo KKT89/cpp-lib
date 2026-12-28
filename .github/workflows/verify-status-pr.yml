@@ -31,13 +31,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      # stale な verify を PR 本文用に書き出してから、hash と検証日時を更新
+      # stale な verify を PR 本文用に書き出してから、その verify だけ hash と検証日時を更新
+      # （未登録の verify は対象にしない。登録は verify.py add で人が行う）
       - name: Mark stale verify files
         env:
           TZ: Asia/Tokyo   # verified_at を手元と同じ +09:00 で記録する
         run: |
           uv run scripts/verify.py stale > "$RUNNER_TEMP/stale.md"
-          uv run scripts/verify.py mark --all
+          uv run scripts/verify.py mark --stale
 
       # マージ = 「ジャッジで AC を確認した」という記録になる PR を用意
       - name: Create or update the pull request

@@ -26,7 +26,10 @@ uv run scripts/verify.py add main.cpp \
 ```shell
 uv run scripts/verify.py mark verify/library_checker/lowest_common_ancestor.cpp
 uv run scripts/verify.py mark --all
+uv run scripts/verify.py mark --stale
 ```
+
+`--all` は未登録のファイルも登録します。`--stale` は、登録済みで hash が変わったものだけを更新します。
 
 再提出が必要な Verify を Markdown のチェックリストで出力（Actions が作る PR の本文に使います）：
 

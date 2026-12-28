@@ -64,11 +64,13 @@ def cmd_add(args: argparse.Namespace) -> int:
 
 def cmd_mark(args: argparse.Namespace) -> int:
     status = load_status()
-    files = discover_verify_files() if args.all else _resolve_verify_args(list(args.verify_files))
-
-    if not files:
-        print("No verify files specified. Use --all or pass file paths.", file=sys.stderr)
-        return 1
+    if args.stale:
+        files = [ROOT / key for key, _ in stale_status_entries(status)]
+    else:
+        files = discover_verify_files() if args.all else _resolve_verify_args(list(args.verify_files))
+        if not files:
+            print("No verify files specified. Use --all, --stale, or pass file paths.", file=sys.stderr)
+            return 1
 
     judge_url = getattr(args, "judge_url", None)
     now = current_timestamp()
@@ -123,7 +125,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_mark = sub.add_parser("mark", help="mark verify code as verified")
     p_mark.add_argument("verify_files", nargs="*", type=Path, help="verify files to mark")
-    p_mark.add_argument("--all", action="store_true", help="mark all verify files")
+    target = p_mark.add_mutually_exclusive_group()
+    target.add_argument("--all", action="store_true", help="mark all verify files")
+    target.add_argument("--stale", action="store_true", help="mark only the registered verify files whose hash changed")
     p_mark.add_argument("--judge-url", type=str, help="URL of the judge problem")
 
     sub.add_parser("stale", help="list stale verify code as a Markdown checklist")
