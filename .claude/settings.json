@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run scripts/check.py *)",
+      "Bash(git add *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Edit(/verify/**)"
+    ],
+    "deny": [
+      "Edit(/bundled/**)",
+      "Edit(/site/**)",
+      "Edit(/docsrc/verify/**)",
+      "Edit(/docsrc/library/index.md)",
+      "Edit(/docsrc/note/index.md)"
+    ]
+  }
+}
