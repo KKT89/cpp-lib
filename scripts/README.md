@@ -5,7 +5,7 @@
 ドキュメントの閲覧には `uv run mkdocs serve` を使います。
 
 - `check.py`
-  規約のうち機械的に判定できるものを検査し、stale / 未登録の Verify を一覧で出します。検査項目は `uv run scripts/check.py --help` で確認できます。コンパイラ（既定は `g++`、環境変数 `CXX` で変更）と `clang-format` を使います。
+  規約のうち機械的に判定できるものを検査し、stale / 未登録の Verify を一覧で出します。`g++`（`CXX` で変更可）と `clang-format` が必要です。
 - `verify.py`
   Verify コードを登録し、AC 後に検証状況を更新します。
 - `combine.py`
@@ -48,7 +48,7 @@ uv run scripts/verify.py stale
 - `_internal/verify_data.py`
   `verify/status.json` の読み書き、ハッシュ計算、judge URL 解決など Verify 系の共通処理です。
 - `bundle_header.py`
-  ローカル `#include` を展開して単一ファイルを生成します。エントリファイルの標準 `#include` は常に残し、展開先のものは `keep_system_includes` 指定時に残します。コマンドとしては `combine.py` から使います。
+  ローカル `#include` を展開して単一ファイルを生成します。エントリファイルの標準 `#include` は常に残し、展開先のものは `keep_system_includes` 指定時に残します。
 - `_internal/docs_common.py`
   タイトル読取や `write_if_changed` など、docs 系の小さい共通処理です。
 - `_internal/project_paths.py`

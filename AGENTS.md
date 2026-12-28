@@ -25,9 +25,8 @@
 uv run scripts/check.py
 ```
 
-- `check.py` は、この文書の規約のうち機械的に判定できるものを検査する（hpp と md の対応、hpp / md の書式、`.clang-format`、単体コンパイル、`mkdocs build` など。一覧は `--help`）。
-- 最後に stale / 未登録の verify を列挙する。把握用なので検査の成否には含めない。解消（再提出・登録）はユーザーが行う。
-- 実行のたびに生成物を再生成する。すべて `.gitignore` 対象なので、コミットしない。
+- `check.py` は、この文書の規約のうち機械的に判定できるものを検査する（一覧は `--help`）。
+- 最後に stale / 未登録の verify を列挙する。検査の成否には含めない。
 
 ## 手本
 
@@ -142,7 +141,6 @@ T ans = ex.query();   // 答えを取得
 ## コミット
 
 - 変更を終えて `uv run scripts/check.py` が通ったら、変更の要約、stale になる verify、メッセージ案を示し、ユーザーの承認を得てからコミットする。Claude Code では `git commit` 実行時の確認ダイアログが承認にあたる。
-- Claude Code では、`git commit` の直前にフック（`.claude/hooks/check_before_commit.py`）が `check.py` を実行し、通らなければコミットを止める。
 - push は、ユーザーに頼まれたときだけ行う。
 - 1 コミット 1 目的にする。hpp と、対になる md の変更は同じコミットに入れる。
 - メッセージは英語で `<type>(<scope>): <summary>` の 1 行にする（例: `feat(segtree): add max_right and min_left`）。理由が 1 行で伝わらない修正だけ本文を付ける。

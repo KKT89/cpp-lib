@@ -31,8 +31,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      # stale な verify を PR 本文用に書き出してから、その verify だけ hash と検証日時を更新
-      # （未登録の verify は対象にしない。登録は verify.py add で人が行う）
+      # stale な verify を本文用に書き出し、その verify だけ更新（未登録は対象外）
       - name: Mark stale verify files
         env:
           TZ: Asia/Tokyo   # verified_at を手元と同じ +09:00 で記録する
@@ -40,7 +39,7 @@ jobs:
           uv run scripts/verify.py stale > "$RUNNER_TEMP/stale.md"
           uv run scripts/verify.py mark --stale
 
-      # マージ = 「ジャッジで AC を確認した」という記録になる PR を用意
+      # PR を作成（開いていれば更新）
       - name: Create or update the pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,8 +59,6 @@ jobs:
           git push --force origin "$BRANCH"
 
           {
-            echo "ジャッジで AC を確認してからマージしてください。マージすると、次の verify を main の ${GITHUB_SHA::7} 時点のコードで検証済みとして記録します。"
-            echo
             cat "$RUNNER_TEMP/stale.md"
             echo
             echo "main に push があるたびに、GitHub Actions がこの PR を作り直します。"

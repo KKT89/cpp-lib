@@ -37,12 +37,10 @@ target_link_libraries(main PRIVATE cpplib)
 
 ## ライブラリの追加・編集
 
-規約は [`AGENTS.md`](AGENTS.md) にまとめています。
+規約は [`AGENTS.md`](AGENTS.md) にあります。
 
-1. `include/<category>/<name>.hpp` と `docsrc/library/<category>/<name>.md` を追加・編集します。Claude Code では、追加に `/new-lib <category>/<name>`、既存の書き方へ揃える作業に `/align <category>/<name>` を使えます。
-2. `uv run scripts/check.py` で規約を検査します。変更によって stale になる verify も一覧で確認できます。
-3. コミットして main に push すると、ドキュメントを再デプロイします。
-4. ジャッジで AC を確認し、次節の手順で verify を登録・更新します。
+- 規約の検査: `uv run scripts/check.py`
+- Claude Code の skill: `/new-lib <category>/<name>`（追加）、`/align <category>/<name>`（既存の書き方に揃える）
 
 ## Verify
 
@@ -60,11 +58,9 @@ uv run scripts/verify.py add main.cpp \
 
 ### 検証
 
-ライブラリを変更して main に push すると、stale になった verify があるとき、GitHub Actions が `verify/status.json` を更新する PR（`chore: update verify status`）を作ります。PR に並ぶ問題へ再提出し、AC を確認したらマージします。main に push があるたびに、Actions はこの PR を作り直します。
+main に push すると、stale な verify があるときは GitHub Actions が `verify/status.json` を更新する PR を作ります。AC を確認したらマージします。PR の作成には、リポジトリ設定の「Allow GitHub Actions to create and approve pull requests」が必要です。
 
-Actions が PR を作れるように、リポジトリの Settings → Actions → General → Workflow permissions で「Allow GitHub Actions to create and approve pull requests」を有効にしておきます。
-
-PR を使わずに手元で記録するときは、AC を確認したあとに次のスクリプトを実行します。
+手元で記録する場合は、次のスクリプトを実行します。
 
 ```shell
 uv run scripts/verify.py mark --all
