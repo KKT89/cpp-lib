@@ -21,7 +21,7 @@ using ::mod_pow;
 
 inline std::mt19937_64 rng(std::chrono::steady_clock::now().time_since_epoch().count());
 
-u64 binary_gcd(u64 a, u64 b) {
+inline u64 binary_gcd(u64 a, u64 b) {
     if (a == 0) return b;
     if (b == 0) return a;
     int shift = __builtin_ctzll(a | b);
@@ -34,7 +34,7 @@ u64 binary_gcd(u64 a, u64 b) {
     return a << shift;
 }
 
-u64 pollard_rho(u64 n) {
+inline u64 pollard_rho(u64 n) {
     if (n % 2 == 0) return 2;
     if (is_prime(n)) return n;
 
@@ -73,7 +73,7 @@ u64 pollard_rho(u64 n) {
     }
 }
 
-void prime_factor_dfs(u64 n, std::vector<u64>& res) {
+inline void prime_factor_dfs(u64 n, std::vector<u64>& res) {
     if (n == 1) return;
     if (is_prime(n)) {
         res.push_back(n);
