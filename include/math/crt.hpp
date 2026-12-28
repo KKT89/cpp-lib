@@ -6,7 +6,7 @@
 // crt(r, m): x ≡ r[i] (mod m[i]) を満たす (最小非負 x, lcm) を返す
 // 解なし → {0, 0}, 空入力 → {0, 1}
 // 制約: m[i] >= 1, 答えの lcm が long long に収まること
-std::pair<long long, long long> crt(const std::vector<long long>& r, const std::vector<long long>& m) {
+inline std::pair<long long, long long> crt(const std::vector<long long>& r, const std::vector<long long>& m) {
     assert(r.size() == m.size());
     int n = (int)r.size();
     long long r0 = 0, m0 = 1;
