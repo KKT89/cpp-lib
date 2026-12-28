@@ -15,9 +15,11 @@ $ uv run mkdocs serve
 
 ### 開発用スクリプト
 
-提出用コードの生成・検証状況の管理は [`scripts/README.md`](scripts/README.md) を参照してください。
+規約の検査・提出用コードの生成・検証状況の管理は [`scripts/README.md`](scripts/README.md) を参照してください。
 
 ## ライブラリ使用方法
+
+C++20 以降を対象にしています。
 
 ### CMakeLists を使用する場合
 
@@ -32,6 +34,15 @@ target_include_directories(cpplib INTERFACE
 add_executable(main main.cpp)
 target_link_libraries(main PRIVATE cpplib)
 ```
+
+## ライブラリの追加・編集
+
+規約は [`AGENTS.md`](AGENTS.md) にまとめています。
+
+1. `include/<category>/<name>.hpp` と `docsrc/library/<category>/<name>.md` を追加・編集します。Claude Code では、追加に `/new-lib <category>/<name>`、既存の書き方へ揃える作業に `/align <category>/<name>` を使えます。
+2. `uv run scripts/check.py` で規約を検査します。変更によって stale になる verify も一覧で確認できます。
+3. コミットして main に push すると、ドキュメントを再デプロイします。
+4. ジャッジで AC を確認し、次節の手順で verify を登録・更新します。
 
 ## Verify
 
