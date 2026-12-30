@@ -31,7 +31,11 @@
   border-radius: 0.1rem;
 }
 
-/* サブライブラリ（scripts/docs.py が付けるアイコン）: 親の下にぶら下げる */
+/* サブライブラリ（scripts/docs.py がアイコンを付けたページ）: 開いているものだけを、親の下に出す */
+.md-nav--primary .md-nav__item:has(> .md-nav__link > svg):not(.md-nav__item--active) {
+  display: none;
+}
+
 .md-nav--primary .md-nav__link > svg {
   width: 1em;
   height: 1em;

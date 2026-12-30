@@ -14,7 +14,7 @@
   margin: 0;
 }
 
-/* ライブラリごとに罫線で区切る。サブライブラリは親と同じ枠に入れる */
+/* ライブラリごとに罫線で区切る */
 .md-typeset .library-index > ul > li {
   padding: 0.55rem 0;
   border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
@@ -42,35 +42,44 @@
   text-wrap: pretty;
 }
 
-/* サブライブラリ: 親の下に字下げして並べる */
+/* サブライブラリ: 行も概要も与えず、親の概要の下に小さなリンクで並べる */
 .md-typeset .library-index ul li ul {
-  grid-column: 1 / -1;
-  margin: 0.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 0 1.2rem;
+  margin: 0.25rem 0 0;
 }
 
 .md-typeset .library-index ul li ul li {
-  padding: 0.15rem 0;
+  display: block;
+  font-size: 0.85em;
 }
 
-.md-typeset .library-index li li > p:first-child {
+.md-typeset .library-index ul li ul li a {
   position: relative;
-  padding-left: 1.5em;
+  display: block;
+  padding: 0.1rem 0 0.1rem 1.4em;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
 }
 
-.md-typeset .library-index li li > p:first-child::before {
+.md-typeset .library-index ul li ul li a:hover,
+.md-typeset .library-index ul li ul li a:focus {
+  color: var(--md-accent-fg-color);
+  text-decoration: underline;
+}
+
+.md-typeset .library-index ul li ul li a::before {
   position: absolute;
-  top: 0.3em;
-  left: 0.15em;
+  top: 0.45em;
+  left: 0.1em;
   width: 1em;
   height: 1em;
   content: "";
   background-color: var(--md-default-fg-color--lighter);
   -webkit-mask: var(--kkt-sub-icon) center / contain no-repeat;
   mask: var(--kkt-sub-icon) center / contain no-repeat;
-}
-
-.md-typeset .library-index li li > p:first-child a {
-  font-weight: 500;
 }
 
 /* lucide/corner-down-right（サイドバーのサブライブラリと同じアイコン） */
@@ -81,5 +90,9 @@
 @media screen and (max-width: 44.984375em) {
   .md-typeset .library-index ul li {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .md-typeset .library-index ul li ul {
+    grid-column: 1;
   }
 }
