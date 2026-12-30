@@ -40,6 +40,22 @@ def read_title(md_path: Path) -> str:
     return title
 
 
+def read_summary(md_path: Path) -> str:
+    """Read the summary: the paragraph that follows the first # heading, joined into one line."""
+    lines = iter(_strip_frontmatter(md_path.read_text(encoding="utf-8").splitlines()))
+    for line in lines:
+        if line.startswith("# "):
+            break
+    summary: list[str] = []
+    for line in lines:
+        text = line.strip()
+        if text.startswith(("#", "```")) or (summary and not text):
+            break
+        if text:
+            summary.append(text)
+    return " ".join(summary)
+
+
 def write_if_changed(path: Path, text: str) -> None:
     if path.exists() and path.read_text(encoding="utf-8") == text:
         return

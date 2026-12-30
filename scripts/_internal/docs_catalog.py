@@ -1,19 +1,29 @@
 from __future__ import annotations
 
 import posixpath
+import re
 from collections import defaultdict
 from pathlib import PurePosixPath
 
-from .docs_common import GENERATED_COMMENT, read_meta, read_title, write_if_changed
-from .project_paths import DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT
+from .docs_common import GENERATED_COMMENT, read_meta, read_summary, read_title, write_if_changed
+from .project_paths import DOCSRC, DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT
 
 type DocEntry = tuple[str, str]
 type GroupedDocEntries = list[tuple[str, list[DocEntry]]]
 type SubLibEntry = tuple[str, str, str]  # (title, doc_path, sub_hpp)
 
+SUB_LIBRARY_ICON = "lucide/corner-down-right"  # the sidebar shows it before the title of a sub-library
+
+# A code span or a formula (kept as it is), or a link (replaced by its text).
+_SUMMARY_INLINE_RE = re.compile(r"(`[^`]*`|\$[^$]*\$)|\[((?:`[^`]*`|[^\]])*)\]\([^)]*\)")
+
 
 def _doc_path_from_header(lib_header: str) -> str:
     return f"library/{PurePosixPath(lib_header).with_suffix('.md').as_posix()}"
+
+
+def _header_from_doc_path(doc_path: str) -> str:
+    return PurePosixPath(doc_path.removeprefix("library/")).with_suffix(".hpp").as_posix()
 
 
 def _relative_doc_link(from_doc_path: str, to_doc_path: str) -> str:
@@ -129,14 +139,41 @@ def scan_library_docs() -> tuple[
     return sorted(groups.items()), titles, dict(sub_map), parent_of
 
 
-def build_library_nav(groups: GroupedDocEntries) -> list:
+def mark_sub_library(markdown: str) -> str:
+    """Add the sidebar icon to the frontmatter of a sub-library page (it starts with the frontmatter that holds `parent:`)."""
+    opening, rest = markdown.split("\n", 1)
+    return f"{opening}\nicon: {SUB_LIBRARY_ICON}\n{rest}"
+
+
+def build_library_nav(groups: GroupedDocEntries, sub_map: dict[str, list[SubLibEntry]]) -> list:
+    """Build the nav of the Library tab: one flat section per category, each sub-library right after its parent."""
     nav: list = [{"Library Top": "library/index.md"}]
     for category_name, entries in groups:
-        nav.append({category_name: [{title: doc_path} for title, doc_path in entries]})
+        items: list = []
+        for title, doc_path in entries:
+            items.append({title: doc_path})
+            for sub_title, sub_doc_path, _ in sub_map.get(_header_from_doc_path(doc_path), []):
+                items.append({sub_title: sub_doc_path})
+        nav.append({category_name: items})
     return nav
 
 
-def generate_library_index(groups: GroupedDocEntries) -> None:
+def _index_link(title: str, doc_path: str) -> str:
+    return f"[{title}]({doc_path.removeprefix('library/')})"
+
+
+def _index_item(title: str, doc_path: str, subs: list[SubLibEntry]) -> list[str]:
+    """Build one entry of the library index: the link, the summary of the page without its links,
+    and the links to its sub-libraries."""
+    summary = _SUMMARY_INLINE_RE.sub(lambda m: m.group(1) or m.group(2), read_summary(DOCSRC / doc_path))
+    lines = [f"- {_index_link(title, doc_path)}", "", f"    {summary}", ""]
+    if subs:
+        lines.extend(f"    - {_index_link(sub_title, sub_doc_path)}" for sub_title, sub_doc_path, _ in subs)
+        lines.append("")
+    return lines
+
+
+def generate_library_index(groups: GroupedDocEntries, sub_map: dict[str, list[SubLibEntry]]) -> None:
     lines = [
         "# Library Top",
         "",
@@ -146,11 +183,11 @@ def generate_library_index(groups: GroupedDocEntries) -> None:
         "",
     ]
     for category_name, entries in groups:
-        lines.append(f"## {category_name}")
-        lines.append("")
+        # css/index.css lays out the lists in .library-index; a sub-library is a link nested in its parent.
+        lines.extend([f"## {category_name}", "", '<div class="library-index" markdown>', ""])
         for title, doc_path in entries:
-            lines.append(f"- [{title}]({doc_path.removeprefix('library/')})")
-        lines.append("")
+            lines.extend(_index_item(title, doc_path, sub_map.get(_header_from_doc_path(doc_path), [])))
+        lines.extend(["</div>", ""])
 
     write_if_changed(DOCSRC_LIBRARY / "index.md", "\n".join(lines).rstrip() + "\n")
 

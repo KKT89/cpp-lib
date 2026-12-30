@@ -13,7 +13,6 @@ repo_url: https://github.com/KKT89/cpp-lib
 # Configuration
 theme:
   name: material
-  variant: classic # Material for MkDocs の見た目を保つ（css/ のカスタム CSS が前提にしている）
   font:
     text: Noto Sans JP
     code: Inconsolata
@@ -26,16 +25,21 @@ theme:
     - navigation.instant # 画面全体をリロードしないようにする
     - navigation.tabs # 画面上部のタブに最上層のグループを表示する
     - content.code.copy # コードブロックにコピーを追加
-    - toc.integrate
-  palette:
-    - scheme: default
-      primary: cyan
+    - navigation.sections # サイドバーでカテゴリを見出しにして、配下のページを常に表示する
+  palette: # 初回は OS の設定に合わせる。色は css/theme.css で決める
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/toggle-switch
+        icon: lucide/sun
         name: Switch to dark mode
-    - scheme: slate
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/toggle-switch-off
+        icon: lucide/moon
         name: Switch to light mode
 
 # Plugins
@@ -47,10 +51,11 @@ plugins:
 # Additional configuration
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css
-  - https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css
-  - css/logo.css
-  - css/layout.css
+  - css/theme.css # 配色と本文の体裁
+  - css/layout.css # 幅、タブ、サイドバー、目次
+  - css/index.css # Library Top の一覧
   - css/code.css
+  - css/logo.css
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js # KaTeX本体
@@ -62,6 +67,7 @@ extra_javascript:
 markdown_extensions:
   - footnotes # 脚注
   - admonition # 注釈ブロック
+  - md_in_html # HTML ブロックの中に Markdown を書く（scripts/docs.py が生成する一覧で使う）
   - pymdownx.highlight:
       linenums: true # コードブロックに行番号を表示
   - pymdownx.inlinehilite

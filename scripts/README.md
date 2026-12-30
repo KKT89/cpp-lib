@@ -3,7 +3,7 @@
 ## 手動で実行するもの
 
 - `docs.py`
-  ドキュメントのサイトを Zensical で作ります。`serve` はプレビューを起動してソースの変更に追従し、`build` は `site/` に出力します。Zensical に渡す前に、nav・bundle・index・Verify ページを生成し、`docsrc/` の写し（`.docs/`）にライブラリページ末尾の管理セクションを足します。
+  ドキュメントのサイトを Zensical で作ります。`serve` はプレビューを起動してソースの変更に追従し、`build` は `site/` に出力します。Zensical に渡す前に、nav・bundle・index・Verify ページを生成し、`docsrc/` の写し（`.docs/`）にライブラリページ末尾の管理セクションと、サブライブラリのページのサイドバー用アイコンを足します。
 - `conventions.py`
   規約のうち、標準のツールが検査しないもの（ファイルの配置、md の書式など）を検査します。リポジトリ直下の `make check` が、clang-format・コンパイラ・docs の build による検査と合わせて実行します。`g++`（`CXX` で変更可）と `clang-format` が必要です。
 - `verify.py`
