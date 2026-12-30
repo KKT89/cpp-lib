@@ -1,18 +1,18 @@
 {
   "verify/library_checker/lowest_common_ancestor.cpp": {
-    "bundled_hash": "sha256:e85c8b31afadfec433df10c185768ffc29d9c71105a3f66d9253c701edc53d99",
+    "bundled_hash": "sha256:06050452fb517aef791214e0a29c4116caa8dcff7e42ccef108a270923e49dea",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/lca",
     "title": "Lowest Common Ancestor"
   },
   "verify/aizu/aoj_3327_beam_beam_beam.cpp": {
-    "bundled_hash": "sha256:6b438a0c48d5cac0e533a2f9081178248fb7697972f34e8609aedf11339a9687",
+    "bundled_hash": "sha256:892838f6cc673db2d1949ec14cdd165c3887914515c88201d2fd4bbb5954c1b6",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://onlinejudge.u-aizu.ac.jp/challenges/sources/VPC/HUPC/3327?year=2023",
     "title": "AOJ 3327 - Beam Beam Beam"
   },
   "verify/library_checker/binomial_coefficient_prime_mod.cpp": {
-    "bundled_hash": "sha256:f1471d01ef1012af6d12edd976ecf8c42a9f1bdb21e91f6920fc5f62be16e546",
+    "bundled_hash": "sha256:e00daa211b3ff5836eb8e9f82355180016eceeb8479fdef002da1826f75cbdde",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod",
     "title": "Binomial Coefficient (Prime Mod)"
@@ -24,49 +24,49 @@
     "title": "Z Algorithm"
   },
   "verify/atcoder/abc451_g_minimum_xor_walk.cpp": {
-    "bundled_hash": "sha256:bdee7bcf43920961d2ada06d5382a74d1ba88b9cef076f1836274d35ae21591d",
+    "bundled_hash": "sha256:55d034bf67eaa8640cd0dd6f3ce119f4b01d9ee8bcef84419a90f28314062f30",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://atcoder.jp/contests/abc451/tasks/abc451_g",
     "title": "ABC451 G - Minimum XOR Walk"
   },
   "verify/atcoder/abc453_g_copy_query.cpp": {
-    "bundled_hash": "sha256:86e570a707a1f25a3cf3e8254b1abdd4894fa9ce0352851dd61ed3b731257969",
+    "bundled_hash": "sha256:59ce9fda466452ddbb26aba1eda336b21149b4c0e0d40b459ad0689fc38860d5",
     "verified_at": "2026-07-29T15:34:26+09:00",
     "judge_url": "https://atcoder.jp/contests/abc453/tasks/abc453_g",
     "title": "ABC453 G - Copy Query"
   },
   "verify/atcoder/abc458_d_chalkboard_median.cpp": {
-    "bundled_hash": "sha256:8186fbcaa7e51c7d564407f141617882c386c89f3b5b29f8a9f239bdc0df16e5",
+    "bundled_hash": "sha256:437e6243de3ba620e2b799772dca873e5575c371e2774a62e9232070a8376ad6",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://atcoder.jp/contests/abc458/tasks/abc458_d",
     "title": "ABC458 D - Chalkboard Median"
   },
   "verify/library_checker/primality_test.cpp": {
-    "bundled_hash": "sha256:b8f260c0dc719badad77f5bcb0a3fbe6f9d9e6b42c105ae62ff79dd12b2eb683",
+    "bundled_hash": "sha256:2d508204c1e5d80a85301362fc4b84e93cdc0dd9bfa204d76ff050aa6588291a",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/primality_test",
     "title": "Primality Test"
   },
   "verify/library_checker/factorize.cpp": {
-    "bundled_hash": "sha256:1914f7544a4f5ddaf016472db1fb6dec8de6f9751e7a3e21a736a75fc1861e02",
+    "bundled_hash": "sha256:f55dc4af032ecbee61b1ba6225c30dc8649f5ce7256cd5eb6a05f23b90849a83",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/factorize",
     "title": "Factorize"
   },
   "verify/qoj/petrozavodsk_camp_summer_2019_day2_b_bitwise_xor.cpp": {
-    "bundled_hash": "sha256:4ef2a6c585ca412a82a0980a83babe46b23159718eb6e6a30096f077a8574505",
+    "bundled_hash": "sha256:e408e16ebb8e08e3a255b630bd68cce00452a465f6bf7cf5f1dc3b22a42ff20a",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://qoj.ac/contest/1357/problem/7411",
     "title": "Petrozavodsk Camp Summer 2019 Day2 B - Bitwise Xor"
   },
   "verify/library_checker/range_affine_point_get.cpp": {
-    "bundled_hash": "sha256:777c6e90718cc3bbb818563f6b708b04dd47f96f028f02b8d2cdd00784d57402",
+    "bundled_hash": "sha256:35388911434bdbf163f19fbc09bf535d90d8496ff3e04f9123f7707d7beb6223",
     "verified_at": "2026-07-29T15:34:26+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/range_affine_point_get",
     "title": "Range Affine Point Get"
   },
   "verify/library_checker/point_add_rectangle_sum.cpp": {
-    "bundled_hash": "sha256:a8cb8a212abc5af09fc78f83858792728ec825dfcbe7c08de1e595e9247d0a23",
+    "bundled_hash": "sha256:50fb67e3431fe581c49e42f6cf7ba29874e9cc5910dfb47d674d9417bb5088d4",
     "verified_at": "2026-10-12T14:54:42+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/point_add_rectangle_sum",
     "title": "Point Add Rectangle Sum"
