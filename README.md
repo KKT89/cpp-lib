@@ -41,10 +41,8 @@ target_link_libraries(main PRIVATE cpplib)
 
 ## ライブラリの追加・編集
 
-規約は [`AGENTS.md`](AGENTS.md) にあります。
-
-- 規約の検査: `make check`（PR では GitHub Actions が、clang-tidy と verify のコンパイルを加えて実行します）
-- Claude Code の skill: `/new-lib <category>/<name>`（追加）、`/align <category>/<name>`（既存の書き方に揃える）
+規約は [`AGENTS.md`](AGENTS.md) にあります。`make check` で規約を検査できます。
+PR では GitHub Actions が、clang-tidy と verify のコンパイルを加えて実行します。
 
 ## Verify
 

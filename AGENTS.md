@@ -12,13 +12,6 @@
 
 ## 作業の進め方
 
-定型作業の手順は skill にまとめてある。Claude Code 以外のエージェントも、該当する `SKILL.md` を読んで同じ手順で進める。
-
-| 作業 | 手順 |
-| --- | --- |
-| ライブラリを追加する | `.claude/skills/new-lib/SKILL.md` |
-| 既存のライブラリを規約・手本に合わせる | `.claude/skills/align/SKILL.md` |
-
 どの作業でも、変更したら `cpp-lib` 直下で次を実行し、通るまで直す。
 
 ```shell
@@ -141,7 +134,7 @@ T ans = ex.query();   // 答えを取得
 
 ## コミット
 
-- 変更を終えて `make check` が通ったら、変更の要約、stale になる verify、メッセージ案を示し、ユーザーの承認を得てからコミットする。Claude Code では `git commit` 実行時の確認ダイアログが承認にあたる。
+- 変更を終えて `make check` が通ったら、変更の要約、stale になる verify、メッセージ案を示し、ユーザーの承認を得てからコミットする。
 - push は、ユーザーに頼まれたときだけ行う。main へは直接 push せず、ブランチを push して PR にし、CI が通ってからマージする。
 - 1 コミット 1 目的にする。hpp と、対になる md の変更は同じコミットに入れる。
 - メッセージは英語で `<type>(<scope>): <summary>` の 1 行にする（例: `feat(segtree): add max_right and min_left`）。理由が 1 行で伝わらない修正だけ本文を付ける。
