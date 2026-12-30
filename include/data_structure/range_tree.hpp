@@ -1,10 +1,11 @@
 #pragma once
-#include "segtree/segtree.hpp"
 #include <algorithm>
 #include <cassert>
 #include <iterator>
 #include <utility>
 #include <vector>
+
+#include "segtree/segtree.hpp"
 
 // op は可換モノイドの演算、e は単位元。
 template <class S, S (*op)(S, S), S (*e)(), class T>

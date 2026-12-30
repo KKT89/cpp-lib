@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-from bundle_header import bundle_header
+from bundle_header import bundle
 from _internal.docs_catalog import (
     build_library_nav,
     build_library_sections,
@@ -31,6 +31,7 @@ from _internal.docs_catalog import (
     scan_library_docs,
     scan_note_docs,
 )
+from _internal.docs_common import write_if_changed
 from _internal.project_paths import BUNDLE_ROOT, DOCSRC, INCLUDE_ROOT, ROOT, VERIFY_ROOT
 from _internal.verify_data import load_status, report_verify_status
 from _internal.verify_docs import (
@@ -46,18 +47,9 @@ WATCHED = (DOCSRC, INCLUDE_ROOT, VERIFY_ROOT)
 
 def _bundle_generated_sources() -> None:
     for path in INCLUDE_ROOT.rglob("*.hpp"):
-        bundle_header(
-            path,
-            BUNDLE_ROOT / path.relative_to(INCLUDE_ROOT),
-            include_dirs=[INCLUDE_ROOT],
-            keep_system_includes=True,
-        )
+        write_if_changed(BUNDLE_ROOT / path.relative_to(INCLUDE_ROOT), bundle(path))
     for path in VERIFY_ROOT.rglob("*.cpp"):
-        bundle_header(
-            path,
-            BUNDLE_ROOT / path.relative_to(ROOT),
-            include_dirs=[INCLUDE_ROOT, VERIFY_ROOT, ROOT],
-        )
+        write_if_changed(BUNDLE_ROOT / path.relative_to(ROOT), bundle(path, [INCLUDE_ROOT, VERIFY_ROOT, ROOT]))
 
 
 def _sync_stage(files: dict[str, bytes]) -> None:
