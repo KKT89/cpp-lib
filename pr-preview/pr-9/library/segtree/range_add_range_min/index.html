@@ -2543,20 +2543,13 @@
 <span class="normal">189</span>
 <span class="normal">190</span>
 <span class="normal">191</span>
-<span class="normal">192</span>
-<span class="normal">193</span>
-<span class="normal">194</span>
-<span class="normal">195</span>
-<span class="normal">196</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// bundled by scripts/bundle_header.py</span>
+<span class="normal">192</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// https://github.com/KKT89/cpp-lib</span>
 
-<span class="c1">// ---- begin: include/segtree/range_add_range_min.hpp</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
 <span class="c1">// ---- begin: include/segtree/lazy_segtree.hpp</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
-
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">op</span><span class="p">)(</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="p">),</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">e</span><span class="p">)(),</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">mapping</span><span class="p">)(</span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="p">),</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">composition</span><span class="p">)(</span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">),</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">id</span><span class="p">)()</span><span class="o">&gt;</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">LazySegmentTree</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">;</span>
@@ -2742,7 +2735,6 @@
 
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">apply</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 <span class="p">};</span>
-<span class="c1">// ---- end: include/segtree/range_add_range_min.hpp</span>
 </code></pre></div></td></tr></table></div>
 
 
