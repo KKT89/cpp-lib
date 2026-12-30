@@ -5,8 +5,8 @@
   serve   generate the sources, start the preview server, and generate again when a source file changes
 
 Zensical runs no hooks, so this script prepares everything first: the index and Verify pages in docsrc/,
-the bundled code in bundled/, and .docs/. Zensical reads .docs/: a copy of docsrc/ with the nav and
-with the managed sections at the end of each library page.
+the bundled code in bundled/, and .docs/. Zensical reads .docs/: a copy of docsrc/ with the nav, with
+the managed sections at the end of each library page, and with the sidebar icon of each sub-library page.
 
 Arguments after the command go to Zensical (for example: serve --open).
 """
@@ -28,6 +28,7 @@ from _internal.docs_catalog import (
     build_sub_library_sections,
     generate_library_index,
     generate_note_index,
+    mark_sub_library,
     scan_library_docs,
     scan_note_docs,
 )
@@ -76,7 +77,7 @@ def generate() -> None:
     status = load_status()
     stale = report_verify_status(status, sys.stderr)
 
-    generate_library_index(library_groups)
+    generate_library_index(library_groups, sub_library_map)
     generate_note_index(note_entries)
     _bundle_generated_sources()
     generate_verify_pages(status, library_titles, parent_of)
@@ -84,7 +85,7 @@ def generate() -> None:
     verify_map = build_verify_map(status, parent_of)
 
     nav = [
-        {"Library": build_library_nav(library_groups)},
+        {"Library": build_library_nav(library_groups, sub_library_map)},
         {"Verify": build_verify_nav(status)},
         {"Note": build_note_nav(note_entries)},
     ]
@@ -113,6 +114,8 @@ def generate() -> None:
                 sub_library_map.get(lib_header, []),
             )
         markdown = files[src_path].decode("utf-8")
+        if parent_hpp:
+            markdown = mark_sub_library(markdown)
         files[src_path] = (markdown.rstrip() + "\n\n" + sections + "\n").encode("utf-8")
 
     _sync_stage(files)
