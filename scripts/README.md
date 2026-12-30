@@ -48,7 +48,7 @@ uv run scripts/verify.py stale
 - `_internal/verify_data.py`
   `verify/status.json` の読み書き、ハッシュ計算、judge URL 解決など Verify 系の共通処理です。
 - `bundle_header.py`
-  ローカル `#include` を展開して 1 ファイルにまとめ、先頭にリポジトリの URL を入れます。展開先の標準 `#include` は 1 回ずつ残し、`<bits/stdc++.h>` のあとでは省きます。Verify の hash も計算します（空行と展開先の標準 `#include` は数えません）。
+  ローカル `#include` を展開して 1 ファイルにまとめ、先頭にリポジトリの URL を入れます。エントリの行は変えません。展開先の `#include <...>` は、同じものがすでにあれば省き、`<bits/stdc++.h>` のあとでは標準ヘッダも省きます。Verify の hash も計算します（空行と展開先の `#include <...>` は数えません）。
 - `_internal/docs_common.py`
   タイトル読取や `write_if_changed` など、docs 系の小さい共通処理です。
 - `_internal/project_paths.py`

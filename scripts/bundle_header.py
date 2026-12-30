@@ -61,7 +61,8 @@ def bundle(input_path: Path, include_dirs: list[Path] | None = None) -> str:
     """Return input_path with its local includes expanded, ready to submit.
 
     The first line is the repository URL: the reference that contest rules ask for in submitted code.
-    Code is written as it is: only #pragma once, include lines and the blank lines around them are left out.
+    The lines of input_path stay as they are. Only #pragma once, the expanded local includes and
+    blank lines next to those or at either end of the file are left out.
     """
     out: list[str] = []
     seen: set[str] = set()  # system headers included so far
@@ -69,8 +70,9 @@ def bundle(input_path: Path, include_dirs: list[Path] | None = None) -> str:
     for kind, text in _expanded(input_path, include_dirs):
         if kind in ("code", "system") and (match := SYSTEM_INCLUDE_RE.match(text)):
             header = match.group(1)
-            # Each header is included once. After bits/stdc++.h, included files need no standard header (a plain name).
-            if header in seen or (kind == "system" and "bits/stdc++.h" in seen and re.fullmatch(r"\w+", header)):
+            # In an included file, a repeated include is left out,
+            # and so is a standard header (a plain name) after bits/stdc++.h.
+            if kind == "system" and (header in seen or ("bits/stdc++.h" in seen and re.fullmatch(r"\w+", header))):
                 kind = "removed"
             else:
                 seen.add(header)
