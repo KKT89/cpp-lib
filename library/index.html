@@ -34,12 +34,12 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/classic/main.87aac699.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
       
       
       
@@ -61,13 +61,15 @@
     
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css">
     
-      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    
-      <link rel="stylesheet" href="../css/logo.css">
+      <link rel="stylesheet" href="../css/theme.css">
     
       <link rel="stylesheet" href="../css/layout.css">
     
+      <link rel="stylesheet" href="../css/index.css">
+    
       <link rel="stylesheet" href="../css/code.css">
+    
+      <link rel="stylesheet" href="../css/logo.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -85,7 +87,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -112,7 +114,7 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
       <span class="md-visually-hidden">ナビゲーション</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
@@ -138,20 +140,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -167,7 +169,7 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
           <span class="md-visually-hidden">検索</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
@@ -292,9 +294,7 @@
   
 
 
-  
-
-<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="ナビゲーション" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="ナビゲーション" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="./.." title="KKT89&#x27;s Library" class="md-nav__button md-logo" aria-label="KKT89's Library" data-md-component="logo">
       
@@ -334,6 +334,8 @@
         
         
       
+      
+        
       
     
     
@@ -382,8 +384,6 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
       
@@ -526,16 +526,21 @@
     
       
       
+        
+          
+          
+        
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
         
           
-          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="">
             
   
   
@@ -692,16 +697,21 @@
     
       
       
+        
+          
+          
+        
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
         
           
-          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="">
             
   
   
@@ -777,16 +787,21 @@
     
       
       
+        
+          
+          
+        
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
         
           
-          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="">
             
   
   
@@ -856,6 +871,35 @@
     
   
   modint (static)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./math/static_modint_998244353/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-corner-down-right" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Static ModInt (998244353)
 
     
   </span>
@@ -1078,16 +1122,21 @@
     
       
       
+        
+          
+          
+        
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="">
             
   
   
@@ -1149,6 +1198,64 @@
   
   
     <li class="md-nav__item">
+      <a href="./segtree/range_add_point_get/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-corner-down-right" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Range Add Point Get
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./segtree/range_affine_point_get/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-corner-down-right" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Range Affine Point Get
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./segtree/lazy_segtree/" class="md-nav__link">
         
   
@@ -1157,6 +1264,64 @@
     
   
   Lazy Segment Tree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./segtree/range_add_range_min/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-corner-down-right" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Range Add Range Min
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./segtree/range_add_range_sum/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-corner-down-right" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Range Add Range Sum
 
     
   </span>
@@ -1244,16 +1409,21 @@
     
       
       
+        
+          
+          
+        
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" >
         
           
-          <label class="md-nav__link" for="__nav_1_6" id="__nav_1_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_6" id="__nav_1_6_label" tabindex="">
             
   
   
@@ -1329,16 +1499,21 @@
     
       
       
+        
+          
+          
+        
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="">
             
   
   
@@ -1422,6 +1597,8 @@
     
       
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1497,6 +1674,8 @@
     
     
       
+      
+        
       
     
     
@@ -1582,6 +1761,8 @@
     
     
       
+      
+        
       
     
     
@@ -1721,6 +1902,8 @@
     
     
       
+      
+        
       
     
     
@@ -1969,6 +2152,8 @@
     
       
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -2061,6 +2246,8 @@
     
     
       
+      
+        
       
     
     
@@ -2330,6 +2517,112 @@
               </div>
             
             
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#data-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#math" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Math
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#segtree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Segtree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#string" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        String
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
           
           
             <div class="md-content" data-md-component="content">
@@ -2348,43 +2641,126 @@
 <!-- This file is auto-generated by scripts/docs.py -->
 
 <h2 id="data-structure">Data Structure<a class="headerlink" href="#data-structure" title="Permanent link">&para;</a></h2>
+<div class="library-index">
 <ul>
-<li><a href="data_structure/binary_trie/">Binary Trie</a></li>
-<li><a href="data_structure/range_tree/">Range Tree</a></li>
-<li><a href="data_structure/union_find/">Union-Find</a></li>
-<li><a href="data_structure/weighted_union_find/">重み付き Union-Find</a></li>
+<li>
+<p><a href="data_structure/binary_trie/">Binary Trie</a></p>
+<p>整数の多重集合を管理し、XOR に関するクエリを高速に処理する Trie 木です。</p>
+</li>
+<li>
+<p><a href="data_structure/range_tree/">Range Tree</a></p>
+<p>候補点を事前登録し、可換モノイド上の一点更新と二次元矩形積を処理します。</p>
+</li>
+<li>
+<p><a href="data_structure/union_find/">Union-Find</a></p>
+<p>グループ分けを効率的に管理する、根付き木を用いたデータ構造です。</p>
+</li>
+<li>
+<p><a href="data_structure/weighted_union_find/">重み付き Union-Find</a></p>
+<p>各要素に重みを持たせた Union-Find です。</p>
+</li>
 </ul>
+</div>
 <h2 id="graph">Graph<a class="headerlink" href="#graph" title="Permanent link">&para;</a></h2>
+<div class="library-index">
 <ul>
-<li><a href="graph/bellman_ford/">Bellman Ford (負閉路検出)</a></li>
+<li>
+<p><a href="graph/bellman_ford/">Bellman Ford (負閉路検出)</a></p>
+<p>単一始点（または複数始点）の最短路を求めます。負閉路の影響を受ける頂点の検出も可能です。</p>
+</li>
 </ul>
+</div>
 <h2 id="math">Math<a class="headerlink" href="#math" title="Permanent link">&para;</a></h2>
+<div class="library-index">
 <ul>
-<li><a href="math/dynamic_modint/">modint (dynamic)</a></li>
-<li><a href="math/static_modint/">modint (static)</a></li>
-<li><a href="math/crt/">中国剰余定理</a></li>
-<li><a href="math/combination/">二項係数</a></li>
-<li><a href="math/mod_arithmetic/">剰余演算</a></li>
-<li><a href="math/segmented_factorize/">区間素因数分解</a></li>
-<li><a href="math/is_prime/">素数判定</a></li>
-<li><a href="math/linear_sieve/">線形篩</a></li>
-<li><a href="math/factorize/">高速素因数分解</a></li>
+<li>
+<p><a href="math/dynamic_modint/">modint (dynamic)</a></p>
+<p>テンプレート引数 <code>id</code> ごとに法を持つ動的 modint です。複数の mod を同時に扱えます。</p>
+</li>
+<li>
+<p><a href="math/static_modint/">modint (static)</a></p>
+<p>コンパイル時定数の mod を持つ modint です。</p>
+<ul>
+<li><a href="math/static_modint_998244353/">Static ModInt (998244353)</a></li>
 </ul>
+</li>
+<li>
+<p><a href="math/crt/">中国剰余定理</a></p>
+<p>中国剰余定理 (CRT) の拡張版です。法が互いに素でない場合も正しく動作します。</p>
+</li>
+<li>
+<p><a href="math/combination/">二項係数</a></p>
+<p>階乗・逆階乗テーブルを使って二項係数を計算します。テーブルは必要に応じて拡張します。</p>
+</li>
+<li>
+<p><a href="math/mod_arithmetic/">剰余演算</a></p>
+<p>64bit 非負整数の剰余乗算・累乗を計算します。</p>
+</li>
+<li>
+<p><a href="math/segmented_factorize/">区間素因数分解</a></p>
+<p>区間篩により、閉区間 <span class="arithmatex">\([L, R]\)</span> の各整数をまとめて素因数分解します。 内部で 線形篩 を使って <span class="arithmatex">\(\lfloor\sqrt{R}\rfloor\)</span> 以下の素数を求め、区間内の倍数から素因数を取り除きます。</p>
+</li>
+<li>
+<p><a href="math/is_prime/">素数判定</a></p>
+<p>決定的 Miller-Rabin 法で、64bit 非負整数が素数か判定します。</p>
+</li>
+<li>
+<p><a href="math/linear_sieve/">線形篩</a></p>
+<p>線形篩 (Linear Sieve) により、<span class="arithmatex">\(n\)</span> 以下の各整数の最小素因数と素数リストを求めます。</p>
+</li>
+<li>
+<p><a href="math/factorize/">高速素因数分解</a></p>
+<p>素数判定 と Pollard Rho を使って、64bit 整数を素因数分解します。</p>
+</li>
+</ul>
+</div>
 <h2 id="segtree">Segtree<a class="headerlink" href="#segtree" title="Permanent link">&para;</a></h2>
+<div class="library-index">
 <ul>
-<li><a href="segtree/dual_segtree/">Dual Segment Tree</a></li>
-<li><a href="segtree/lazy_segtree/">Lazy Segment Tree</a></li>
-<li><a href="segtree/persistent_segtree/">Persistent Segment Tree</a></li>
-<li><a href="segtree/segtree/">Segment Tree</a></li>
+<li>
+<p><a href="segtree/dual_segtree/">Dual Segment Tree</a></p>
+<p>モノイド作用で区間作用・1点取得を処理する双対セグメント木です。</p>
+<ul>
+<li><a href="segtree/range_add_point_get/">Range Add Point Get</a></li>
+<li><a href="segtree/range_affine_point_get/">Range Affine Point Get</a></li>
 </ul>
+</li>
+<li>
+<p><a href="segtree/lazy_segtree/">Lazy Segment Tree</a></p>
+<p>モノイド <span class="arithmatex">\((S, \text{op}, e)\)</span> とモノイド作用で、区間作用・区間クエリを非再帰で処理する遅延セグメント木です。</p>
+<ul>
+<li><a href="segtree/range_add_range_min/">Range Add Range Min</a></li>
+<li><a href="segtree/range_add_range_sum/">Range Add Range Sum</a></li>
+</ul>
+</li>
+<li>
+<p><a href="segtree/persistent_segtree/">Persistent Segment Tree</a></p>
+<p>モノイド <span class="arithmatex">\((S, \text{op}, e)\)</span> 上の永続セグメント木です。過去の任意のバージョンに対してクエリや更新を行います。</p>
+</li>
+<li>
+<p><a href="segtree/segtree/">Segment Tree</a></p>
+<p>モノイド <span class="arithmatex">\((S, \text{op}, e)\)</span> 上の一点更新・区間クエリを非再帰で処理するセグメント木です。</p>
+</li>
+</ul>
+</div>
 <h2 id="string">String<a class="headerlink" href="#string" title="Permanent link">&para;</a></h2>
+<div class="library-index">
 <ul>
-<li><a href="string/z_algorithm/">Z Algorithm</a></li>
+<li>
+<p><a href="string/z_algorithm/">Z Algorithm</a></p>
+<p>文字列（または任意の列） <code>s</code> に対して、<code>s</code> と <code>s[i..]</code> の最長共通接頭辞の長さを求めます。</p>
+</li>
 </ul>
+</div>
 <h2 id="tree">Tree<a class="headerlink" href="#tree" title="Permanent link">&para;</a></h2>
+<div class="library-index">
 <ul>
-<li><a href="tree/lowest_common_ancestor/">Lowest Common Ancestor</a></li>
+<li>
+<p><a href="tree/lowest_common_ancestor/">Lowest Common Ancestor</a></p>
+<p>木上の LCA と 2 頂点間の距離を <code>build: O(N)</code>, <code>query: O(1)</code> で求める実装です。</p>
+</li>
 </ul>
+</div>
 
 
 
@@ -2440,7 +2816,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.tabs","content.code.copy","toc.integrate"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.tabs","content.code.copy","navigation.sections"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
       <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>

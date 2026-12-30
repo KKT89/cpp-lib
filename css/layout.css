@@ -1,31 +1,144 @@
-[data-md-color-scheme=default] {
-    --md-default-fg-color--light: #222 !important;
+/* 画面の枠組み: 幅、タブ、サイドバー、目次。 */
 
+/* タブ: 開いているグループに目印を付ける */
+.md-tabs__item--active {
+  border-bottom: 0.1rem solid var(--kkt-marker);
 }
 
-[data-md-color-scheme=slate] {
-    --md-default-fg-color--light: #fefefe !important;
-    --md-typeset-a-color: #fc0 !important;
+/* サイドバー: 行間を詰めて、一覧を一画面に収めやすくする */
+.md-nav--primary .md-nav__list {
+  gap: 0.1rem;
 }
 
-.md-typeset h1 {
-    font-weight: bold;
-    border-bottom: solid 2px #f18b21;
-    padding-bottom: 5px;
+.md-nav--primary .md-nav__link {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
 }
 
-.md-typeset h2 {
-    border-bottom: 2px dotted #888;
+/* 開いているページに目印を付ける */
+.md-nav--primary .md-nav__item > a.md-nav__link--active {
+  position: relative;
 }
 
-.md-typeset h3:before {
-    font-family: "FontAwesome";
-    font-weight: 900;
-    content: "\f0a9";
-    margin-right: 5px;
+.md-nav--primary .md-nav__item > a.md-nav__link--active::before {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0.25rem;
+  width: 0.15rem;
+  content: "";
+  background: var(--kkt-marker);
+  border-radius: 0.1rem;
 }
 
-.md-typeset table:not([class]) th,
-.md-typeset table:not([class]) td {
-    padding: 0.6em 1.6em;
+/* サブライブラリ（scripts/docs.py がアイコンを付けたページ）: 開いているものだけを、親の下に出す */
+.md-nav--primary .md-nav__item:has(> .md-nav__link > svg):not(.md-nav__item--active) {
+  display: none;
+}
+
+.md-nav--primary .md-nav__link > svg {
+  width: 1em;
+  height: 1em;
+  margin: 0.15em -0.3rem 0 0.3rem;
+}
+
+/* カテゴリの見出し */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__item--section {
+    margin-top: 1rem;
+  }
+
+  .md-nav--primary .md-nav__item--section > .md-nav__link {
+    padding-top: 0;
+    padding-bottom: 0.3rem;
+    font-size: 0.62rem;
+    color: var(--md-default-fg-color--light);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* 目次: 左の線の上で、読んでいる見出しに目印を付ける */
+@media screen and (min-width: 60em) {
+  .md-nav--secondary .md-nav__title {
+    font-size: 0.62rem;
+    color: var(--md-default-fg-color--light);
+    letter-spacing: 0.04em;
+  }
+
+  .md-nav--secondary .md-nav__list {
+    gap: 0;
+  }
+
+  .md-nav--secondary .md-nav {
+    margin-top: 0;
+  }
+
+  .md-nav--secondary > .md-nav__list {
+    border-left: 0.05rem solid var(--md-default-fg-color--lightest);
+  }
+
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__list {
+    margin-left: 0.8rem;
+  }
+
+  .md-nav--secondary .md-nav__item > a.md-nav__link {
+    padding: 0.2rem 0.6rem;
+    margin: 0 0 0 -0.05rem;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--md-default-fg-color--light);
+    background: none;
+    border-left: 0.1rem solid transparent;
+    border-radius: 0;
+  }
+
+  .md-nav--secondary .md-nav__item > a.md-nav__link:hover,
+  .md-nav--secondary .md-nav__item > a.md-nav__link:focus {
+    color: var(--md-accent-fg-color);
+  }
+
+  .md-nav--secondary .md-nav__item > a.md-nav__link--active {
+    color: var(--md-default-fg-color);
+    border-left-color: var(--kkt-marker);
+  }
+
+  .md-nav--secondary .md-nav__item > a.md-nav__link--active::before {
+    content: none;
+  }
+}
+
+/*
+ * 目次の置き場所。本文には、Interface の行末コメントが横にはみ出さない幅を残す。
+ *   1500px 以上: 右の列に出し、その分だけ全体の幅を広げる
+ *   それより狭いとき: 右の列をやめて、サイドバーで開いているページの下に出す
+ *   960px 未満: テーマの既定（右下のボタンから開く）
+ */
+@media screen and (min-width: 93.75em) {
+  .md-grid {
+    max-width: min(74rem, 100% - 2.4rem);
+  }
+
+  .md-sidebar--secondary {
+    width: 10rem;
+  }
+}
+
+@media screen and (min-width: 60em) and (max-width: 93.734375em) {
+  .md-sidebar--secondary:not([hidden]) {
+    display: none;
+  }
+
+  .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav--secondary {
+    display: block;
+    margin: 0.3rem 0 0.4rem 1.1rem;
+  }
+
+  .md-nav--primary .md-nav--secondary > .md-nav__title {
+    display: none;
+  }
+
+  /* 各タブの先頭（Library Top など）の目次は、すぐ下に並ぶカテゴリの見出しと同じなので出さない */
+  .md-nav--lifted > .md-nav__list > .md-nav__item > .md-nav > .md-nav__list > .md-nav__item:first-child > .md-nav--secondary {
+    display: none;
+  }
 }
