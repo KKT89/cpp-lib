@@ -1,72 +1,72 @@
 {
   "verify/library_checker/lowest_common_ancestor.cpp": {
-    "bundled_hash": "sha256:e3752094c3139fe966182619b05d7426fca6d1a568f449c299dfef1a2a87fc9b",
+    "bundled_hash": "sha256:e85c8b31afadfec433df10c185768ffc29d9c71105a3f66d9253c701edc53d99",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/lca",
     "title": "Lowest Common Ancestor"
   },
   "verify/aizu/aoj_3327_beam_beam_beam.cpp": {
-    "bundled_hash": "sha256:5a8c5ec0a656cf21732c5566d93451a1e86c221b12d78efe666de58f188ea8cb",
+    "bundled_hash": "sha256:6b438a0c48d5cac0e533a2f9081178248fb7697972f34e8609aedf11339a9687",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://onlinejudge.u-aizu.ac.jp/challenges/sources/VPC/HUPC/3327?year=2023",
     "title": "AOJ 3327 - Beam Beam Beam"
   },
   "verify/library_checker/binomial_coefficient_prime_mod.cpp": {
-    "bundled_hash": "sha256:2b3cdc40eef4aeb9a953ac8d88339203b7a77dfa383e030f81068e6434dd04ac",
+    "bundled_hash": "sha256:f1471d01ef1012af6d12edd976ecf8c42a9f1bdb21e91f6920fc5f62be16e546",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod",
     "title": "Binomial Coefficient (Prime Mod)"
   },
   "verify/library_checker/z_algorithm.cpp": {
-    "bundled_hash": "sha256:5e8ce6a16b82e113385bb4989eb9a8e8706856604bf321602ac70e4b5f5dd578",
+    "bundled_hash": "sha256:cefd4cbcf28dbbbc6d3cc57dca4a82f5b2d5cfc2cef256a76e9d23f3ec5d4ca6",
     "verified_at": "2026-07-22T10:23:32+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/zalgorithm",
     "title": "Z Algorithm"
   },
   "verify/atcoder/abc451_g_minimum_xor_walk.cpp": {
-    "bundled_hash": "sha256:a4d35dc8bb8499f7c446feaea2675d120f724460812eb63169a772f0630ec604",
+    "bundled_hash": "sha256:bdee7bcf43920961d2ada06d5382a74d1ba88b9cef076f1836274d35ae21591d",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://atcoder.jp/contests/abc451/tasks/abc451_g",
     "title": "ABC451 G - Minimum XOR Walk"
   },
   "verify/atcoder/abc453_g_copy_query.cpp": {
-    "bundled_hash": "sha256:c36ccb6cbad9983d8fa3a027a41e3f779a2c0c2c371f29951d0e9313b87ace80",
+    "bundled_hash": "sha256:86e570a707a1f25a3cf3e8254b1abdd4894fa9ce0352851dd61ed3b731257969",
     "verified_at": "2026-07-29T15:34:26+09:00",
     "judge_url": "https://atcoder.jp/contests/abc453/tasks/abc453_g",
     "title": "ABC453 G - Copy Query"
   },
   "verify/atcoder/abc458_d_chalkboard_median.cpp": {
-    "bundled_hash": "sha256:cea1bf35620a96a80a6848e985f4698a9c4a0000561cb4ed132df72742b03867",
+    "bundled_hash": "sha256:8186fbcaa7e51c7d564407f141617882c386c89f3b5b29f8a9f239bdc0df16e5",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://atcoder.jp/contests/abc458/tasks/abc458_d",
     "title": "ABC458 D - Chalkboard Median"
   },
   "verify/library_checker/primality_test.cpp": {
-    "bundled_hash": "sha256:5bda0a8831b5dd38cb93af960241c99c86829aa8c4f433209008336bee0dfed1",
+    "bundled_hash": "sha256:b8f260c0dc719badad77f5bcb0a3fbe6f9d9e6b42c105ae62ff79dd12b2eb683",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/primality_test",
     "title": "Primality Test"
   },
   "verify/library_checker/factorize.cpp": {
-    "bundled_hash": "sha256:ce09ee985705938fe64cc912b3faa7085bd589b3963c4365e0a7e2e2b05a1688",
+    "bundled_hash": "sha256:1914f7544a4f5ddaf016472db1fb6dec8de6f9751e7a3e21a736a75fc1861e02",
     "verified_at": "2026-12-30T15:46:41+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/factorize",
     "title": "Factorize"
   },
   "verify/qoj/petrozavodsk_camp_summer_2019_day2_b_bitwise_xor.cpp": {
-    "bundled_hash": "sha256:8fe5db36a464b796930e9ad8453621f383e5be3440a8fb67cbaa556ef71bfe97",
+    "bundled_hash": "sha256:4ef2a6c585ca412a82a0980a83babe46b23159718eb6e6a30096f077a8574505",
     "verified_at": "2026-09-24T18:46:34+09:00",
     "judge_url": "https://qoj.ac/contest/1357/problem/7411",
     "title": "Petrozavodsk Camp Summer 2019 Day2 B - Bitwise Xor"
   },
   "verify/library_checker/range_affine_point_get.cpp": {
-    "bundled_hash": "sha256:8ce341fbe89e430b574d0c72e246dc2644133ca064359e9eb2d8ff6eeb72b768",
+    "bundled_hash": "sha256:777c6e90718cc3bbb818563f6b708b04dd47f96f028f02b8d2cdd00784d57402",
     "verified_at": "2026-07-29T15:34:26+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/range_affine_point_get",
     "title": "Range Affine Point Get"
   },
   "verify/library_checker/point_add_rectangle_sum.cpp": {
-    "bundled_hash": "sha256:3f8c1898b7a779507ee76032b170f5b47a77cdfd39b439be56f82dce8d47743e",
+    "bundled_hash": "sha256:a8cb8a212abc5af09fc78f83858792728ec825dfcbe7c08de1e595e9247d0a23",
     "verified_at": "2026-10-12T14:54:42+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/point_add_rectangle_sum",
     "title": "Point Add Rectangle Sum"
