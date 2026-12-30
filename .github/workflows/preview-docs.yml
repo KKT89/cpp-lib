@@ -2,56 +2,45 @@ name: Preview docs
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, closed]   # closed でプレビューを片付ける
+    types: [opened, reopened, synchronize, closed]
 
 concurrency:
-  group: preview-docs-${{ github.event.pull_request.number }}   # 同じ PR では新しい実行だけを残す
+  group: preview-docs-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 env:
+  GH_REPO: ${{ github.repository }}
   PR_NUMBER: ${{ github.event.pull_request.number }}
   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-  PREVIEW_DIR: pr-preview/pr-${{ github.event.pull_request.number }}   # gh-pages ブランチ上の置き場所
+  PREVIEW_DIR: pr-preview/pr-${{ github.event.pull_request.number }}
 
 jobs:
   preview:
-    # fork の PR は GITHUB_TOKEN で gh-pages に push できないので対象外にする。
-    # Actions が作る verify status の PR にもプレビューを作らない
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
-      contents: write        # gh-pages ブランチへの push
-      pull-requests: write   # プレビュー URL のコメント
+      contents: write
+      pull-requests: write
 
     steps:
       - uses: actions/checkout@v6
-
       - uses: astral-sh/setup-uv@v7
-        if: github.event.action != 'closed'
-
-      - uses: actions/setup-python@v6
         if: github.event.action != 'closed'
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        if: github.event.action != 'closed'
-        run: uv sync
-
-      # site_url をプレビューの URL に合わせてビルドする（食い違うと instant navigation が働かない）。
-      # 検索結果に出ないよう全ページに noindex を付け、公開の確認用に commit.txt を置く
-      - name: Build site
+      - name: Build preview
         if: github.event.action != 'closed'
         run: |
+          # instant navigation のために site_url を公開先に合わせる
           sed -i "s|^site_url: .*|&$PREVIEW_DIR/|" mkdocs.yml
-          uv run scripts/docs.py build
+          make docs
           find site -name '*.html' -exec sed -i 's|<head>|<head><meta name="robots" content="noindex">|' {} +
           echo "$HEAD_SHA" > site/commit.txt
 
-      # closed では空のディレクトリをデプロイして、プレビューを消す
-      - name: Prepare an empty site
+      - name: Prepare an empty site to remove the preview
         if: github.event.action == 'closed'
         run: mkdir site
 
@@ -62,17 +51,15 @@ jobs:
           folder: site
           branch: gh-pages
           target-folder: ${{ env.PREVIEW_DIR }}
-          force: false   # 本番や他の PR の push と重なったら、上書きせずに rebase してやり直す
-          commit-message: 'preview: pr-${{ github.event.pull_request.number }} (${{ github.event.action }})'
+          force: false
+          commit-message: 'preview: pr-${{ env.PR_NUMBER }} (${{ github.event.action }})'
           git-config-name: github-actions[bot]
           git-config-email: 41898282+github-actions[bot]@users.noreply.github.com
 
-      # GitHub Pages に反映されるのを待ってから、URL を PR にコメントする（2 回目からは同じコメントを書き換える）
-      - name: Comment the preview URL
+      - name: Wait for publication and comment the preview URL
         if: github.event.action != 'closed'
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
           url=$(sed -n 's/^site_url: //p' mkdocs.yml)
           until [ "$(curl -fs "${url}commit.txt?$SECONDS")" = "$HEAD_SHA" ]; do
@@ -88,5 +75,4 @@ jobs:
         if: github.event.action == 'closed' && steps.deploy.outputs.deployment-status == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "プレビューを削除しました。"

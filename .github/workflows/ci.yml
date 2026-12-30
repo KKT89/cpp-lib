@@ -2,10 +2,8 @@ name: CI
 
 on:
   pull_request:
-    # verify-status の PR（verify/status.json だけを変える）は GITHUB_TOKEN が作るので、ここで起動すると承認待ちで止まる。
-    # その PR の検査は、verify-status-pr.yml が workflow_dispatch で起動する。
-    paths-ignore:
-      - verify/status.json
+    # verify-status の PR は verify-status-pr.yml から CI を起動する
+    paths-ignore: [verify/status.json]
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,7 +14,6 @@ concurrency:
 
 jobs:
   check:
-    # ツールのバージョンが変わると検査結果も変わるので、OS とツールのバージョンを固定する
     runs-on: ubuntu-24.04
     env:
       CLANG_FORMAT: clang-format-18
@@ -26,37 +23,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
-
       - uses: astral-sh/setup-uv@v7
-
-      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: uv sync
-
-      # 以降の検査は Makefile にある。前の検査が落ちても続け、落ちた項目を一度にすべて示す。
-      - name: clang-format
-        if: ${{ !cancelled() }}
-        run: make format
-
-      - name: clang-tidy
-        if: ${{ !cancelled() }}
-        run: make tidy
-
-      - name: Compile headers
-        if: ${{ !cancelled() }}
-        run: make compile
-
-      - name: Compile verify
-        if: ${{ !cancelled() }}
-        run: make compile-verify
-
-      - name: Conventions
-        if: ${{ !cancelled() }}
-        run: make conventions
-
-      - name: Docs
-        if: ${{ !cancelled() }}
-        run: make docs
+      - if: ${{ !cancelled() }}
+        run: make --keep-going ci
