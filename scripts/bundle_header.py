@@ -97,9 +97,20 @@ def bundle(input_path: Path, include_dirs: list[Path] | None = None) -> str:
 
 
 def code_hash(input_path: Path, include_dirs: list[Path] | None = None) -> str:
-    """Hash the lines of code of input_path and of the files it includes.
+    """Hash the code of input_path and of the files it includes.
 
-    Blank lines, system includes of included files and the layout of the bundle do not count.
+    System includes of included files do not count, and neither do blank lines next to them, next to
+    #pragma once or an expanded include, or at either end of a file. So the hash stays the same when
+    such an include comes or goes, and when the layout of the bundle changes.
     """
-    code = [text for kind, text in _expanded(input_path, include_dirs) if kind == "code" and text.strip()]
+    code: list[str] = []
+    blank: list[str] | None = None  # blank lines since the last line of code, or None if another line followed it
+    for kind, text in _expanded(input_path, include_dirs):
+        if kind != "code":
+            blank = None
+        elif text.strip():
+            code += [*(blank or []), text]
+            blank = []
+        elif blank is not None:
+            blank.append(text)
     return "sha256:" + hashlib.sha256("\n".join(code).encode("utf-8")).hexdigest()
