@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from bundle_header import bundle_header
+from bundle_header import bundle
 
 LIB_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INCLUDE_DIR = LIB_ROOT / "include"
@@ -65,30 +65,19 @@ def main() -> int:
         default=[],
         help="additional include directories (repeatable)",
     )
-    parser.add_argument(
-        "--keep-system-includes",
-        action="store_true",
-        help="keep system includes from expanded library headers",
-    )
     args = parser.parse_args()
 
-    include_dirs: list[Path] = [DEFAULT_INCLUDE_DIR, *args.include_dir]
-
     try:
-        bundle_header(
-            args.input,
-            args.output,
-            include_dirs=include_dirs,
-            keep_system_includes=args.keep_system_includes,
-        )
+        text = bundle(args.input, [DEFAULT_INCLUDE_DIR, *args.include_dir])
     except FileNotFoundError as e:
         print(f"input not found: {e}", file=sys.stderr)
         return 1
 
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(text, encoding="utf-8")
     print(f"Bundled: {args.input} -> {args.output}")
 
     if not args.no_clipboard:
-        text = args.output.read_text(encoding="utf-8")
         if copy_to_clipboard(text):
             print("Copied to clipboard.")
         else:

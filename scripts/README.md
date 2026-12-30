@@ -9,7 +9,7 @@
 - `verify.py`
   Verify コードを登録し、AC 後に検証状況を更新します。
 - `combine.py`
-  提出用の `submit.cpp` を生成し、必要ならクリップボードへコピーします。展開したライブラリ内の標準 `#include` はデフォルトで省略し、`--keep-system-includes` を指定すると残します。
+  提出用の `submit.cpp` を生成し、必要ならクリップボードへコピーします。
 
 ## `verify.py`
 
@@ -40,7 +40,7 @@ uv run scripts/verify.py stale
 ## 内部処理
 
 - `mkdocs_hooks.py`
-  nav の更新、bundle・index・Verify ページの生成を行います。ライブラリ単体の bundle では標準 `#include` を残します。
+  nav の更新、bundle・index・Verify ページの生成を行います。
 - `_internal/docs_catalog.py`
   Library / Note のスキャン、nav / index 生成、ライブラリページ末尾の管理セクション生成を担当します。
 - `_internal/verify_docs.py`
@@ -48,7 +48,7 @@ uv run scripts/verify.py stale
 - `_internal/verify_data.py`
   `verify/status.json` の読み書き、ハッシュ計算、judge URL 解決など Verify 系の共通処理です。
 - `bundle_header.py`
-  ローカル `#include` を展開して単一ファイルを生成します。エントリファイルの標準 `#include` は常に残し、展開先のものは `keep_system_includes` 指定時に残します。
+  ローカル `#include` を展開して 1 ファイルにまとめ、先頭にリポジトリの URL を入れます。展開先の標準 `#include` は 1 回ずつ残し、`<bits/stdc++.h>` のあとでは省きます。Verify の hash も計算します（空行と展開先の標準 `#include` は数えません）。
 - `_internal/docs_common.py`
   タイトル読取や `write_if_changed` など、docs 系の小さい共通処理です。
 - `_internal/project_paths.py`

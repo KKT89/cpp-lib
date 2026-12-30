@@ -8,7 +8,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from bundle_header import bundle_header  # noqa: E402
+from bundle_header import bundle  # noqa: E402
 from _internal.docs_catalog import (  # noqa: E402
     GroupedDocEntries,
     SubLibEntry,
@@ -21,6 +21,7 @@ from _internal.docs_catalog import (  # noqa: E402
     scan_library_docs,
     scan_note_docs,
 )
+from _internal.docs_common import write_if_changed  # noqa: E402
 from _internal.project_paths import BUNDLE_ROOT, INCLUDE_ROOT, ROOT, VERIFY_ROOT  # noqa: E402
 from _internal.verify_data import load_status, report_verify_status  # noqa: E402
 from _internal.verify_docs import (  # noqa: E402
@@ -69,18 +70,9 @@ def _refresh_nav(config, status: dict) -> None:
 
 def _bundle_generated_sources() -> None:
     for path in INCLUDE_ROOT.rglob("*.hpp"):
-        bundle_header(
-            path,
-            BUNDLE_ROOT / path.relative_to(INCLUDE_ROOT),
-            include_dirs=[INCLUDE_ROOT],
-            keep_system_includes=True,
-        )
+        write_if_changed(BUNDLE_ROOT / path.relative_to(INCLUDE_ROOT), bundle(path))
     for path in VERIFY_ROOT.rglob("*.cpp"):
-        bundle_header(
-            path,
-            BUNDLE_ROOT / path.relative_to(ROOT),
-            include_dirs=[INCLUDE_ROOT, VERIFY_ROOT, ROOT],
-        )
+        write_if_changed(BUNDLE_ROOT / path.relative_to(ROOT), bundle(path, [INCLUDE_ROOT, VERIFY_ROOT, ROOT]))
 
 
 def on_config(config):
