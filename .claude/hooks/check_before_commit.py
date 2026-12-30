@@ -1,4 +1,4 @@
-"""PreToolUse hook for Claude Code: run scripts/check.py before 'git commit' and block the commit when it fails."""
+"""PreToolUse hook for Claude Code: run 'make check' before 'git commit' and block the commit when it fails."""
 from __future__ import annotations
 
 import json
@@ -33,11 +33,14 @@ def main() -> int:
     if not is_git_commit(command):
         return 0
 
-    result = subprocess.run([sys.executable, "scripts/check.py"], cwd=ROOT, capture_output=True, text=True)
+    # --keep-going runs the remaining checks after a failure, so that one run shows every error.
+    result = subprocess.run(
+        ["make", "--keep-going", "check"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+    )
     if result.returncode == 0:
         return 0
-    print("scripts/check.py failed, so the commit is blocked. Fix the errors below and commit again.", file=sys.stderr)
-    print((result.stdout + result.stderr).rstrip(), file=sys.stderr)
+    print("'make check' failed, so the commit is blocked. Fix the errors below and commit again.", file=sys.stderr)
+    print(re.sub(r"\x1b\[[0-9;]*m", "", result.stdout).rstrip(), file=sys.stderr)  # Zensical always colors its output
     return 2  # exit code 2 blocks the tool call and passes stderr to Claude
 
 

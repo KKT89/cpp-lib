@@ -1,0 +1,12 @@
+# このディレクトリのヘッダへの検査（`make tidy`）。指摘はすべてエラーとして扱う。
+#   misc-include-cleaner                   使う標準ヘッダ・ライブラリを直接 include し、使わないものを include しない
+#   google-build-using-namespace           using namespace を書かない
+#   portability-restrict-system-includes   bits/stdc++.h を include しない
+Checks: >
+  -*,
+  misc-include-cleaner,
+  google-build-using-namespace,
+  portability-restrict-system-includes
+WarningsAsErrors: '*'
+CheckOptions:
+  portability-restrict-system-includes.Includes: '*,-bits/stdc++.h'
