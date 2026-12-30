@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import argparse
-import re
 import shutil
 import sys
 from pathlib import Path
 
-from _internal.project_paths import ROOT, VERIFY_ROOT
+from _internal.project_paths import ROOT, VERIFY_ROOT, mkdocs_setting
 from _internal.verify_data import (
     compute_hash,
     current_timestamp,
@@ -102,8 +101,7 @@ def cmd_mark(args: argparse.Namespace) -> int:
 def cmd_stale(args: argparse.Namespace) -> int:
     """Print the stale verify files as a Markdown checklist (used as the body of the verify status PR)."""
     status = load_status()
-    mkdocs_config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
-    site_url = re.search(r"^site_url:\s*(\S+)", mkdocs_config, re.MULTILINE).group(1).rstrip("/")
+    site_url = mkdocs_setting("site_url").rstrip("/")
     for key, _ in stale_status_entries(status):
         entry = status[key]
         title = entry.get("title", derive_title(Path(key)))

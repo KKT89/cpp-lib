@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import TextIO
 
-from bundle_header import bundle_header_to_string
+from bundle_header import LOCAL_INCLUDE_RE, code_hash
 from .project_paths import INCLUDE_ROOT, JUDGES_PATH, ROOT, STATUS_PATH, VERIFY_ROOT
-
-_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*$')
 
 
 def current_timestamp() -> str:
@@ -18,9 +15,7 @@ def current_timestamp() -> str:
 
 
 def compute_hash(verify_path: Path) -> str:
-    include_dirs = [INCLUDE_ROOT.resolve(), VERIFY_ROOT.resolve(), ROOT.resolve()]
-    text = bundle_header_to_string(verify_path, include_dirs, ROOT)
-    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return code_hash(verify_path, [INCLUDE_ROOT, VERIFY_ROOT, ROOT])
 
 
 def load_status() -> dict:
@@ -43,7 +38,7 @@ def discover_verify_files() -> list[Path]:
 def detect_libraries(verify_path: Path) -> list[str]:
     libs: list[str] = []
     for line in verify_path.read_text(encoding="utf-8").splitlines():
-        match = _INCLUDE_RE.match(line)
+        match = LOCAL_INCLUDE_RE.match(line)
         if match and (INCLUDE_ROOT / match.group(1)).exists():
             libs.append(match.group(1))
     return libs

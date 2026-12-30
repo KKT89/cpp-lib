@@ -1,127 +1,116 @@
+"""Expand local #include lines into a single file."""
 from __future__ import annotations
 
-from pathlib import Path
+import hashlib
 import re
+from pathlib import Path
+
+from _internal.project_paths import INCLUDE_ROOT, ROOT, mkdocs_setting
+
+LOCAL_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*(//.*)?$')
+SYSTEM_INCLUDE_RE = re.compile(r"^\s*#\s*include\s*<([^>]+)>\s*(//.*)?$")
+BEGIN = "// ---- begin: "
+END = "// ---- end: "
 
 
-INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*$')
-SYSTEM_INCLUDE_RE = re.compile(r"^\s*#\s*include\s*<[^>]+>\s*$")
+def _find(name: str, directories: list[Path]) -> Path | None:
+    return next((path for d in directories if (path := (d / name).resolve()).is_file()), None)
 
 
-def resolve_include(
-    include: str,
-    current_dir: Path,
-    include_dirs: list[Path],
-) -> Path | None:
-    candidates = (
-        (d / include).resolve()
-        for d in [current_dir, *include_dirs]
-    )
-    return next((c for c in candidates if c.exists()), None)
-
-
-def bundle_file(
+def _expand(
     path: Path,
-    project_root: Path,
     include_dirs: list[Path],
     visited: set[Path],
-    out_lines: list[str],
-    keep_system_includes: bool = False,
-    is_entry: bool = False,
+    lines: list[tuple[str, str]],
+    included: bool = True,
 ) -> None:
-    path = path.resolve()
-    if path in visited:
-        return
+    """Append (kind, text) for each line of path, with local includes expanded in place.
+
+    kind is "code", "system" (a system include in an included file), "removed" (a line to leave out),
+    "begin" or "end" (the edges of an included file; text is its path).
+    """
     visited.add(path)
-
-    try:
-        rel = path.relative_to(project_root).as_posix()
-    except ValueError:
-        rel = path.name
-    out_lines.append(f"// ---- begin: {rel}")
-
+    name = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+    if included:
+        lines.append(("begin", name))
     for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip() == "#pragma once":
-            continue
-        # Keep includes written in the entry file (for example bits/stdc++.h),
-        # but omit redundant system includes from expanded local headers by default.
-        if SYSTEM_INCLUDE_RE.match(line) and not (is_entry or keep_system_includes):
-            if out_lines and out_lines[-1] == "":
-                out_lines.pop()
-            continue
-        m = INCLUDE_RE.match(line)
-        if m:
-            inc = m.group(1)
-            inc_path = resolve_include(inc, path.parent, include_dirs)
-            if inc_path is None:
-                out_lines.append(line)
-            else:
-                bundle_file(
-                    inc_path,
-                    project_root,
-                    include_dirs,
-                    visited,
-                    out_lines,
-                    keep_system_includes,
-                )
-            continue
-        out_lines.append(line)
-
-    out_lines.append(f"// ---- end: {rel}")
+        local = LOCAL_INCLUDE_RE.match(line)
+        target = _find(local.group(1), [path.parent, *include_dirs]) if local else None
+        if target or line.strip() == "#pragma once":
+            lines.append(("removed", line))
+            if target and target not in visited:
+                _expand(target, include_dirs, visited, lines)
+        elif included and SYSTEM_INCLUDE_RE.match(line):
+            lines.append(("system", line))
+        else:
+            lines.append(("code", line))
+    if included:
+        lines.append(("end", name))
 
 
-def bundle_header_to_string(
-    input_path: Path,
-    include_dirs: list[Path] | None = None,
-    project_root: Path | None = None,
-    keep_system_includes: bool = False,
-) -> str:
-    """Bundle input_path and return the result as a string."""
-    script_dir = Path(__file__).resolve().parent
-    if project_root is None:
-        project_root = script_dir.parent
-
-    if not include_dirs:
-        include_dirs = [(project_root / "include").resolve()]
-    include_dirs = [d.resolve() for d in include_dirs]
-
+def _expanded(input_path: Path, include_dirs: list[Path] | None) -> list[tuple[str, str]]:
     input_path = input_path.resolve()
-    if not input_path.exists():
+    if not input_path.is_file():
         raise FileNotFoundError(input_path)
-
-    out_lines: list[str] = []
-    out_lines.append("// bundled by scripts/bundle_header.py")
-    out_lines.append("")
-    bundle_file(
-        input_path,
-        project_root,
-        include_dirs,
-        set(),
-        out_lines,
-        keep_system_includes,
-        is_entry=True,
-    )
-    return "\n".join(out_lines).rstrip() + "\n"
+    lines: list[tuple[str, str]] = []
+    _expand(input_path, [d.resolve() for d in include_dirs or [INCLUDE_ROOT]], set(), lines, included=False)
+    return lines
 
 
-def bundle_header(
-    input_path: Path,
-    output_path: Path,
-    include_dirs: list[Path] | None = None,
-    project_root: Path | None = None,
-    keep_system_includes: bool = False,
-) -> None:
-    out_text = bundle_header_to_string(
-        input_path,
-        include_dirs,
-        project_root,
-        keep_system_includes,
-    )
+def bundle(input_path: Path, include_dirs: list[Path] | None = None) -> str:
+    """Return input_path with its local includes expanded, ready to submit.
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    # Avoid touching timestamps when generated content is unchanged.
-    if output_path.exists():
-        current = output_path.read_text(encoding="utf-8")
-        if current == out_text:
-            return
-    output_path.write_text(out_text, encoding="utf-8")
+    The first line is the repository URL: the reference that contest rules ask for in submitted code.
+    The lines of input_path stay as they are. Only #pragma once, the expanded local includes and
+    blank lines next to those or at either end of the file are left out.
+    """
+    out: list[str] = []
+    seen: set[str] = set()  # system headers included so far
+    gap = True  # every line since the last written one was left out
+    for kind, text in _expanded(input_path, include_dirs):
+        if kind in ("code", "system") and (match := SYSTEM_INCLUDE_RE.match(text)):
+            header = match.group(1)
+            # In an included file, a repeated include is left out,
+            # and so is a standard header (a plain name) after bits/stdc++.h.
+            if kind == "system" and (header in seen or ("bits/stdc++.h" in seen and re.fullmatch(r"\w+", header))):
+                kind = "removed"
+            else:
+                seen.add(header)
+        elif kind == "begin":
+            text = BEGIN + text
+        elif kind == "end":
+            text = END + text
+            while out and not out[-1].strip():
+                out.pop()
+
+        if kind == "removed":
+            gap = True
+            continue
+        # A blank line next to left-out lines is left out too, unless it separates two written lines.
+        if gap and not text.strip() and (not out or not out[-1].strip() or out[-1].startswith(BEGIN)):
+            continue
+        out.append(text)
+        gap = kind == "begin"
+    while out and not out[-1].strip():
+        out.pop()
+    return f"// {mkdocs_setting('repo_url')}\n\n" + "\n".join(out) + "\n"
+
+
+def code_hash(input_path: Path, include_dirs: list[Path] | None = None) -> str:
+    """Hash the code of input_path and of the files it includes.
+
+    System includes of included files do not count, and neither do blank lines next to them, next to
+    #pragma once or an expanded include, or at either end of a file. So the hash stays the same when
+    such an include comes or goes, and when the layout of the bundle changes.
+    """
+    code: list[str] = []
+    blank: list[str] | None = None  # blank lines since the last line of code, or None if another line followed it
+    for kind, text in _expanded(input_path, include_dirs):
+        if kind != "code":
+            blank = None
+        elif text.strip():
+            code += [*(blank or []), text]
+            blank = []
+        elif blank is not None:
+            blank.append(text)
+    return "sha256:" + hashlib.sha256("\n".join(code).encode("utf-8")).hexdigest()
