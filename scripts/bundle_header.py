@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 import re
 
+from _internal.project_paths import mkdocs_setting
+
 
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"\s*$')
 SYSTEM_INCLUDE_RE = re.compile(r"^\s*#\s*include\s*<[^>]+>\s*$")
@@ -111,7 +113,9 @@ def bundle_header(
     project_root: Path | None = None,
     keep_system_includes: bool = False,
 ) -> None:
-    out_text = bundle_header_to_string(
+    # The repository URL comes first, as the reference that contest rules ask for in submitted code.
+    # It stays out of bundle_header_to_string so that the verify hashes do not depend on it.
+    out_text = f"// {mkdocs_setting('repo_url')}\n" + bundle_header_to_string(
         input_path,
         include_dirs,
         project_root,

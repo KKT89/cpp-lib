@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 
@@ -13,3 +14,9 @@ DOCSRC_LIBRARY = DOCSRC / "library"
 DOCSRC_NOTE = DOCSRC / "note"
 STATUS_PATH = VERIFY_ROOT / "status.json"
 JUDGES_PATH = VERIFY_ROOT / "judges.json"
+
+
+def mkdocs_setting(key: str) -> str:
+    """Return a top-level value of mkdocs.yml, such as site_url or repo_url."""
+    config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    return re.search(rf"^{key}:\s*(\S+)", config, re.MULTILINE).group(1)
