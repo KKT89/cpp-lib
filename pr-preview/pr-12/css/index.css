@@ -1,0 +1,85 @@
+/* Library Top の一覧（scripts/docs.py が .library-index の中にリストを生成する）。 */
+
+.md-typeset .library-index ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.md-typeset .library-index ul li {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  column-gap: 1.2rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+/* ライブラリごとに罫線で区切る。サブライブラリは親と同じ枠に入れる */
+.md-typeset .library-index > ul > li {
+  padding: 0.55rem 0;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .library-index li > p {
+  margin: 0;
+}
+
+.md-typeset .library-index li > p:first-child a {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset .library-index li > p:first-child a:hover,
+.md-typeset .library-index li > p:first-child a:focus {
+  color: var(--md-accent-fg-color);
+  text-decoration: underline;
+}
+
+.md-typeset .library-index li > p:nth-child(2) {
+  font-size: 0.9em;
+  color: var(--md-default-fg-color--light);
+  text-wrap: pretty;
+}
+
+/* サブライブラリ: 親の下に字下げして並べる */
+.md-typeset .library-index ul li ul {
+  grid-column: 1 / -1;
+  margin: 0.35rem 0 0;
+}
+
+.md-typeset .library-index ul li ul li {
+  padding: 0.15rem 0;
+}
+
+.md-typeset .library-index li li > p:first-child {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+.md-typeset .library-index li li > p:first-child::before {
+  position: absolute;
+  top: 0.3em;
+  left: 0.15em;
+  width: 1em;
+  height: 1em;
+  content: "";
+  background-color: var(--md-default-fg-color--lighter);
+  -webkit-mask: var(--kkt-sub-icon) center / contain no-repeat;
+  mask: var(--kkt-sub-icon) center / contain no-repeat;
+}
+
+.md-typeset .library-index li li > p:first-child a {
+  font-weight: 500;
+}
+
+/* lucide/corner-down-right（サイドバーのサブライブラリと同じアイコン） */
+:root {
+  --kkt-sub-icon: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m15 10 5 5-5 5'/><path d='M4 4v7a4 4 0 0 0 4 4h12'/></svg>");
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .library-index ul li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
