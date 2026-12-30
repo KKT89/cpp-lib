@@ -1,12 +1,10 @@
+# Zensical の設定（Zensical は mkdocs.yml をそのまま読む）
+
 # Project information
 site_name: KKT89's Library
 site_url: https://kkt89.github.io/cpp-lib/
-docs_dir: docsrc
+docs_dir: .docs # scripts/docs.py が docsrc/ から生成する
 strict: true
-
-validation:
-  nav:
-    omitted_files: ignore
 
 # Repository
 repo_name: KKT89/cpp-lib
@@ -15,6 +13,7 @@ repo_url: https://github.com/KKT89/cpp-lib
 # Configuration
 theme:
   name: material
+  variant: classic # Material for MkDocs の見た目を保つ（css/ のカスタム CSS が前提にしている）
   font:
     text: Noto Sans JP
     code: Inconsolata
@@ -41,14 +40,9 @@ theme:
 
 # Plugins
 plugins:
-  - search:
-      lang: ja
-  - open-in-new-tab:
+  - search: # 検索の言語は theme.language に従う
   - tags:
-
-# Hooks
-hooks:
-  - scripts/mkdocs_hooks.py
+  - awesome-nav: # nav を .docs/.nav.yml から読む（scripts/docs.py が生成する）
 
 # Additional configuration
 extra_css:
@@ -62,6 +56,7 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js # KaTeX本体
   - https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js # $…$を検出し、描画するためのヘルパ
   - js/katex_init.js # SPA (instant loading) でも毎ページ描画させる初期化コード
+  - js/open_in_new_tab.js # 外部リンクを新しいタブで開く
 
 # Extensions
 markdown_extensions:
@@ -79,12 +74,3 @@ markdown_extensions:
       generic: true
   - toc: # 各ページ冒頭に自動で目次を生成。
       permalink: true
-
-# Page tree
-nav:
-  - Library:
-      - Library Top: library/index.md
-  - Verify:
-      - Verify Top: verify/index.md
-  - Note:
-      - Note Top: note/index.md
