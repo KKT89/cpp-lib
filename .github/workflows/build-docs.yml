@@ -2,43 +2,30 @@ name: Deploy docs
 
 on:
   push:
-    branches: [main]       # main ブランチへの push で自動実行
-  workflow_dispatch:       # 手動実行も可
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # リポジトリへの push を許可
+      contents: write
 
     steps:
-      # リポジトリ取得
       - uses: actions/checkout@v6
-        with:
-          fetch-depth: 1
-
-      # uv + Python をセットアップ
       - uses: astral-sh/setup-uv@v7
-
-      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: uv sync
+      - run: make docs
 
-      # ドキュメントをビルド
-      - name: Build site
-        run: uv run scripts/docs.py build
-
-      # gh-pages ブランチへデプロイ
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: site                 # デフォルトの出力先ディレクトリ
+          folder: site
           branch: gh-pages
-          clean-exclude: pr-preview/   # PR のプレビュー（preview-docs.yml）は消さない
-          force: false                 # プレビューの push と重なったら、上書きせずに rebase してやり直す
+          clean-exclude: pr-preview/
+          force: false   # プレビューの同時更新を上書きしない
           commit-message: 'deploy: ${{ github.sha }}'
           git-config-name: ${{ github.actor }}
           git-config-email: ${{ github.actor }}@users.noreply.github.com
