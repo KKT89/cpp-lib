@@ -1,4 +1,4 @@
-name: Deploy MkDocs
+name: Deploy docs
 
 on:
   push:
@@ -29,12 +29,16 @@ jobs:
 
       # ドキュメントをビルド
       - name: Build site
-        run: uv run mkdocs build --clean
+        run: uv run scripts/docs.py build
 
       # gh-pages ブランチへデプロイ
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}  # リポジトリ自動付与の token
-          publish_dir: ./site                        # デフォルトの出力先ディレクトリ
-          publish_branch: gh-pages
+          folder: site                 # デフォルトの出力先ディレクトリ
+          branch: gh-pages
+          clean-exclude: pr-preview/   # PR のプレビュー（preview-docs.yml）は消さない
+          force: false                 # プレビューの push と重なったら、上書きせずに rebase してやり直す
+          commit-message: 'deploy: ${{ github.sha }}'
+          git-config-name: ${{ github.actor }}
+          git-config-email: ${{ github.actor }}@users.noreply.github.com

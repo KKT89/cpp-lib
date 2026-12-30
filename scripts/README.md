@@ -2,8 +2,8 @@
 
 ## 手動で実行するもの
 
-ドキュメントの閲覧には `uv run mkdocs serve` を使います。
-
+- `docs.py`
+  ドキュメントのサイトを Zensical で作ります。`serve` はプレビューを起動してソースの変更に追従し、`build` は `site/` に出力します。Zensical に渡す前に、nav・bundle・index・Verify ページを生成し、`docsrc/` の写し（`.docs/`）にライブラリページ末尾の管理セクションを足します。
 - `check.py`
   規約のうち機械的に判定できるものを検査し、stale / 未登録の Verify を一覧で出します。`g++`（`CXX` で変更可）と `clang-format` が必要です。
 - `verify.py`
@@ -39,8 +39,6 @@ uv run scripts/verify.py stale
 
 ## 内部処理
 
-- `mkdocs_hooks.py`
-  nav の更新、bundle・index・Verify ページの生成を行います。
 - `_internal/docs_catalog.py`
   Library / Note のスキャン、nav / index 生成、ライブラリページ末尾の管理セクション生成を担当します。
 - `_internal/verify_docs.py`

@@ -6,7 +6,7 @@
 - このディレクトリは競技プログラミング用 C++ ライブラリ `cpp-lib` である。
 - 既存の構成・文体・整形を優先し、勝手に別方式へ変更しない。書き方に迷ったら「手本」と同じ形にする。
 - 単純な仕様に、既存の例外を救済する自動判定やフォールバックを勝手に追加しない。例外は報告に留める。
-- 次は生成物なので手で編集しない（正典は `.gitignore`）。`bundled/`、`site/`、`docsrc/verify/`（配下すべて）、`docsrc/library/index.md`、`docsrc/note/index.md`。
+- 次は生成物なので手で編集しない（正典は `.gitignore`）。`bundled/`、`site/`、`.docs/`（配下すべて）、`docsrc/verify/`（配下すべて）、`docsrc/library/index.md`、`docsrc/note/index.md`。
 - verify の追加・登録・検証はユーザー（人間）の作業である。エージェントは `verify/` 配下にファイルを作らず、stale の警告を消すために `verify/` を触ることもしない。ライブラリ追加・変更時に verify を用意する必要はなく、hpp と md だけでよい。
 - 説明文では受動態を避ける。ライブラリは機能を提供する側なので、「〜される」より「〜する」「〜を返す」「〜を管理する」のように書く。
 
@@ -50,7 +50,7 @@ docsrc/library/<category>/<name>.md    説明ページ
 ```
 
 - `<category>` は既存カテゴリに合わせる。ファイル名は `snake_case` にする。
-- hpp と md の相対パスは拡張子以外一致させ、`<category>/<name>` の 2 階層ちょうどに置く。`scripts/mkdocs_hooks.py` はこの対応をもとに、各ページへ `## Code` / `## Bundled` / `## Verify` / `## Sub Libraries` を自動挿入する。
+- hpp と md の相対パスは拡張子以外一致させ、`<category>/<name>` の 2 階層ちょうどに置く。`scripts/docs.py` はこの対応をもとに、各ページへ `## Code` / `## Bundled` / `## Verify` / `## Sub Libraries` を自動挿入する。
 
 ### サブライブラリ
 
@@ -131,7 +131,7 @@ T ans = ex.query();   // 答えを取得
 - 先頭は `# タイトル`。タイトルの次に空行を入れ、概要文を書く。
 - 基本的に `## Interface` を置き、使い方を短い C++ コードで示す。必要な場合のみ `## Notes` を追加する。
 - Interface の行末コメントは `//` の開始位置を揃える。同じコードブロック内で最も長いコード部分（コメントのない行も含める）を基準にし、その後ろに半角スペース 3 個を空けた列に置く。タブは使わない。コメントは短く、利用方法・計算量・前提を書く。
-- `## Code`、`## Bundled`、`## Verify`、`## Sub Libraries`、`## Parent Library` は `mkdocs_hooks.py` が自動生成するため手で書かない。
+- `## Code`、`## Bundled`、`## Verify`、`## Sub Libraries`、`## Parent Library` は `docs.py` が自動生成するため手で書かない。
 - 概要文・Notes・Interface のコメントでは受動態を避ける。
     - よい例: `整数の多重集合を管理し、XOR に関するクエリを高速に処理します。`
     - 避ける例: `整数の多重集合が管理され、XOR に関するクエリが処理されます。`
