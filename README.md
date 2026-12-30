@@ -4,13 +4,13 @@
 
 ## リファレンス生成方法
 
-[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) を用いて作成しています。
+[Zensical](https://zensical.org/) を用いて作成しています。
 
 ### クイックスタート
 
 ```shell
 $ uv sync
-$ uv run mkdocs serve
+$ uv run scripts/docs.py serve
 ```
 
 ### プレビュー

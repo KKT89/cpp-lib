@@ -46,7 +46,7 @@ jobs:
         if: github.event.action != 'closed'
         run: |
           sed -i "s|^site_url: .*|&$PREVIEW_DIR/|" mkdocs.yml
-          uv run mkdocs build --clean
+          uv run scripts/docs.py build
           find site -name '*.html' -exec sed -i 's|<head>|<head><meta name="robots" content="noindex">|' {} +
           echo "$HEAD_SHA" > site/commit.txt
 
