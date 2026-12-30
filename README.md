@@ -13,6 +13,10 @@ $ uv sync
 $ uv run mkdocs serve
 ```
 
+### プレビュー
+
+pull request を作ると、GitHub Actions がその内容のサイトを `https://kkt89.github.io/cpp-lib/pr-preview/pr-<番号>/` に公開し、URL を PR にコメントします。PR を閉じると削除します。
+
 ### 開発用スクリプト
 
 規約の検査・提出用コードの生成・検証状況の管理は [`scripts/README.md`](scripts/README.md) を参照してください。
