@@ -58,10 +58,4 @@ uv run scripts/verify.py add main.cpp \
 
 ### 検証
 
-main に push すると、stale な verify があるときは GitHub Actions が `verify/status.json` を更新する PR を作ります。AC を確認したらマージします。PR の作成には、リポジトリ設定の「Allow GitHub Actions to create and approve pull requests」が必要です。
-
-手元で記録する場合は、次のスクリプトを実行します。
-
-```shell
-uv run scripts/verify.py mark --all
-```
+main に push すると、stale な verify があるときは GitHub Actions が `verify/status.json` を更新する PR を作ります。AC を確認したらマージします。
