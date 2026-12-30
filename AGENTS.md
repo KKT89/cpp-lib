@@ -22,11 +22,12 @@
 どの作業でも、変更したら `cpp-lib` 直下で次を実行し、通るまで直す。
 
 ```shell
-uv run scripts/check.py
+make check
 ```
 
-- `check.py` は、この文書の規約のうち機械的に判定できるものを検査する（一覧は `--help`）。
-- 最後に stale / 未登録の verify を列挙する。検査の成否には含めない。
+- `make check` は、この文書の規約のうち機械的に判定できるものを、clang-format・コンパイラ・`scripts/conventions.py`・docs の build で検査する（内訳は `Makefile`）。
+- PR では GitHub Actions が、同じ検査に clang-tidy と verify のコンパイルを加えて実行する。この 2 つを手元で実行できる環境では、`make ci` でまとめて実行する。
+- docs の build は、stale / 未登録の verify を列挙する。検査の成否には含めない。
 
 ## 手本
 
@@ -89,7 +90,7 @@ struct Example {
 - C++20 の範囲で書く。
 - 先頭は必ず `#pragma once`。
 - ヘッダ内で `#include <bits/stdc++.h>` や `using namespace std;` は使わない。
-- 必要な標準ヘッダを明示的に include する。
+- 必要な標準ヘッダを明示的に include し、使わないヘッダは include しない。clang-tidy が過不足を検査するが、テンプレートの引数に依存する呼び出し（`std::min(x, y)` など）の不足は検出しない。使っている include を未使用と判定したときは、その行に `// IWYU pragma: keep` を付ける。
 - 標準ライブラリ名は `std::vector` のように `std::` を付ける。
 - ローカル依存は `#include "math/static_modint.hpp"` のように `include/` からの相対パスで書く。
 - ヘッダ単体で include できるように、依存を利用者側に押し付けない。
@@ -140,8 +141,8 @@ T ans = ex.query();   // 答えを取得
 
 ## コミット
 
-- 変更を終えて `uv run scripts/check.py` が通ったら、変更の要約、stale になる verify、メッセージ案を示し、ユーザーの承認を得てからコミットする。Claude Code では `git commit` 実行時の確認ダイアログが承認にあたる。
-- push は、ユーザーに頼まれたときだけ行う。
+- 変更を終えて `make check` が通ったら、変更の要約、stale になる verify、メッセージ案を示し、ユーザーの承認を得てからコミットする。Claude Code では `git commit` 実行時の確認ダイアログが承認にあたる。
+- push は、ユーザーに頼まれたときだけ行う。main へは直接 push せず、ブランチを push して PR にし、CI が通ってからマージする。
 - 1 コミット 1 目的にする。hpp と、対になる md の変更は同じコミットに入れる。
 - メッセージは英語で `<type>(<scope>): <summary>` の 1 行にする（例: `feat(segtree): add max_right and min_left`）。理由が 1 行で伝わらない修正だけ本文を付ける。
     - `type`: `feat`（ライブラリ・機能の追加）、`fix`、`refactor`、`style`、`docs`（md・note だけの変更）、`test`（verify の追加）、`chore`、`ci`。
