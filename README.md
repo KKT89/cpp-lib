@@ -2,6 +2,17 @@
 
 [![pages](https://img.shields.io/badge/pages-GitHub%20Pages-blue)](https://kkt89.github.io/cpp-lib/)
 
+## 一括 include
+
+コンパイラの検索パスに `include/` を追加すると、カテゴリ単位または全体をまとめて読み込めます。
+
+```cpp
+#include "math/all"  // 数学
+#include "all"       // 全カテゴリ
+```
+
+公開ヘッダを追加・改名・削除したときは、`make generate-all` で一括ヘッダを更新し、変更を一緒にコミットしてください。
+
 ## リファレンス生成方法
 
 [Zensical](https://zensical.org/) を用いて作成しています。

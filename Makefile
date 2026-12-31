@@ -8,17 +8,20 @@ CLANG_TIDY ?= clang-tidy
 CXXFLAGS := -std=c++20 -I include
 
 HEADERS := $(shell find include -name '*.hpp' | sort)
-LIBRARIES := $(HEADERS:include/%=%)
+LIBRARIES := $(HEADERS:include/%=%) $(patsubst include/%,%,$(sort $(wildcard include/all include/*/all)))
 VERIFY := $(shell find verify -name '*.cpp' | sort)
 
 CHECK := format compile conventions docs
 CI := $(CHECK) tidy compile-verify
 
-.PHONY: check ci ci-targets format tidy compile compile-verify conventions docs
+.PHONY: generate-all check ci ci-targets format tidy compile compile-verify conventions docs
 
 check: $(CHECK)
 
 ci: $(CI)
+
+generate-all:
+	uv run scripts/generate_all.py
 
 # Actions で検査ごとに時間を計測する。
 ci-targets:
@@ -49,6 +52,7 @@ compile-verify:
 
 # 標準のツールが検査しない規約（配置、md の書式など）
 conventions:
+	uv run scripts/generate_all.py --check
 	uv run scripts/conventions.py
 
 # docs を build できる（mkdocs.yml の strict により、警告でも失敗する）

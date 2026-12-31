@@ -1,0 +1,10 @@
+#pragma once
+
+#include "segtree/dual_segtree.hpp"
+#include "segtree/lazy_segtree.hpp"
+#include "segtree/persistent_segtree.hpp"
+#include "segtree/range_add_point_get.hpp"
+#include "segtree/range_add_range_min.hpp"
+#include "segtree/range_add_range_sum.hpp"
+#include "segtree/range_affine_point_get.hpp"
+#include "segtree/segtree.hpp"
