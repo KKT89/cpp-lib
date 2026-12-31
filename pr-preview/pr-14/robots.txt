@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kkt89.github.io/cpp-lib/sitemap.xml
