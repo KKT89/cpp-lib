@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from bundle_header import bundle
+from generate_all import generate_all
 
 LIB_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INCLUDE_DIR = LIB_ROOT / "include"
@@ -68,6 +69,7 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        generate_all()
         text = bundle(args.input, [DEFAULT_INCLUDE_DIR, *args.include_dir])
     except FileNotFoundError as e:
         print(f"input not found: {e}", file=sys.stderr)

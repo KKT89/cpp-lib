@@ -2,6 +2,13 @@
 
 [![pages](https://img.shields.io/badge/pages-GitHub%20Pages-blue)](https://kkt89.github.io/cpp-lib/)
 
+## 一括 include
+
+```cpp
+#include "math/all"  // 数学
+#include "all"       // 全カテゴリ
+```
+
 ## リファレンス生成方法
 
 [Zensical](https://zensical.org/) を用いて作成しています。
