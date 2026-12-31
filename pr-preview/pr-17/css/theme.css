@@ -1,0 +1,107 @@
+/* 配色と本文の体裁。Zensical（modern variant）の CSS 変数を上書きする。 */
+
+:root {
+  /* 現在地の目印。タブ・サイドバー・目次・ページタイトルで同じ色を使う */
+  --kkt-marker: #f7c815;
+}
+
+/* ライト: 青をリンクと操作に使う */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1b6ac9;
+  --md-primary-fg-color--light: #4a8be0;
+  --md-primary-fg-color--dark: #134f99;
+  --md-accent-fg-color: #1b6ac9;
+  --md-accent-fg-color--transparent: #1b6ac914;
+  --md-typeset-a-color: #1b6ac9;
+
+  --md-default-fg-color: #141d2bf0;
+  --md-default-fg-color--light: #141d2ba3;
+  --md-default-fg-color--lighter: #141d2b57;
+  --md-default-fg-color--lightest: #141d2b14;
+
+  --md-code-fg-color: #2b384a;
+  --md-code-bg-color: #f4f6fa;
+  --md-code-bg-color--light: #f4f6fab3;
+  --md-code-bg-color--lighter: #f4f6fa4d;
+}
+
+/* ダーク: 紺の地に、黄をリンクと操作に使う */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #ffcc33;
+  --md-primary-fg-color--light: #ffd966;
+  --md-primary-fg-color--dark: #e6b000;
+  --md-accent-fg-color: #ffcc33;
+  --md-accent-fg-color--transparent: #ffcc331f;
+  --md-typeset-a-color: #ffcc33;
+
+  --md-default-fg-color: #c8d3f5e6;
+  --md-default-fg-color--light: #c8d3f599;
+  --md-default-fg-color--lighter: #c8d3f552;
+  --md-default-fg-color--lightest: #c8d3f51f;
+
+  --md-default-bg-color: #181a25;
+  --md-default-bg-color--light: #181a258a;
+  --md-default-bg-color--lighter: #181a2542;
+  --md-default-bg-color--lightest: #181a2512;
+}
+
+/* 本文。和文が詰まって見えないよう、テーマの負の字間を戻す */
+.md-typeset {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.md-typeset h1 {
+  margin-bottom: 1em;
+  font-weight: 700;
+  font-feature-settings: "palt";
+  letter-spacing: 0;
+}
+
+.md-typeset h1::after {
+  display: block;
+  width: 2.4rem;
+  height: 0.2rem;
+  margin-top: 0.6rem;
+  content: "";
+  background: var(--kkt-marker);
+  border-radius: 0.1rem;
+}
+
+.md-typeset h2 {
+  padding-bottom: 0.3em;
+  margin-top: 2.2em;
+  font-size: 1.35em;
+  font-feature-settings: "palt";
+  letter-spacing: 0;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h3 {
+  margin-top: 1.8em;
+  font-size: 1.1em;
+  letter-spacing: 0;
+}
+
+.md-typeset a {
+  text-decoration-thickness: 0.05rem;
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  text-decoration-color: currentcolor;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.6em 1.6em;
+}
+
+/* 画面より幅の広い数式は、ページごとではなく数式の中で横にスクロールする */
+.md-typeset .katex-display {
+  padding: 0.2em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
