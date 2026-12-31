@@ -37,6 +37,9 @@
         <loc>https://kkt89.github.io/cpp-lib/library/math/linear_sieve/</loc>
       </url>
       <url>
+        <loc>https://kkt89.github.io/cpp-lib/library/math/primitive_root/</loc>
+      </url>
+      <url>
         <loc>https://kkt89.github.io/cpp-lib/library/math/segmented_factorize/</loc>
       </url>
       <url>
@@ -128,6 +131,9 @@
       </url>
       <url>
         <loc>https://kkt89.github.io/cpp-lib/verify/library_checker/primality_test/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/verify/library_checker/primitive_root/</loc>
       </url>
       <url>
         <loc>https://kkt89.github.io/cpp-lib/verify/library_checker/range_affine_point_get/</loc>
