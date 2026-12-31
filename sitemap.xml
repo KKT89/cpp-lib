@@ -49,6 +49,9 @@
         <loc>https://kkt89.github.io/cpp-lib/library/math/static_modint_998244353/</loc>
       </url>
       <url>
+        <loc>https://kkt89.github.io/cpp-lib/library/polynomial/convolution/</loc>
+      </url>
+      <url>
         <loc>https://kkt89.github.io/cpp-lib/library/segtree/dual_segtree/</loc>
       </url>
       <url>
@@ -119,6 +122,9 @@
       </url>
       <url>
         <loc>https://kkt89.github.io/cpp-lib/verify/library_checker/binomial_coefficient_prime_mod/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/verify/library_checker/convolution_mod/</loc>
       </url>
       <url>
         <loc>https://kkt89.github.io/cpp-lib/verify/library_checker/factorize/</loc>
