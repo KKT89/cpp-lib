@@ -5,9 +5,9 @@
 ## Interface
 
 ```cpp
-using mint = static_modint<998244353>;
-vector<mint> a = {1, 2, 3}, b = {4, 5};
-auto c = convolution(a, b);               // {4, 13, 22, 15}
+using modint = static_modint<998244353>;
+vector<modint> a = {1, 2, 3}, b = {4, 5};
+auto c = convolution(a, b);                 // {4, 13, 22, 15}
 ```
 
 ## Notes
