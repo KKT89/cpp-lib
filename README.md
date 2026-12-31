@@ -4,11 +4,7 @@
 
 ## 一括 include
 
-一括ヘッダは Git で管理しているため、clone 直後から使えます。
-同じリポジトリ内の PR では、GitHub Actions が公開ヘッダの増減に合わせて一括ヘッダを更新し、差分があるときだけ PR ブランチにコミットします。
-手元では `make check` や `scripts/combine.py` でも更新します。一括ヘッダだけ更新するには `make generate-all` を実行してください。
-
-コンパイラの検索パスに `include/` を追加すると、カテゴリ単位または全体をまとめて読み込めます。
+コンパイル時に `-Iinclude` を指定します。
 
 ```cpp
 #include "math/all"  // 数学
