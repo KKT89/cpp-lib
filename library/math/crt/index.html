@@ -2597,7 +2597,7 @@
 
 
 <h1 id="_1">中国剰余定理<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>中国剰余定理 (CRT) の拡張版です。法が互いに素でない場合も正しく動作します。</p>
+<p>法が互いに素でない場合にも対応</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -2607,9 +2607,9 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>r.size() == m.size()</code>、<code>m[i] &gt;= 1</code> を仮定します。法の最小公倍数は <code>long long</code> に収まる必要があります。</li>
-<li>解が存在しないとき <code>{0, 0}</code>、空入力のとき <code>{0, 1}</code> を返します。</li>
-<li>返り値の <code>x</code> は最小の非負解です。</li>
+<li><code>crt(r, m)</code> は、すべての <span class="arithmatex">\(i\)</span> について <span class="arithmatex">\(x \equiv r_i \pmod{m_i}\)</span> を満たす最小の非負整数 <span class="arithmatex">\(x\)</span> と、法の最小公倍数を返します。</li>
+<li><code>r</code> と <code>m</code> の要素数をそろえ、各 <code>m[i]</code> には正の整数を指定します。法の最小公倍数は <code>long long</code> の範囲に収めてください。</li>
+<li>解が存在しない場合は <code>{0, 0}</code>、入力が空の場合は <code>{0, 1}</code> を返します。</li>
 </ul>
 <h2 id="code">Code<a class="headerlink" href="#code" title="Permanent link">&para;</a></h2>
 <p>Source: <code>math/crt.hpp</code></p>

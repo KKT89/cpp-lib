@@ -2597,7 +2597,7 @@
 
 
 <h1 id="_1">剰余演算<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>64bit 非負整数の剰余乗算・累乗を計算します。</p>
+<p>64 bit 非負整数の剰余乗算・累乗</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mod_mul</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">mod</span><span class="p">);</span><span class="w">   </span><span class="c1">// a * b mod mod, O(1)</span>
@@ -2605,10 +2605,10 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>引数・返り値は <code>std::uint64_t</code> です。<span class="arithmatex">\(a,b,n\)</span> は非負とし、<span class="arithmatex">\(1 \le \mathrm{mod} &lt; 2^{64}\)</span> を仮定します。</li>
-<li>乗算の中間値に <code>__uint128_t</code> を使い、返り値を <span class="arithmatex">\([0,\mathrm{mod})\)</span> に収めます。</li>
-<li><code>mod_pow(a, 0, mod)</code> は <span class="arithmatex">\(1 \bmod \mathrm{mod}\)</span> を返します。法が <span class="arithmatex">\(1\)</span> なら常に <span class="arithmatex">\(0\)</span> です。</li>
-<li>空間計算量は <span class="arithmatex">\(O(1)\)</span> です。</li>
+<li>引数と返り値の型は <code>std::uint64_t</code> です。法には <span class="arithmatex">\(1 \le \mathrm{mod} &lt; 2^{64}\)</span> の整数を指定します。</li>
+<li>乗算の中間値には <code>__uint128_t</code> を使い、結果は <span class="arithmatex">\([0,\mathrm{mod})\)</span> の範囲で返します。</li>
+<li><code>mod_pow(a, 0, mod)</code> は <span class="arithmatex">\(1 \bmod \mathrm{mod}\)</span> を返します。法が <span class="arithmatex">\(1\)</span> の場合はどちらの関数も常に <span class="arithmatex">\(0\)</span> を返します。</li>
+<li>空間計算量はどちらも <span class="arithmatex">\(O(1)\)</span> です。</li>
 </ul>
 <h2 id="code">Code<a class="headerlink" href="#code" title="Permanent link">&para;</a></h2>
 <p>Source: <code>math/mod_arithmetic.hpp</code></p>

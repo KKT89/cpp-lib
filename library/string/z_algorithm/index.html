@@ -2619,9 +2619,10 @@
 
 
 <h1 id="z-algorithm">Z Algorithm<a class="headerlink" href="#z-algorithm" title="Permanent link">&para;</a></h1>
-<p>文字列（または任意の列） <code>s</code> に対して、<code>s</code> と <code>s[i..]</code> の最長共通接頭辞の長さを求めます。</p>
+<p>列 <span class="arithmatex">\(S\)</span> と各接尾辞の最長共通接頭辞の長さを <span class="arithmatex">\(O(|S|)\)</span> 時間で求めます</p>
+<p>列 <span class="arithmatex">\(S\)</span> の長さを <span class="arithmatex">\(n\)</span> とすると、各 <span class="arithmatex">\(i\)</span> に対して次の値を求めます。</p>
 <div class="arithmatex">\[
-z[i] = \max \{ k \mid s[0..k) = s[i..i+k) \}, \quad z[0] = n
+z[i] = \max \{ k \mid S[0..k) = S[i..i+k) \}, \quad z[0] = n
 \]</div>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -2630,7 +2631,8 @@ z[i] = \max \{ k \mid s[0..k) = s[i..i+k) \}, \quad z[0] = n
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>入力は空でない列とし、要素同士を <code>==</code> で比較できることを仮定します。</li>
+<li>空でない文字列または列を指定します。各要素は <code>==</code> で比較できる必要があります。</li>
+<li><code>z[i]</code> は、列全体と位置 <code>i</code> から始まる接尾辞を先頭から比較したときに、連続して一致する要素の個数です。<code>z[0]</code> は列の長さです。</li>
 </ul>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
 <ul>

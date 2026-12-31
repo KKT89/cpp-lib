@@ -2641,7 +2641,7 @@
 
 
 <h1 id="modint-static">modint (static)<a class="headerlink" href="#modint-static" title="Permanent link">&para;</a></h1>
-<p>コンパイル時定数の mod を持つ modint です。</p>
+<p>コンパイル時に法を指定する modint</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -2659,8 +2659,9 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>1 &lt;= mod</code> を想定します。</li>
-<li><code>/</code> と <code>inv()</code> は法が素数で、除数・逆元を求める値が非零であることを仮定します。<code>pow(n)</code> は <span class="arithmatex">\(n \ge 0\)</span> 用です。</li>
+<li>テンプレート引数には <span class="arithmatex">\(1\)</span> 以上の法を指定します。</li>
+<li>除算と <code>inv()</code> は法が素数の場合に使えます。除数と逆元を求める値は非零とします。</li>
+<li><code>pow(n)</code> には非負の指数を指定します。</li>
 </ul>
 <h2 id="sub-libraries">Sub Libraries<a class="headerlink" href="#sub-libraries" title="Permanent link">&para;</a></h2>
 <ul>

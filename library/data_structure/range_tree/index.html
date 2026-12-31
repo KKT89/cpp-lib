@@ -2619,7 +2619,7 @@
 
 
 <h1 id="range-tree">Range Tree<a class="headerlink" href="#range-tree" title="Permanent link">&para;</a></h1>
-<p>候補点を事前登録し、可換モノイド上の一点更新と二次元矩形積を処理します。</p>
+<p>更新候補点を事前に登録し、可換モノイド上の一点更新・二次元矩形積を処理します</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -2628,7 +2628,7 @@
 <span class="normal">5</span>
 <span class="normal">6</span>
 <span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">RangeTree</span><span class="o">&lt;</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tree</span><span class="p">;</span>
-<span class="n">tree</span><span class="p">.</span><span class="n">add_point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">                   </span><span class="c1">// 更新候補点 (x, y) を登録</span>
+<span class="n">tree</span><span class="p">.</span><span class="n">add_point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">                   </span><span class="c1">// 更新候補の点 (x, y) を登録</span>
 <span class="n">tree</span><span class="p">.</span><span class="n">build</span><span class="p">();</span><span class="w">                           </span><span class="c1">// 登録した候補点から構築, O(N log N)</span>
 <span class="n">tree</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span><span class="w">                  </span><span class="c1">// (x, y) の値を op(現在値, value) に更新, O(log^2 N)</span>
 <span class="n">tree</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span><span class="w">                  </span><span class="c1">// (x, y) の値を value に更新, O(log^2 N)</span>
@@ -2637,9 +2637,8 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>add_point</code> をすべて呼んだ後に <code>build</code> を一度だけ呼びます。</li>
-<li><code>add</code>、<code>set</code>、<code>get</code> には、<code>add_point</code> で登録した点を指定します。</li>
-<li>各点の初期値は <code>e()</code> です。</li>
+<li>更新する可能性のある点をすべて <code>add_point</code> で登録してから、<code>build</code> を一度だけ呼びます。各点の初期値は <code>e()</code> です。</li>
+<li><code>add</code>、<code>set</code>、<code>get</code> には登録した点を指定します。<code>prod</code> の矩形の境界は事前に登録する必要がありません。</li>
 </ul>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
 <ul>

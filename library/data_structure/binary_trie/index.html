@@ -2619,7 +2619,7 @@
 
 
 <h1 id="binary-trie">Binary Trie<a class="headerlink" href="#binary-trie" title="Permanent link">&para;</a></h1>
-<p>整数の多重集合を管理し、XOR に関するクエリを高速に処理する Trie 木です。</p>
+<p>整数の多重集合を管理する二分 Trie 木</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -2630,12 +2630,12 @@
 <span class="normal"> 7</span>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">BinaryTrie</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">LOG</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bt</span><span class="p">;</span><span class="w">                </span><span class="c1">// 空の集合で初期化 (T は整数型, LOG はビット幅)</span>
-<span class="n">bt</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">                        </span><span class="c1">// 要素数が n になるまで追加する領域を確保</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">BinaryTrie</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">LOG</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bt</span><span class="p">;</span><span class="w">                </span><span class="c1">// 空の多重集合を作成 (T は整数型, LOG はビット幅)</span>
+<span class="n">bt</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">                        </span><span class="c1">// n 要素まで追加できる領域を確保</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bt</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w">                    </span><span class="c1">// 要素数</span>
 <span class="n">bt</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">                         </span><span class="c1">// x を追加</span>
-<span class="n">bt</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">                          </span><span class="c1">// x を1つ削除 (存在前提)</span>
-<span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bt</span><span class="p">[</span><span class="n">k</span><span class="p">];</span><span class="w">                          </span><span class="c1">// k 番目 (0-indexed) に小さい値を取得</span>
+<span class="n">bt</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">                          </span><span class="c1">// 集合に含まれる x を 1 つ削除</span>
+<span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bt</span><span class="p">[</span><span class="n">k</span><span class="p">];</span><span class="w">                          </span><span class="c1">// 小さい順に k 番目の値を取得 (0-indexed)</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bt</span><span class="p">.</span><span class="n">count_xor_leq</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span><span class="w">   </span><span class="c1">// x XOR val &lt;= k を満たす x の個数</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bt</span><span class="p">.</span><span class="n">cnt</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span><span class="w">                  </span><span class="c1">// idx を根とする部分木の要素数 (-1 なら 0)</span>
 <span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bt</span><span class="p">.</span><span class="n">ch</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span><span class="w">             </span><span class="c1">// idx の 0 側と 1 側の子</span>
@@ -2643,9 +2643,10 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>値と XOR クエリの <code>val</code>, <code>k</code> は <span class="arithmatex">\(0 \le x &lt; 2^{\mathrm{LOG}}\)</span> の範囲とし、<code>T</code> で表現できることを仮定します。</li>
-<li>ノード番号は根を <code>0</code> とし、存在しない子を <code>-1</code> とします。</li>
-<li><code>erase</code> はノードを解放しません。<code>ch</code> が返すノードにも、要素数が <span class="arithmatex">\(0\)</span> の場合があります。</li>
+<li>要素 <code>x</code> と <code>count_xor_leq(val, k)</code> の引数には、<code>T</code> で表現できる <span class="arithmatex">\(0\)</span> 以上 <span class="arithmatex">\(2^{\mathrm{LOG}}\)</span> 未満の整数を指定します。</li>
+<li><code>bt[k]</code> は重複を含めて昇順に並べたときの <span class="arithmatex">\(k\)</span> 番目の値を返します。添字は <span class="arithmatex">\(0\)</span> から始まります。</li>
+<li>根の番号は <code>0</code> です。<code>ch</code> は子が存在しない場合に <code>-1</code> を返します。</li>
+<li><code>erase</code> はノードを解放しないため、子が存在しても、その部分木の要素数が <span class="arithmatex">\(0\)</span> の場合があります。</li>
 </ul>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
 <ul>

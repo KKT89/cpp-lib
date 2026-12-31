@@ -2621,7 +2621,7 @@
 
 
 <h1 id="range-add-range-min">Range Add Range Min<a class="headerlink" href="#range-add-range-min" title="Permanent link">&para;</a></h1>
-<p><a href="../lazy_segtree/"><code>LazySegmentTree</code></a> を使って、区間加算・区間最小値取得を処理します。</p>
+<p><a href="../lazy_segtree/"><code>LazySegmentTree</code></a> を用いた区間加算・区間最小値取得</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -2633,9 +2633,9 @@
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">;</span><span class="w">         </span><span class="c1">// 空の木を構築</span>
-<span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">      </span><span class="c1">// 長さ n, 全要素 T() で初期化</span>
-<span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">   </span><span class="c1">// 長さ n, 全要素 x で初期化</span>
-<span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">      </span><span class="c1">// vector v で初期化</span>
+<span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">      </span><span class="c1">// 長さ n, 全要素を T() で初期化</span>
+<span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">   </span><span class="c1">// 長さ n, 全要素を x で初期化</span>
+<span class="n">RangeAddRangeMin</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">      </span><span class="c1">// 配列 v で初期化</span>
 <span class="n">seg</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">                </span><span class="c1">// [l, r) に x を加算, O(log n)</span>
 <span class="n">seg</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">                   </span><span class="c1">// i 番目の値を x に更新, O(log n)</span>
 <span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w">           </span><span class="c1">// [l, r) の最小値を取得, O(log n)</span>
@@ -2645,8 +2645,8 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>空区間の <code>query(l, l)</code> と空の木の <code>all_query()</code> は <code>std::numeric_limits&lt;T&gt;::max()</code> を返します。この値を空区間用に予約し、実値・加算後の実値には使いません。</li>
-<li>値と遅延加算の合成結果は <code>T</code> の範囲に収めます。</li>
+<li>空区間の <code>query(l, l)</code> と空の木の <code>all_query()</code> は <code>std::numeric_limits&lt;T&gt;::max()</code> を返します。この値は空区間を表すため、初期値や更新後の値には使えません。</li>
+<li>各要素の値と、遅延中の加算量の合計は <code>T</code> の範囲に収めてください。</li>
 </ul>
 <h2 id="parent-library">Parent Library<a class="headerlink" href="#parent-library" title="Permanent link">&para;</a></h2>
 <ul>

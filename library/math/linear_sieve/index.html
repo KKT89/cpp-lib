@@ -2597,14 +2597,14 @@
 
 
 <h1 id="_1">線形篩<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>線形篩 (Linear Sieve) により、<span class="arithmatex">\(n\)</span> 以下の各整数の最小素因数と素数リストを求めます。</p>
+<p><span class="arithmatex">\(n\)</span> 以下の素数と各整数の最小素因数を <span class="arithmatex">\(O(n)\)</span> 時間で求めます</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
 <span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">LinearSieve</span><span class="w"> </span><span class="nf">sieve</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">             </span><span class="c1">// n 以下を篩にかける, 時間・領域 O(n)</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">LinearSieve</span><span class="w"> </span><span class="nf">sieve</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">             </span><span class="c1">// n 以下の整数を篩にかける, 時間・領域 O(n)</span>
 <span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sieve</span><span class="p">.</span><span class="n">lp</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w">        </span><span class="c1">// i の最小素因数</span>
 <span class="kt">bool</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sieve</span><span class="p">.</span><span class="n">isprime</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">        </span><span class="c1">// i が素数なら true, O(1)</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sieve</span><span class="p">.</span><span class="n">primes</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w">   </span><span class="c1">// n 以下の素数の個数</span>
@@ -2613,9 +2613,9 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><span class="arithmatex">\(n \ge 0\)</span>、<code>isprime(i)</code> は <span class="arithmatex">\(0 \le i \le n\)</span>、<code>factorize(x)</code> は <span class="arithmatex">\(1 \le x \le n\)</span> を仮定します。</li>
-<li><code>lp</code>, <code>primes</code> は <code>vector&lt;long long&gt;</code> です。<code>lp[0] = -1</code>、<span class="arithmatex">\(n \ge 1\)</span> のとき <code>lp[1] = -1</code> です。</li>
-<li><code>factorize(x)</code> は <code>vector&lt;pair&lt;long long, int&gt;&gt;</code> を返します。<span class="arithmatex">\(x=1\)</span> の結果は空です。</li>
+<li>構築時に <span class="arithmatex">\(n \ge 0\)</span> を指定します。<code>isprime(i)</code> は <span class="arithmatex">\(0 \le i \le n\)</span>、<code>factorize(x)</code> は <span class="arithmatex">\(1 \le x \le n\)</span> の範囲で使えます。</li>
+<li><code>lp</code> と <code>primes</code> の型は <code>vector&lt;long long&gt;</code> です。<code>lp[0]</code> と、<span class="arithmatex">\(n \ge 1\)</span> のときの <code>lp[1]</code> は <code>-1</code> です。</li>
+<li><code>factorize(x)</code> は素因数と指数の組を <code>vector&lt;pair&lt;long long, int&gt;&gt;</code> で返します。<span class="arithmatex">\(x=1\)</span> の場合は空の列を返します。</li>
 </ul>
 <h2 id="code">Code<a class="headerlink" href="#code" title="Permanent link">&para;</a></h2>
 <p>Source: <code>math/linear_sieve.hpp</code></p>

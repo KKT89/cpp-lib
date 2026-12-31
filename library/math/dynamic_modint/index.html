@@ -2619,7 +2619,7 @@
 
 
 <h1 id="modint-dynamic">modint (dynamic)<a class="headerlink" href="#modint-dynamic" title="Permanent link">&para;</a></h1>
-<p>テンプレート引数 <code>id</code> ごとに法を持つ動的 modint です。複数の mod を同時に扱えます。</p>
+<p>実行時に法を指定する modint</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -2633,8 +2633,8 @@
 <span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">modint0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dynamic_modint</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="n">modint1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dynamic_modint</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
 
-<span class="n">modint0</span><span class="o">::</span><span class="n">set_mod</span><span class="p">(</span><span class="mi">1000000007</span><span class="p">);</span><span class="w">        </span><span class="c1">// 利用前に mod を設定</span>
-<span class="n">modint1</span><span class="o">::</span><span class="n">set_mod</span><span class="p">(</span><span class="mi">998244353</span><span class="p">);</span><span class="w">         </span><span class="c1">// id ごとに別の mod を設定できる</span>
+<span class="n">modint0</span><span class="o">::</span><span class="n">set_mod</span><span class="p">(</span><span class="mi">1000000007</span><span class="p">);</span><span class="w">        </span><span class="c1">// 使用前に法を設定</span>
+<span class="n">modint1</span><span class="o">::</span><span class="n">set_mod</span><span class="p">(</span><span class="mi">998244353</span><span class="p">);</span><span class="w">         </span><span class="c1">// 異なる id に別の法を設定</span>
 
 <span class="n">modint0</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
 <span class="n">modint0</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">                   </span><span class="c1">// O(log mod)</span>
@@ -2643,9 +2643,10 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>法は <span class="arithmatex">\(1 \le m &lt; 2^{63}\)</span> とします。</li>
-<li><code>/</code> と <code>inv()</code> は法が素数で、除数・逆元を求める値が非零であることを仮定します。<code>pow(n)</code> は <span class="arithmatex">\(n \ge 0\)</span> 用です。</li>
-<li><code>set_mod</code> で法を変えた後は、同じ <code>id</code> の既存の値を作り直してください。</li>
+<li>法 <span class="arithmatex">\(m\)</span> の範囲は <span class="arithmatex">\(1 \le m &lt; 2^{63}\)</span> です。テンプレート引数 <code>id</code> ごとに異なる法を設定できます。</li>
+<li><code>set_mod</code> で法を変更したら、同じ <code>id</code> の値はすべて作り直してください。</li>
+<li>除算と <code>inv()</code> は法が素数の場合に使えます。除数と逆元を求める値は非零とします。</li>
+<li><code>pow(n)</code> には非負の指数を指定します。</li>
 </ul>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
 <ul>

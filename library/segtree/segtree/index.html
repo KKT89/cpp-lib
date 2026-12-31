@@ -2619,7 +2619,7 @@
 
 
 <h1 id="segment-tree">Segment Tree<a class="headerlink" href="#segment-tree" title="Permanent link">&para;</a></h1>
-<p>モノイド <span class="arithmatex">\((S, \text{op}, e)\)</span> 上の一点更新・区間クエリを非再帰で処理するセグメント木です。</p>
+<p>モノイド上の一点更新・区間積に対応するセグメント木</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -2627,9 +2627,9 @@
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">SegmentTree</span><span class="o">&lt;</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="c1">// 長さ n, 全要素 e() で初期化</span>
-<span class="n">SegmentTree</span><span class="o">&lt;</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">   </span><span class="c1">// vector v で初期化</span>
-<span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w">          </span><span class="c1">// [l, r) の op 集約値を取得, O(log n)</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">SegmentTree</span><span class="o">&lt;</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="c1">// 長さ n, 全要素を e() で初期化</span>
+<span class="n">SegmentTree</span><span class="o">&lt;</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seg</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">   </span><span class="c1">// 配列 v で初期化</span>
+<span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w">          </span><span class="c1">// [l, r) の積を取得, O(log n)</span>
 <span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w">                   </span><span class="c1">// i 番目の要素を取得, O(1)</span>
 <span class="n">seg</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">                  </span><span class="c1">// i 番目の要素を x に更新, O(log n)</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">max_right</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span><span class="w">    </span><span class="c1">// f(query(l, r)) を満たす最大 r, O(log n)</span>
@@ -2660,7 +2660,8 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>探索の判定 <code>f</code> は <code>f(e()) == true</code> を満たし、区間を伸ばすと <code>true</code> から <code>false</code> にだけ変化する必要があります。</li>
+<li><code>op</code> と <code>e()</code> でモノイドを定義します。各操作は再帰を使わずに処理します。</li>
+<li><code>max_right</code> と <code>min_left</code> には、<code>f(e()) == true</code> を満たす判定関数 <code>f</code> を指定します。区間を伸ばすにつれて判定が一度 <code>false</code> になったら、それ以降も <code>false</code> である必要があります。</li>
 </ul>
 <h2 id="code">Code<a class="headerlink" href="#code" title="Permanent link">&para;</a></h2>
 <p>Source: <code>segtree/segtree.hpp</code></p>

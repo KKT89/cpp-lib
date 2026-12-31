@@ -2619,7 +2619,7 @@
 
 
 <h1 id="union-find">重み付き Union-Find<a class="headerlink" href="#union-find" title="Permanent link">&para;</a></h1>
-<p>各要素に重みを持たせた Union-Find です。</p>
+<p>要素間の重みの差を管理するように拡張した Union-Find</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -2629,15 +2629,17 @@
 <span class="normal">6</span>
 <span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">WeightedUnionFind</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">uf</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">    </span><span class="c1">// n 要素で初期化</span>
 <span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">unite</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">);</span><span class="w">   </span><span class="c1">// weight(y) - weight(x) = w を課す (矛盾時 false)</span>
-<span class="kt">bool</span><span class="w"> </span><span class="n">con</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">same</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">      </span><span class="c1">// 同じ連結成分か</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">con</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">same</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">      </span><span class="c1">// x と y が同じ集合に属するか</span>
 <span class="n">T</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">           </span><span class="c1">// weight(y) - weight(x)</span>
 <span class="n">T</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">weight</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">            </span><span class="c1">// 根を基準とする x の重み</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">            </span><span class="c1">// x が属する連結成分のサイズ</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">size</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">            </span><span class="c1">// x が属する集合の要素数</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uf</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">            </span><span class="c1">// x の根</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>diff(x, y)</code> は <code>x</code>, <code>y</code> が同じ連結成分に属することを仮定します。</li>
+<li><code>unite(x, y, w)</code> は、<code>y</code> の重みから <code>x</code> の重みを引いた値が <code>w</code> になるように両者の集合を併合します。</li>
+<li><code>x</code> と <code>y</code> がすでに同じ集合に属する場合は、重みの差が <code>w</code> と一致すれば <code>true</code>、矛盾すれば <code>false</code> を返します。</li>
+<li><code>diff(x, y)</code> は <code>x</code> と <code>y</code> が同じ集合に属する場合にのみ使えます。</li>
 </ul>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
 <ul>

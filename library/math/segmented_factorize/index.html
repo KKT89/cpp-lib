@@ -2597,8 +2597,7 @@
 
 
 <h1 id="_1">区間素因数分解<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>区間篩により、閉区間 <span class="arithmatex">\([L, R]\)</span> の各整数をまとめて素因数分解します。
-内部で <a href="../linear_sieve/">線形篩</a> を使って <span class="arithmatex">\(\lfloor\sqrt{R}\rfloor\)</span> 以下の素数を求め、区間内の倍数から素因数を取り除きます。</p>
+<p>区間篩を用いて、閉区間 <span class="arithmatex">\([L,R]\)</span> の各整数をまとめて素因数分解します</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">factors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">segmented_factorize</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="p">);</span><span class="w">   </span><span class="c1">// [L, R] をまとめて分解</span>
@@ -2606,10 +2605,10 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>L</code>, <code>R</code> は <code>long long</code> で、<span class="arithmatex">\(1 \le L \le R\)</span> を仮定します。</li>
-<li>返り値は <code>vector&lt;vector&lt;pair&lt;long long, int&gt;&gt;&gt;</code> で、<span class="arithmatex">\(1\)</span> の分解結果は空です。</li>
-<li><span class="arithmatex">\(W = R-L+1\)</span> として、時間計算量は <span class="arithmatex">\(O(\sqrt{R} + W\log(R+1))\)</span>、結果を除く空間計算量は <span class="arithmatex">\(O(\sqrt{R}+W)\)</span> です。</li>
-<li>篩は呼び出しごとに構築します。</li>
+<li><code>L</code> と <code>R</code> には <span class="arithmatex">\(1 \le L \le R\)</span> を満たす <code>long long</code> 型の整数を指定します。</li>
+<li><code>factors[x - L]</code> には、<span class="arithmatex">\(x\)</span> の素因数と指数の組が素因数の昇順に並びます。<span class="arithmatex">\(x=1\)</span> の場合は空の列です。返り値の型は <code>vector&lt;vector&lt;pair&lt;long long, int&gt;&gt;&gt;</code> です。</li>
+<li>呼び出すたびに<a href="../linear_sieve/">線形篩</a>で <span class="arithmatex">\(\lfloor\sqrt R\rfloor\)</span> 以下の素数を列挙し、各素数の倍数を区間内で順に割っていきます。</li>
+<li><span class="arithmatex">\(W=R-L+1\)</span> とすると、時間計算量は <span class="arithmatex">\(O(\sqrt R+W\log(R+1))\)</span>、返り値を除く空間計算量は <span class="arithmatex">\(O(\sqrt R+W)\)</span> です。</li>
 </ul>
 <h2 id="code">Code<a class="headerlink" href="#code" title="Permanent link">&para;</a></h2>
 <p>Source: <code>math/segmented_factorize.hpp</code></p>

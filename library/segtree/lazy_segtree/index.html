@@ -2641,7 +2641,7 @@
 
 
 <h1 id="lazy-segment-tree">Lazy Segment Tree<a class="headerlink" href="#lazy-segment-tree" title="Permanent link">&para;</a></h1>
-<p>モノイド <span class="arithmatex">\((S, \text{op}, e)\)</span> とモノイド作用で、区間作用・区間クエリを非再帰で処理する遅延セグメント木です。</p>
+<p>モノイド上の区間作用・区間積に対応する遅延セグメント木</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -2654,14 +2654,14 @@
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">LazySeg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LazySegmentTree</span><span class="o">&lt;</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">composition</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="o">&gt;</span><span class="p">;</span>
-<span class="n">LazySeg</span><span class="w"> </span><span class="nf">seg</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">                                                           </span><span class="c1">// 長さ n, 全要素 e() で初期化</span>
-<span class="n">LazySeg</span><span class="w"> </span><span class="nf">seg</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">                                                        </span><span class="c1">// 長さ n, 全要素 x で初期化</span>
-<span class="n">LazySeg</span><span class="w"> </span><span class="nf">seg</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">                                                           </span><span class="c1">// vector v で初期化</span>
+<span class="n">LazySeg</span><span class="w"> </span><span class="nf">seg</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">                                                           </span><span class="c1">// 長さ n, 全要素を e() で初期化</span>
+<span class="n">LazySeg</span><span class="w"> </span><span class="nf">seg</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">                                                        </span><span class="c1">// 長さ n, 全要素を x で初期化</span>
+<span class="n">LazySeg</span><span class="w"> </span><span class="nf">seg</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">                                                           </span><span class="c1">// 配列 v で初期化</span>
 <span class="n">seg</span><span class="p">.</span><span class="n">apply</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span><span class="w">                                                       </span><span class="c1">// [l, r) に作用 f を適用, O(log n)</span>
 <span class="n">seg</span><span class="p">.</span><span class="n">apply</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span><span class="w">                                                          </span><span class="c1">// i 番目に作用 f を適用, O(log n)</span>
 <span class="n">seg</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">                                                            </span><span class="c1">// i 番目の値を x に更新, O(log n)</span>
-<span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w">                                                    </span><span class="c1">// [l, r) の op 集約値を取得, O(log n)</span>
-<span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">all_query</span><span class="p">();</span><span class="w">                                                    </span><span class="c1">// 全体の op 集約値を取得, O(1)</span>
+<span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w">                                                    </span><span class="c1">// [l, r) の積を取得, O(log n)</span>
+<span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">all_query</span><span class="p">();</span><span class="w">                                                    </span><span class="c1">// 全体の積を取得, O(1)</span>
 <span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">                                                         </span><span class="c1">// i 番目の値を取得, O(log n)</span>
 <span class="n">S</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w">                                                             </span><span class="c1">// i 番目の値を取得, O(log n)</span>
 </code></pre></div></td></tr></table></div>
@@ -2714,10 +2714,12 @@
 </code></pre></div></td></tr></table></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>S</code> は集約値の型、<code>F</code> は作用の型です。<code>op</code> と <code>e()</code> はモノイドを定義します。</li>
-<li><code>mapping(f, x)</code> は集約値 <code>x</code> に作用 <code>f</code> を適用した結果を返します。<code>op</code> との整合性 <code>mapping(f, op(x, y)) == op(mapping(f, x), mapping(f, y))</code> を満たす必要があります。</li>
-<li><code>composition(f, g)</code> は <code>g</code> の後に <code>f</code> を適用する合成を返します。つまり <code>mapping(composition(f, g), x) == mapping(f, mapping(g, x))</code> を満たす必要があります。<code>id()</code> は作用の単位元を返します。</li>
-<li>区間は <code>0 &lt;= l &lt;= r &lt;= n</code>、位置は <code>0 &lt;= i &lt; n</code> を指定します。構築時間・使用領域は <span class="arithmatex">\(O(n)\)</span> です。</li>
+<li><code>S</code> は区間積の型、<code>F</code> は作用の型です。<code>op</code> と <code>e()</code> でモノイドを定義します。</li>
+<li><code>mapping(f, x)</code> は区間積 <code>x</code> に作用 <code>f</code> を適用した結果を返します。<code>mapping(f, op(x, y)) == op(mapping(f, x), mapping(f, y))</code> が成り立つように定義してください。</li>
+<li><code>composition(f, g)</code> は <code>g</code> を先に、<code>f</code> を後に適用する合成を返します。<code>mapping(composition(f, g), x) == mapping(f, mapping(g, x))</code> が成り立つように定義してください。</li>
+<li><code>id()</code> は作用の単位元を返します。</li>
+<li>区間は <code>0 &lt;= l &lt;= r &lt;= n</code>、位置は <code>0 &lt;= i &lt; n</code> の範囲で指定します。</li>
+<li>各操作は再帰を使わずに処理します。構築時間と使用領域はいずれも <span class="arithmatex">\(O(n)\)</span> です。</li>
 </ul>
 <h2 id="sub-libraries">Sub Libraries<a class="headerlink" href="#sub-libraries" title="Permanent link">&para;</a></h2>
 <ul>
