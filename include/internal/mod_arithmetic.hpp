@@ -2,6 +2,8 @@
 #include <cassert>
 #include <cstdint>
 
+namespace cpp_lib_internal {
+
 constexpr std::uint64_t mod_mul(std::uint64_t a, std::uint64_t b, std::uint64_t mod) {
     assert(mod >= 1);
     return (std::uint64_t)((__uint128_t)a * b % mod);
@@ -20,3 +22,5 @@ constexpr std::uint64_t mod_pow(std::uint64_t a, std::uint64_t n, std::uint64_t 
     }
     return res;
 }
+
+} // namespace cpp_lib_internal
