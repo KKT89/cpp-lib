@@ -23,13 +23,39 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - uses: astral-sh/setup-uv@v7
         if: github.event.action != 'closed'
         with:
           python-version: '3.12'
+
+      - name: Update umbrella headers on the PR branch
+        if: github.event.action != 'closed' && github.head_ref != 'main'
+        env:
+          BRANCH: ${{ github.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git switch --detach "$HEAD_SHA"
+          if test -f scripts/generate_all.py; then
+            python scripts/generate_all.py
+            git add -A -- include/all ':(glob)include/*/all'
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "chore: 一括ヘッダを更新"
+              git push origin "HEAD:refs/heads/$BRANCH"
+              echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+              # GITHUB_TOKEN での push では pull_request が発火しない。
+              gh workflow run ci.yml --ref "$BRANCH"
+            fi
+          fi
+          # Preview は従来どおりマージ結果から生成する。make docs で all も再生成する。
+          git switch --detach "$GITHUB_SHA"
 
       - name: Build preview
         if: github.event.action != 'closed'
