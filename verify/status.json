@@ -79,6 +79,8 @@
   },
   "verify/library_checker/convolution_mod.cpp": {
     "judge_url": "https://judge.yosupo.jp/problem/convolution_mod",
-    "title": "Convolution"
+    "title": "Convolution",
+    "bundled_hash": "sha256:a57957630e55c754f5d5e3ebcde29193b461438f92fcfab8f40ab8a72d62e5c4",
+    "verified_at": "2027-01-01T04:26:25+09:00"
   }
 }
