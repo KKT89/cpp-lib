@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <initializer_list>
 
-#include "math/mod_arithmetic.hpp"
+#include "internal/mod_arithmetic.hpp"
 
 constexpr bool is_prime(std::uint64_t n) {
     using u64 = std::uint64_t;
@@ -20,11 +20,11 @@ constexpr bool is_prime(std::uint64_t n) {
     }
     for (u64 a : {2ULL, 325ULL, 9375ULL, 28178ULL, 450775ULL, 9780504ULL, 1795265022ULL}) {
         if (a % n == 0) continue;
-        u64 x = mod_pow(a, d, n);
+        u64 x = cpp_lib_internal::mod_pow(a, d, n);
         if (x == 1 || x == n - 1) continue;
         bool composite = true;
         for (int r = 1; r < s; r++) {
-            x = mod_mul(x, x, n);
+            x = cpp_lib_internal::mod_mul(x, x, n);
             if (x == n - 1) {
                 composite = false;
                 break;

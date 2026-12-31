@@ -7,16 +7,14 @@
 #include <utility>
 #include <vector>
 
+#include "internal/mod_arithmetic.hpp"
 #include "math/is_prime.hpp"
-#include "math/mod_arithmetic.hpp"
 
 namespace factorize {
 
 using u64 = std::uint64_t;
 using u128 = __uint128_t;
 using ::is_prime;
-using ::mod_mul;
-using ::mod_pow;
 
 inline std::mt19937_64 rng(std::chrono::steady_clock::now().time_since_epoch().count());
 
@@ -55,7 +53,7 @@ inline u64 pollard_rho(u64 n) {
                 ys = y;
                 for (u64 i = 0; i < std::min(batch, r - k); i++) {
                     y = f(y);
-                    q = mod_mul(q, x > y ? x - y : y - x, n);
+                    q = cpp_lib_internal::mod_mul(q, x > y ? x - y : y - x, n);
                 }
                 g = binary_gcd(q, n);
             }
