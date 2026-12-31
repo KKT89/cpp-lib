@@ -23,9 +23,34 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: '3.12'
 
-      - if: ${{ !cancelled() }}
-        run: make --keep-going ci
+      - name: Run checks
+        if: ${{ !cancelled() }}
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          targets=$(make -s ci-targets)
+          case "$GITHUB_EVENT_NAME:$GITHUB_REF" in
+            pull_request:*|workflow_dispatch:refs/heads/verify-status) base=HEAD^ ;;
+            push:*) base=$BEFORE ;;
+            *) base= ;;
+          esac
+
+          # 比較元が浅い履歴にない場合も全検査を行う。
+          if [ -n "$base" ] && git rev-parse --verify --quiet "$base^{commit}" >/dev/null &&
+             git diff --quiet --no-renames "$base" HEAD -- . ':!*.md' ':!verify/status.json'; then
+            targets="conventions docs"
+          fi
+
+          status=0
+          for target in $targets; do
+            echo "::group::$target"
+            time make --keep-going "$target" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
