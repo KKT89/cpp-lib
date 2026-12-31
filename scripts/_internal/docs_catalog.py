@@ -177,8 +177,6 @@ def generate_library_index(groups: GroupedDocEntries, sub_map: dict[str, list[Su
     lines = [
         "# Library Top",
         "",
-        "ライブラリ実装の一覧ページです。",
-        "",
         GENERATED_COMMENT,
         "",
     ]

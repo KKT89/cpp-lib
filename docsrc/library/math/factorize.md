@@ -1,6 +1,6 @@
 # 高速素因数分解
 
-[素数判定](is_prime.md) と Pollard Rho を使って、64bit 整数を素因数分解します。
+Pollard's Rho 法による 64 bit 正整数の素因数分解
 
 ## Interface
 
@@ -14,5 +14,6 @@ vector<long long> ds = factorize::divisors(n);         // 約数を昇順で列�
 
 ## Notes
 
-- 素因数分解は $n \ge 1$、`divisors(n)` は $n \ge 0$ を仮定します。
-- $n=1$ の素因数分解は空、約数は `{1}` です。`divisors(0)` は空を返します。
+- [素数判定](is_prime.md) には決定的 Miller-Rabin 法を使います。
+- `prime_factor(n)` と `factor_count(n)` には $n \ge 1$ を指定します。$n=1$ の場合はどちらも空の結果を返します。
+- `divisors(n)` には $n \ge 0$ を指定します。$n=0$ の場合は空の列、$n=1$ の場合は `{1}` を返します。
