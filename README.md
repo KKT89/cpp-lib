@@ -4,8 +4,6 @@
 
 ## 一括 include
 
-コンパイル時に `-Iinclude` を指定します。
-
 ```cpp
 #include "math/all"  // 数学
 #include "all"       // 全カテゴリ
