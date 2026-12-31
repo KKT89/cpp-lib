@@ -3,7 +3,7 @@
 #include <bit>
 #include <vector>
 
-#include "math/primitive_root.hpp"
+#include "internal/primitive_root_constexpr.hpp"
 
 namespace cpp_lib_internal {
 
@@ -14,7 +14,7 @@ struct ButterflyInfo {
     std::array<T, rank + 1> root, rate2, rate4;
 
     explicit ButterflyInfo(bool inverse) {
-        constexpr int g = primitive_root(T::get_mod());
+        constexpr int g = primitive_root_constexpr(T::get_mod());
         root[rank] = T(g).pow((T::get_mod() - 1) >> rank);
         if (inverse) root[rank] = root[rank].inv();
         for (int i = rank; i > 0; --i) {
