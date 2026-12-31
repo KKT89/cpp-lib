@@ -1,23 +1,24 @@
 # Persistent Segment Tree
 
-モノイド $(S, \text{op}, e)$ 上の永続セグメント木です。過去の任意のバージョンに対してクエリや更新を行います。
+任意のバージョンに対する一点更新・区間積に対応する永続セグメント木
 
 ## Interface
 
 ```cpp
-PersistentSegmentTree<S, op, e> seg(n);             // 長さ n, 全要素 e() で初期化 (version 0)
-PersistentSegmentTree<S, op, e, 10000000> seg(n);   // 初期予約ノード数を指定 (デフォルト: 20000000)
-PersistentSegmentTree<S, op, e> seg(v);             // vector v で初期化 (version 0)
+PersistentSegmentTree<S, op, e> seg(n);             // 長さ n, 全要素を e() で初期化 (バージョン 0)
+PersistentSegmentTree<S, op, e, 10000000> seg(n);   // 構築時に確保するノード数を指定 (デフォルト: 20000000)
+PersistentSegmentTree<S, op, e> seg(v);             // 配列 v で初期化 (バージョン 0)
 
-int id = seg.set(root_id, k, x);                    // version root_id の位置 k を x に変更した新 version を作成
-int id = seg.apply(root_id, k, x);                  // version root_id の位置 k に op(x, cur) を適用した新 version を作成
-S x = seg.query(root_id, l, r);                     // version root_id の [l, r) の op 集約値を取得
-S x = seg.get(root_id, k);                          // version root_id の位置 k の値を取得
+int id = seg.set(root_id, k, x);                    // root_id を基に位置 k を x に更新し、新しいバージョン番号を返す
+int id = seg.apply(root_id, k, x);                  // root_id を基に位置 k の値 cur を op(x, cur) に更新
+S x = seg.query(root_id, l, r);                     // バージョン root_id の [l, r) の積を取得
+S x = seg.get(root_id, k);                          // バージョン root_id の位置 k の値を取得
 int vc = seg.version_count();                       // 現在のバージョン数
 ```
 
 ## Notes
 
-- `set(k, x)`, `apply(k, x)` は最新バージョンを元に新しいバージョンを作ります。過去のバージョンは変更しません。
-- `POOL_SIZE` はノード数の上限ではなく、構築時の予約数です。超えるとプールを拡張します。
-- 更新・取得は $O(\log n)$、更新ごとの追加領域は $O(\log n)$ です。
+- `op` と `e()` でモノイドを定義します。初期状態のバージョン番号は `0` です。
+- `set` と `apply` は元のバージョンを変更せず、更新後のバージョン番号を返します。`root_id` を省略すると、最新のバージョンを基に更新します。
+- `POOL_SIZE` は構築時に確保するノード数です。必要に応じてプールを拡張するため、この値を超えても更新を続けられます。
+- 更新と取得にはそれぞれ $O(\log n)$ 時間、更新 1 回につき $O(\log n)$ の追加領域を使います。
