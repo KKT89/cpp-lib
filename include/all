@@ -1,9 +1,0 @@
-#pragma once
-
-#include "data_structure/all"
-#include "graph/all"
-#include "math/all"
-#include "polynomial/all"
-#include "segtree/all"
-#include "string/all"
-#include "tree/all"

@@ -8,7 +8,7 @@ CLANG_TIDY ?= clang-tidy
 CXXFLAGS := -std=c++20 -I include
 
 HEADERS := $(shell find include -name '*.hpp' | sort)
-LIBRARIES := $(HEADERS:include/%=%) $(patsubst include/%,%,$(sort $(wildcard include/all include/*/all)))
+LIBRARIES = $(HEADERS:include/%=%) $(patsubst include/%,%,$(sort $(wildcard include/all include/*/all)))
 VERIFY := $(shell find verify -name '*.cpp' | sort)
 
 CHECK := format compile conventions docs
@@ -38,7 +38,7 @@ tidy:
 
 # 各ヘッダを単体で include できる。
 # 全ヘッダを 2 回ずつ、2 つの翻訳単位から include してリンクできる（include guard、名前の衝突、inline の付け忘れ）。
-compile:
+compile: generate-all
 	@printf '%s\n' $(LIBRARIES) | xargs -P 4 -I {} $(CXX) $(CXXFLAGS) -fsyntax-only -x c++ -include {} /dev/null
 	@tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
 		printf '#include "%s"\n' $(LIBRARIES) $(LIBRARIES) > "$$tmp/all.hpp" && \
@@ -47,14 +47,13 @@ compile:
 		$(CXX) $(CXXFLAGS) -I "$$tmp" "$$tmp/a.cpp" "$$tmp/b.cpp" -o "$$tmp/a.out"
 
 # verify のコードをコンパイルできる（ライブラリのテンプレートを実体化する）
-compile-verify:
+compile-verify: generate-all
 	@printf '%s\n' $(VERIFY) | xargs -P 4 -I {} $(CXX) $(CXXFLAGS) -I verify -I . -fsyntax-only {}
 
 # 標準のツールが検査しない規約（配置、md の書式など）
 conventions:
-	uv run scripts/generate_all.py --check
 	uv run scripts/conventions.py
 
 # docs を build できる（mkdocs.yml の strict により、警告でも失敗する）
-docs:
+docs: generate-all
 	uv run scripts/docs.py build

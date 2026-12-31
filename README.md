@@ -4,14 +4,15 @@
 
 ## 一括 include
 
+初回と公開ヘッダの追加・改名・削除時に `make generate-all` を実行してください。
+`make check` と `scripts/combine.py` でも自動生成します。生成したファイルは Git の管理対象外です。
+
 コンパイラの検索パスに `include/` を追加すると、カテゴリ単位または全体をまとめて読み込めます。
 
 ```cpp
 #include "math/all"  // 数学
 #include "all"       // 全カテゴリ
 ```
-
-公開ヘッダを追加・改名・削除したときは、`make generate-all` で一括ヘッダを更新し、変更を一緒にコミットしてください。
 
 ## リファレンス生成方法
 

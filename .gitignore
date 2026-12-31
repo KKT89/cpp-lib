@@ -25,3 +25,7 @@ __pycache__/
 
 # Claude Code (per-machine settings)
 .claude/settings.local.json
+
+# Generated umbrella headers
+/include/all
+/include/*/all
