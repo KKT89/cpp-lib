@@ -44,6 +44,8 @@ target_link_libraries(main PRIVATE cpplib)
 規約は [`AGENTS.md`](AGENTS.md) にあります。`make check` で規約を検査できます。
 PR では GitHub Actions が、clang-tidy と verify のコンパイルを加えて実行します。
 
+共有する内部実装は `include/internal/` に置きます。内部ヘッダには個別のリファレンスページを作らず、利用元の Bundled に展開します。提出時に内部ヘッダを別途コピーする必要はありません。
+
 ## Verify
 
 ジャッジへの提出は手動です。ドキュメント生成時に、登録済みコードと依存ライブラリの変更を検出します。

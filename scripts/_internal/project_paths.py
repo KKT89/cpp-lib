@@ -16,6 +16,11 @@ STATUS_PATH = VERIFY_ROOT / "status.json"
 JUDGES_PATH = VERIFY_ROOT / "judges.json"
 
 
+def is_internal(path: str) -> bool:
+    """Paths relative to include/ or docsrc/library/ share the same reserved category."""
+    return Path(path).parts[:1] == ("internal",)
+
+
 def mkdocs_setting(key: str) -> str:
     """Return a top-level value of mkdocs.yml, such as site_url or repo_url."""
     config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")

@@ -6,7 +6,7 @@ from collections import defaultdict
 from pathlib import PurePosixPath
 
 from .docs_common import GENERATED_COMMENT, read_meta, read_summary, read_title, write_if_changed
-from .project_paths import DOCSRC, DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT
+from .project_paths import DOCSRC, DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT, is_internal
 
 type DocEntry = tuple[str, str]
 type GroupedDocEntries = list[tuple[str, list[DocEntry]]]
@@ -111,9 +111,11 @@ def scan_library_docs() -> tuple[
     parent_of: dict[str, str] = {}
 
     for md_path in sorted(DOCSRC_LIBRARY.rglob("*.md")):
+        rel = md_path.relative_to(DOCSRC_LIBRARY)
+        if is_internal(rel.as_posix()):
+            raise ValueError(f"{md_path}: internal headers must not have library pages")
         if md_path.name == "index.md":
             continue
-        rel = md_path.relative_to(DOCSRC_LIBRARY)
         if len(rel.parts) != 2:
             continue
 
@@ -125,6 +127,8 @@ def scan_library_docs() -> tuple[
 
         meta = read_meta(md_path)
         parent_hpp = meta.get("parent")
+        if parent_hpp and is_internal(parent_hpp):
+            raise ValueError(f"{md_path}: an internal header cannot be a parent library")
         if parent_hpp and (INCLUDE_ROOT / parent_hpp).exists():
             parent_of[hpp_key] = parent_hpp
             sub_map[parent_hpp].append((title, doc_path, hpp_key))

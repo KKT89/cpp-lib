@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the conventions in AGENTS.md that no standard tool checks.
 
-  layout   every library is include/<category>/<name>.hpp + docsrc/library/<category>/<name>.md (snake_case)
+  layout   each public library is include/<category>/<name>.hpp + docsrc/library/<category>/<name>.md (snake_case)
   hpp      '#pragma once' first, local includes relative to include/
   md       title and summary first, no hand-written generated sections, 'parent:' points to a header
            that the sub-library includes, Interface comments aligned at (longest code + 3 spaces)
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 from _internal.docs_common import read_meta
-from _internal.project_paths import DOCSRC_LIBRARY, INCLUDE_ROOT, ROOT
+from _internal.project_paths import DOCSRC_LIBRARY, INCLUDE_ROOT, ROOT, is_internal
 
 NAME_RE = re.compile(r"[a-z0-9_]+/[a-z0-9_]+")
 LOCAL_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
@@ -31,6 +31,10 @@ def check_layout(hpps: set[str], mds: set[str]) -> list[str]:
     for name in sorted(hpps | mds):
         if not NAME_RE.fullmatch(name):
             errors.append(f"{name}: the path must be <category>/<name> in snake_case")
+        if is_internal(name):
+            if name in mds:
+                errors.append(f"docsrc/library/{name}.md: internal headers must not have library pages")
+            continue
         if name not in mds:
             errors.append(f"include/{name}.hpp: docsrc/library/{name}.md is missing")
         if name not in hpps:
@@ -68,7 +72,9 @@ def check_doc(name: str) -> list[str]:
 
     parent = read_meta(ROOT / rel).get("parent")
     if parent is not None:
-        if not (INCLUDE_ROOT / parent).is_file():
+        if is_internal(parent):
+            errors.append(f"{rel}: an internal header cannot be a parent library")
+        elif not (INCLUDE_ROOT / parent).is_file():
             errors.append(f"{rel}: parent '{parent}' must be a header path relative to include/")
         elif f'#include "{parent}"' not in (INCLUDE_ROOT / f"{name}.hpp").read_text(encoding="utf-8"):
             errors.append(f'include/{name}.hpp: a sub-library must include its parent "{parent}"')

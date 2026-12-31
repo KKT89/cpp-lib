@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import TextIO
 
 from bundle_header import LOCAL_INCLUDE_RE, code_hash
-from .project_paths import INCLUDE_ROOT, JUDGES_PATH, ROOT, STATUS_PATH, VERIFY_ROOT
+from .project_paths import INCLUDE_ROOT, JUDGES_PATH, ROOT, STATUS_PATH, VERIFY_ROOT, is_internal
 
 
 def current_timestamp() -> str:
@@ -39,7 +39,7 @@ def detect_libraries(verify_path: Path) -> list[str]:
     libs: list[str] = []
     for line in verify_path.read_text(encoding="utf-8").splitlines():
         match = LOCAL_INCLUDE_RE.match(line)
-        if match and (INCLUDE_ROOT / match.group(1)).exists():
+        if match and not is_internal(match.group(1)) and (INCLUDE_ROOT / match.group(1)).exists():
             libs.append(match.group(1))
     return libs
 

@@ -36,7 +36,7 @@ make check
 
 ## ファイル構成
 
-ライブラリは次の 2 ファイルを組にする。追加・改名・削除は両方に行う。
+公開ライブラリは次の 2 ファイルを組にする。追加・改名・削除は両方に行う。
 
 ```text
 include/<category>/<name>.hpp          実装ヘッダ
@@ -45,6 +45,13 @@ docsrc/library/<category>/<name>.md    説明ページ
 
 - `<category>` は既存カテゴリに合わせる。ファイル名は `snake_case` にする。
 - hpp と md の相対パスは拡張子以外一致させ、`<category>/<name>` の 2 階層ちょうどに置く。`scripts/docs.py` はこの対応をもとに、各ページへ `## Code` / `## Bundled` / `## Verify` / `## Sub Libraries` を自動挿入する。
+
+### 内部ヘッダ
+
+- 複数のライブラリで共有する補助処理や、単独で切り出す規模の内部実装は `include/internal/<name>.hpp` に置く。名前空間は `cpp_lib_internal` とする。小さな補助処理は従来どおり利用元のヘッダ内に置く。
+- `internal` は予約カテゴリとし、対応する md は作らない。サブライブラリの親にも指定しない。
+- 公開ヘッダと同じ規約・検査を適用する。利用元からは `#include "internal/<name>.hpp"` で参照する。
+- Verify の対象は公開ライブラリとする。内部ヘッダも依存先として Bundled に展開し、変更検出に含める。
 
 ### サブライブラリ
 
