@@ -17,6 +17,7 @@ from pathlib import Path
 from _internal.docs_catalog import interface_owner
 from _internal.docs_common import read_meta
 from _internal.project_paths import DOCSRC_LIBRARY, INCLUDE_ROOT, ROOT, is_internal
+from generate_all import sub_libraries
 
 NAME_RE = re.compile(r"[a-z0-9_]+/[a-z0-9_]+")
 LOCAL_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
@@ -43,7 +44,7 @@ def check_layout(hpps: set[str], mds: set[str]) -> list[str]:
     return errors
 
 
-def check_header(name: str) -> list[str]:
+def check_header(name: str, subs: set[Path]) -> list[str]:
     rel = f"include/{name}.hpp"
     lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
     errors: list[str] = []
@@ -51,7 +52,10 @@ def check_header(name: str) -> list[str]:
         errors.append(f"{rel}:1: the first line must be '#pragma once'")
     for lineno, line in enumerate(lines, 1):
         if match := LOCAL_INCLUDE_RE.match(line.split("//", 1)[0]):
-            if not (INCLUDE_ROOT / match.group(1)).is_file():
+            target = INCLUDE_ROOT / match.group(1)
+            if target.resolve() in subs and ROOT / rel not in subs:
+                errors.append(f"{rel}:{lineno}: only sub-libraries may include a sub-library")
+            if not target.is_file():
                 errors.append(f'{rel}:{lineno}: "{match.group(1)}" must be a path relative to include/')
     return errors
 
@@ -119,8 +123,9 @@ def main() -> int:
     mds = _library_names(DOCSRC_LIBRARY, ".md") - {"index"}
 
     errors = check_layout(hpps, mds)
-    for name in sorted(hpps & mds):
-        errors += check_header(name)
+    subs = sub_libraries()
+    for name in sorted(hpps):
+        errors += check_header(name, subs)
     for name in sorted(mds):
         errors += check_doc(name)
     for error in errors:

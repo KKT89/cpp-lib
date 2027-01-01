@@ -9,4 +9,3 @@
 #include "math/primitive_root.hpp"
 #include "math/segmented_factorize.hpp"
 #include "math/static_modint.hpp"
-#include "math/static_modint_998244353.hpp"
