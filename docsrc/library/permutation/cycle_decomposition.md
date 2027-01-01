@@ -1,5 +1,6 @@
 ---
 library: permutation/permutation.hpp
+verify: verify/atcoder/abc377_e_permute_k_times_2.cpp
 ---
 
 # サイクル分解

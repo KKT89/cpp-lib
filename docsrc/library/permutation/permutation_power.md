@@ -1,5 +1,6 @@
 ---
 library: permutation/permutation.hpp
+verify: verify/atcoder/abc013_d_amida.cpp
 ---
 
 # 累乗
