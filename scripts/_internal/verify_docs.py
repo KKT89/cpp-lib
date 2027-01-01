@@ -53,6 +53,7 @@ def _resolve_libraries(verify_path: Path, parent_of: dict[str, str] | None) -> l
 def generate_verify_pages(
     status: dict,
     library_titles: dict[str, str],
+    interfaces_by_target: dict[tuple[str, str], list[tuple[str, str]]],
     parent_of: dict[str, str] | None = None,
 ) -> None:
     for key, entry in status.items():
@@ -68,7 +69,11 @@ def generate_verify_pages(
             lines.extend(["## Target Library", ""])
             for lib in libraries:
                 lib_name = library_titles.get(lib, Path(lib).stem.replace("_", " ").title())
-                lines.append(f"- [{lib_name}](../../library/{lib.replace('.hpp', '.md')})")
+                target = f"- [{lib_name}](../../library/{lib.replace('.hpp', '.md')})"
+                interfaces = interfaces_by_target.get((key, lib), [])
+                if interfaces:
+                    target += " › " + "・".join(f"[{name}](../../{path})" for name, path in interfaces)
+                lines.append(target)
             lines.append("")
 
         if judge_url:

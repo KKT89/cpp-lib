@@ -3,6 +3,7 @@
 #include <cassert>
 #include <initializer_list>
 #include <numeric>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -59,6 +60,51 @@ struct Permutation : std::vector<int> {
                 res[i] = cycle[j];
                 if (++j == n) {
                     j = 0;
+                }
+            }
+        }
+        return res;
+    }
+
+    std::optional<Permutation> kth_root(long long k) const {
+        assert(k >= 1);
+        auto parts = cycles();
+        std::vector<std::vector<int>> by_length(size() + 1);
+        for (int i = 0; i < int(parts.size()); ++i) {
+            by_length[parts[i].size()].push_back(i);
+        }
+
+        Permutation res(size());
+        std::vector<int> merged;
+        for (int len = 1; len <= int(size()); ++len) {
+            const auto& ids = by_length[len];
+            int m = int(ids.size());
+            if (m == 0) continue;
+
+            // k / g と len が互いに素になる最小の約数 g を求める。
+            long long g = 1;
+            while (true) {
+                long long d = std::gcd(k / g, len);
+                if (d == 1) break;
+                g *= d;
+                if (m % g != 0) return std::nullopt;
+            }
+
+            int block = int(g);
+            int n = len * block;
+            long long step = k % n;
+            merged.resize(n);
+            for (int start = 0; start < m; start += block) {
+                // k 個先に進むと元のサイクルの次の要素に着くように並べる。
+                for (int i = 0; i < block; ++i) {
+                    int pos = i;
+                    for (int x : parts[ids[start + i]]) {
+                        merged[pos] = x;
+                        pos = int((pos + step) % n);
+                    }
+                }
+                for (int i = 0; i < n; ++i) {
+                    res[merged[i]] = merged[(i + 1) % n];
                 }
             }
         }

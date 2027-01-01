@@ -14,5 +14,9 @@
   "qoj": {
     "url_pattern": "https?://qoj\\.ac/(?:contest/\\w+/)?problem/(\\w+)",
     "display_name": "QOJ"
+  },
+  "codeforces": {
+    "url_pattern": "https?://codeforces\\.com/(?:problemset/problem/\\d+/\\w+|contest/\\d+/problem/\\w+)",
+    "display_name": "Codeforces"
   }
 }

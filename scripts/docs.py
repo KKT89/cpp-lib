@@ -77,11 +77,14 @@ def generate() -> None:
     """Write everything that Zensical reads."""
     library_groups, library_titles, sub_library_map, parent_of, interface_pages = scan_library_docs()
     interfaces_by_header = {}
+    interfaces_by_target = {}
     for group in library_groups:
         for title, path in group.entries:
             if path in interface_pages:
-                owner, _ = interface_pages[path]
+                owner, selected = interface_pages[path]
                 interfaces_by_header.setdefault(owner, []).append((title, path))
+                for key in set(selected.split()):
+                    interfaces_by_target.setdefault((key, owner), []).append((title, path))
     note_entries = scan_note_docs()
     status = load_status()
     stale = report_verify_status(status, sys.stderr)
@@ -89,7 +92,7 @@ def generate() -> None:
     generate_library_index(library_groups, sub_library_map)
     generate_note_index(note_entries)
     _bundle_generated_sources()
-    generate_verify_pages(status, library_titles, parent_of)
+    generate_verify_pages(status, library_titles, interfaces_by_target, parent_of)
     generate_verify_index(status, {key for key, _ in stale})
     verify_map = build_verify_map(status, parent_of)
 
