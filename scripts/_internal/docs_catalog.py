@@ -4,13 +4,20 @@ import posixpath
 import re
 from collections import defaultdict
 from pathlib import PurePosixPath
+from typing import NamedTuple
 
 from .docs_common import GENERATED_COMMENT, read_meta, read_summary, read_title, write_if_changed
 from .project_paths import DOCSRC, DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT, is_internal
 
 type DocEntry = tuple[str, str]
-type GroupedDocEntries = list[tuple[str, list[DocEntry]]]
 type SubLibEntry = tuple[str, str, str]  # (title, doc_path, sub_hpp)
+
+
+class LibraryGroup(NamedTuple):
+    title: str
+    overview: str | None
+    entries: list[DocEntry]
+
 
 SUB_LIBRARY_ICON = "lucide/corner-down-right"  # the sidebar shows it before the title of a sub-library
 
@@ -141,7 +148,7 @@ def build_sub_library_sections(
 
 
 def scan_library_docs() -> tuple[
-    GroupedDocEntries,
+    list[LibraryGroup],
     dict[str, str],
     dict[str, list[SubLibEntry]],
     dict[str, str],
@@ -191,12 +198,26 @@ def scan_library_docs() -> tuple[
         else:
             groups[category_name].append((title, doc_path))
 
-    for entries in groups.values():
+    overviews = {
+        _doc_path_from_header(owner)
+        for owner, _ in algorithms.values()
+        if PurePosixPath(owner).parent.name == PurePosixPath(owner).stem
+    }
+    catalog = []
+    for category, entries in sorted(groups.items()):
+        # Only promote the category's namesake when it actually owns algorithm pages.
+        overview = None
+        for title, path in entries:
+            if path in overviews:
+                category, overview = title, path
+                break
+        entries = [(title, path) for title, path in entries if path != overview]
         entries.sort(key=lambda entry: entry[0].casefold())
+        catalog.append(LibraryGroup(category, overview, entries))
     for entries in sub_map.values():
         entries.sort(key=lambda entry: entry[0].casefold())
 
-    return sorted(groups.items()), titles, dict(sub_map), parent_of, algorithms
+    return catalog, titles, dict(sub_map), parent_of, algorithms
 
 
 def mark_sub_library(markdown: str) -> str:
@@ -205,11 +226,15 @@ def mark_sub_library(markdown: str) -> str:
     return f"{opening}\nicon: {SUB_LIBRARY_ICON}\n{rest}"
 
 
-def build_library_nav(groups: GroupedDocEntries, sub_map: dict[str, list[SubLibEntry]]) -> list:
+def build_library_nav(groups: list[LibraryGroup], sub_map: dict[str, list[SubLibEntry]]) -> list:
     """Build the nav of the Library tab: one flat section per category, each sub-library right after its parent."""
     nav: list = [{"Library Top": "library/index.md"}]
-    for category_name, entries in groups:
+    for category_name, overview, entries in groups:
         items: list = []
+        if overview:
+            items.append({"概要": overview})
+            for sub_title, sub_path, _ in sub_map.get(_header_from_doc_path(overview), []):
+                items.append({sub_title: sub_path})
         for title, doc_path in entries:
             items.append({title: doc_path})
             for sub_title, sub_doc_path, _ in sub_map.get(_header_from_doc_path(doc_path), []):
@@ -233,16 +258,23 @@ def _index_item(title: str, doc_path: str, subs: list[SubLibEntry]) -> list[str]
     return lines
 
 
-def generate_library_index(groups: GroupedDocEntries, sub_map: dict[str, list[SubLibEntry]]) -> None:
+def generate_library_index(groups: list[LibraryGroup], sub_map: dict[str, list[SubLibEntry]]) -> None:
     lines = [
         "# Library Top",
         "",
         GENERATED_COMMENT,
         "",
     ]
-    for category_name, entries in groups:
+    for category_name, overview, entries in groups:
         # css/index.css lays out the lists in .library-index; a sub-library is a link nested in its parent.
-        lines.extend([f"## {category_name}", "", '<div class="library-index" markdown>', ""])
+        heading = _index_link(category_name, overview) if overview else category_name
+        lines.extend([f"## {heading}", ""])
+        if overview:
+            subs = sub_map.get(_header_from_doc_path(overview), [])
+            if subs:
+                lines.extend(f"- {_index_link(title, path)}" for title, path, _ in subs)
+                lines.append("")
+        lines.extend(['<div class="library-index" markdown>', ""])
         for title, doc_path in entries:
             lines.extend(_index_item(title, doc_path, sub_map.get(_header_from_doc_path(doc_path), [])))
         lines.extend(["</div>", ""])

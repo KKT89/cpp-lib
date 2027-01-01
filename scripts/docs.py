@@ -75,8 +75,8 @@ def generate() -> None:
     """Write everything that Zensical reads."""
     library_groups, library_titles, sub_library_map, parent_of, algorithms = scan_library_docs()
     algorithm_map = {}
-    for _, entries in library_groups:
-        for title, path in entries:
+    for group in library_groups:
+        for title, path in group.entries:
             if path in algorithms:
                 owner, _ = algorithms[path]
                 algorithm_map.setdefault(owner, []).append((title, path))

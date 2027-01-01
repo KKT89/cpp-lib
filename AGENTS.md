@@ -79,6 +79,7 @@ verify: verify/atcoder/abc013_d.cpp
 ```
 
 - `library:` には通常のライブラリを指定する。`parent:` との併用はできない。
+- カテゴリと同名の公開ヘッダ（例 `permutation/permutation.hpp`）に独立ページがあるとき、Library Top のカテゴリ見出しから親ページにリンクする。親は一覧に重ねて載せず、サイドバーではカテゴリ先頭の「概要」に置く。
 - Library Top と親の `## Algorithms` に掲載する。独立ページには親へのリンクと親の Bundled を載せる。
 - `verify:` は任意。親の Verify に登録済みのパスを空白区切りで指定する。省略すると独立ページの Verify を表示しない。
 
