@@ -54,19 +54,20 @@ def interface_owner(name: str, meta: dict[str, str]) -> str:
     return owner
 
 
-def _parent_section(owner: str, title: str, doc_path: str) -> list[str]:
+def insert_parent_library(markdown: str, owner: str, title: str, doc_path: str) -> str:
+    """Place the parent link directly after the opening summary paragraph."""
     link = _relative_doc_link(doc_path, _doc_path_from_header(owner))
-    return ["## Parent Library", "", f"- [{title}]({link})", ""]
+    lines = markdown.splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("# ")) + 2
+    end = start
+    while end < len(lines) and lines[end].strip() and not lines[end].startswith(("## ", "```")):
+        end += 1
+    lines[end:end] = ["", "## Parent Library", "", f"- [{title}]({link})"]
+    return "\n".join(lines)
 
 
-def build_interface_sections(
-    owner: str,
-    title: str,
-    doc_path: str,
-    verifies: list[DocEntry],
-    selected: str,
-) -> str:
-    lines = _parent_section(owner, title, doc_path)
+def build_interface_sections(owner: str, doc_path: str, verifies: list[DocEntry], selected: str) -> str:
+    lines: list[str] = []
     targets = set(selected.split())
     if targets:
         lines.extend(["## Verify", ""])
@@ -138,16 +139,8 @@ def build_library_sections(
     return "\n".join(lines)
 
 
-def build_sub_library_sections(
-    lib_header: str,
-    current_doc_path: str,
-    parent_hpp: str,
-    parent_title: str,
-) -> str:
-    """Build managed sections for a sub-library page."""
-    lines = _parent_section(parent_hpp, parent_title, current_doc_path)
-    lines.extend(_code_sections(lib_header))
-    return "\n".join(lines)
+def build_sub_library_sections(lib_header: str) -> str:
+    return "\n".join(_code_sections(lib_header))
 
 
 def scan_library_docs() -> tuple[
