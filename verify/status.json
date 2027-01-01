@@ -100,5 +100,9 @@
     "title": "ABC296 F - Simultaneous Swap",
     "bundled_hash": "sha256:ac1e54ff60133ca352cc3c0133f2d20e7ab95d57082339556ff767b2b44b3f81",
     "verified_at": "2027-01-01T18:22:33+09:00"
+  },
+  "verify/codeforces/cf612_e_square_root_of_permutation.cpp": {
+    "judge_url": "https://codeforces.com/problemset/problem/612/E",
+    "title": "CF612 E - Square Root of Permutation"
   }
 }
