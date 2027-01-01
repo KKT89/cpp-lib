@@ -27,6 +27,7 @@ from _internal.docs_catalog import (
     build_note_nav,
     build_interface_sections,
     build_sub_library_sections,
+    check_sections,
     generate_library_index,
     generate_note_index,
     insert_parent_library,
@@ -131,7 +132,11 @@ def generate() -> None:
             markdown = insert_parent_library(markdown, parent_hpp, parent_title, src_path)
             if lib_header in parent_of:
                 markdown = mark_sub_library(markdown)
-        files[src_path] = (markdown.rstrip() + "\n\n" + sections + "\n").encode("utf-8")
+        page = markdown.rstrip() + "\n\n" + sections + "\n"
+        errors = check_sections(src_path, page.splitlines(), source=False)
+        if errors:
+            raise ValueError("\n".join(errors))
+        files[src_path] = page.encode("utf-8")
 
     _sync_stage(files)
 
