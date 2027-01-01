@@ -37,13 +37,13 @@ def _relative_doc_link(from_doc_path: str, to_doc_path: str) -> str:
     return posixpath.relpath(to_doc_path, start=posixpath.dirname(from_doc_path))
 
 
-def algorithm_library(name: str, meta: dict[str, str]) -> str:
-    """Validate the owner of a headerless algorithm page."""
+def interface_owner(name: str, meta: dict[str, str]) -> str:
+    """Validate the owner of a headerless interface page."""
     owner = meta["library"]
     path = PurePosixPath(owner)
     page = DOCSRC_LIBRARY / f"{name}.md"
     if "parent" in meta or (INCLUDE_ROOT / f"{name}.hpp").exists():
-        raise ValueError(f"{page}: an algorithm cannot have a header or parent:")
+        raise ValueError(f"{page}: an interface page cannot have a header or parent:")
     if (len(path.parts) != 2 or path.parts[0] != name.split("/")[0]
             or path.as_posix() != owner or path.suffix != ".hpp" or is_internal(owner)
             or path.parts[0] == ".." or path.stem == "index"):
@@ -54,7 +54,7 @@ def algorithm_library(name: str, meta: dict[str, str]) -> str:
     return owner
 
 
-def build_algorithm_sections(owner: str, title: str, doc_path: str,
+def build_interface_sections(owner: str, title: str, doc_path: str,
                              verifies: list[DocEntry], selected: str) -> str:
     link = _relative_doc_link(doc_path, _doc_path_from_header(owner))
     lines = ["## Library", "", f"- [{title}]({link})", ""]
@@ -102,14 +102,14 @@ def build_library_sections(
     current_doc_path: str,
     verifies: list[tuple[str, str]],
     sub_libraries: list[SubLibEntry],
-    algorithms: list[DocEntry],
+    interface_pages: list[DocEntry],
 ) -> str:
     """Build managed sections for a top-level library page."""
     lines: list[str] = []
 
-    if algorithms:
-        lines.extend(["## Algorithms", ""])
-        for title, doc_path in algorithms:
+    if interface_pages:
+        lines.extend(["## Interface Pages", ""])
+        for title, doc_path in interface_pages:
             lines.append(f"- [{title}]({_relative_doc_link(current_doc_path, doc_path)})")
         lines.append("")
 
@@ -161,13 +161,13 @@ def scan_library_docs() -> tuple[
         titles: hpp path -> title (all libraries including sub-libraries)
         sub_map: parent_hpp -> list of sub-library entries
         parent_of: sub_hpp -> parent_hpp
-        algorithms: doc path -> (owner header, selected verifies)
+        interface_pages: doc path -> (owner header, selected verifies)
     """
     groups: dict[str, list[DocEntry]] = defaultdict(list)
     titles: dict[str, str] = {}
     sub_map: dict[str, list[SubLibEntry]] = defaultdict(list)
     parent_of: dict[str, str] = {}
-    algorithms: dict[str, tuple[str, str]] = {}
+    interface_pages: dict[str, tuple[str, str]] = {}
 
     for md_path in sorted(DOCSRC_LIBRARY.rglob("*.md")):
         rel = md_path.relative_to(DOCSRC_LIBRARY)
@@ -184,8 +184,8 @@ def scan_library_docs() -> tuple[
         hpp_key = rel.with_suffix(".hpp").as_posix()
         meta = read_meta(md_path)
         if "library" in meta:
-            owner = algorithm_library(rel.with_suffix("").as_posix(), meta)
-            algorithms[doc_path] = (owner, meta.get("verify", ""))
+            owner = interface_owner(rel.with_suffix("").as_posix(), meta)
+            interface_pages[doc_path] = (owner, meta.get("verify", ""))
             groups[category_name].append((title, doc_path))
             continue
         titles[hpp_key] = title
@@ -200,12 +200,12 @@ def scan_library_docs() -> tuple[
 
     overviews = {
         _doc_path_from_header(owner)
-        for owner, _ in algorithms.values()
+        for owner, _ in interface_pages.values()
         if PurePosixPath(owner).parent.name == PurePosixPath(owner).stem
     }
     catalog = []
     for category, entries in sorted(groups.items()):
-        # Only promote the category's namesake when it actually owns algorithm pages.
+        # Only promote the category's namesake when it actually owns interface pages.
         overview = None
         for title, path in entries:
             if path in overviews:
@@ -217,7 +217,7 @@ def scan_library_docs() -> tuple[
     for entries in sub_map.values():
         entries.sort(key=lambda entry: entry[0].casefold())
 
-    return catalog, titles, dict(sub_map), parent_of, algorithms
+    return catalog, titles, dict(sub_map), parent_of, interface_pages
 
 
 def mark_sub_library(markdown: str) -> str:

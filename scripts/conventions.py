@@ -14,13 +14,13 @@ import argparse
 import re
 from pathlib import Path
 
-from _internal.docs_catalog import algorithm_library
+from _internal.docs_catalog import interface_owner
 from _internal.docs_common import read_meta
 from _internal.project_paths import DOCSRC_LIBRARY, INCLUDE_ROOT, ROOT, is_internal
 
 NAME_RE = re.compile(r"[a-z0-9_]+/[a-z0-9_]+")
 LOCAL_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
-GENERATED_HEADINGS = ("## Code", "## Bundled", "## Verify", "## Sub Libraries", "## Parent Library", "## Algorithms", "## Library")
+GENERATED_HEADINGS = ("## Code", "## Bundled", "## Verify", "## Sub Libraries", "## Parent Library", "## Interface Pages", "## Library")
 
 
 def _library_names(root: Path, suffix: str) -> set[str]:
@@ -74,7 +74,7 @@ def check_doc(name: str) -> list[str]:
     meta = read_meta(ROOT / rel)
     if "library" in meta:
         try:
-            algorithm_library(name, meta)
+            interface_owner(name, meta)
         except ValueError as error:
             errors.append(str(error))
         if "parent" in meta:

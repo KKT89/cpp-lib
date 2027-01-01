@@ -25,7 +25,7 @@ from _internal.docs_catalog import (
     build_library_nav,
     build_library_sections,
     build_note_nav,
-    build_algorithm_sections,
+    build_interface_sections,
     build_sub_library_sections,
     generate_library_index,
     generate_note_index,
@@ -73,13 +73,13 @@ def _sync_stage(files: dict[str, bytes]) -> None:
 
 def generate() -> None:
     """Write everything that Zensical reads."""
-    library_groups, library_titles, sub_library_map, parent_of, algorithms = scan_library_docs()
-    algorithm_map = {}
+    library_groups, library_titles, sub_library_map, parent_of, interface_pages = scan_library_docs()
+    interfaces_by_header = {}
     for group in library_groups:
         for title, path in group.entries:
-            if path in algorithms:
-                owner, _ = algorithms[path]
-                algorithm_map.setdefault(owner, []).append((title, path))
+            if path in interface_pages:
+                owner, _ = interface_pages[path]
+                interfaces_by_header.setdefault(owner, []).append((title, path))
     note_entries = scan_note_docs()
     status = load_status()
     stale = report_verify_status(status, sys.stderr)
@@ -106,9 +106,9 @@ def generate() -> None:
         files[src_path] = path.read_bytes()
 
         # A library page gets its managed sections.
-        if src_path in algorithms:
-            owner, selected = algorithms[src_path]
-            sections = build_algorithm_sections(
+        if src_path in interface_pages:
+            owner, selected = interface_pages[src_path]
+            sections = build_interface_sections(
                 owner, library_titles[owner], src_path, verify_map.get(owner, []), selected
             )
             files[src_path] = files[src_path].rstrip() + b"\n\n" + sections.encode("utf-8") + b"\n"
@@ -126,7 +126,7 @@ def generate() -> None:
                 src_path,
                 verify_map.get(lib_header, []),
                 sub_library_map.get(lib_header, []),
-                algorithm_map.get(lib_header, []),
+                interfaces_by_header.get(lib_header, []),
             )
         markdown = files[src_path].decode("utf-8")
         if parent_hpp:
