@@ -1,5 +1,29 @@
 /* Library Top の一覧（scripts/docs.py が .library-index の中にリストを生成する）。 */
 
+/* 親ページへのリンク。見出しのアンカーは対象外。 */
+.md-typeset h2:has(~ .library-index) > a:not(.headerlink) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.md-typeset h2:has(~ .library-index) > a:not(.headerlink)::after {
+  content: "›";
+  margin-inline-start: 0.35em;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset h2:has(~ .library-index) > a:not(.headerlink):focus-visible {
+  color: var(--md-accent-fg-color);
+}
+
+@media (hover: hover) {
+  .md-typeset h2:has(~ .library-index) > a:not(.headerlink):hover {
+    color: var(--md-accent-fg-color);
+  }
+}
+
 .md-typeset .library-index ul {
   padding: 0;
   margin: 0;
