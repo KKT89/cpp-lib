@@ -62,11 +62,11 @@ uv run scripts/verify.py stale
 
 main.cpp を展開して submit.cpp に書き出し、クリップボードにもコピーします。
 
-- `#include "all"` や `#include "math/all"` があると、既定で公開名がコードに登場するヘッダに絞ります（`--prune`）。個別に指定したヘッダと依存先は残します。
+- `#include "all"` や `#include "math/all"` があると、既定で公開名がコードに登場するヘッダに絞ります。個別に指定したヘッダと依存先は残します。
 - 絞り込んだ結果を `g++ -std=c++20 -fsyntax-only` で検査します（コンパイラは `CXX` で変更可）。失敗したら全展開して再検査します。両方失敗した場合は出力とクリップボードを更新しません。
 - 識別子の照合にはコメントや文字列も含みます。マクロやオーバーロードなどで元のコードと挙動が変わる可能性があります。全展開する場合は `--full` を指定します。`--full` または一括 include のない入力ではコンパイラを呼びません。
 
 ```shell
 ./cpp-lib/scripts/combine.py --full
-./cpp-lib/scripts/combine.py solution.cpp -o out.cpp --no-clipboard
+./cpp-lib/scripts/combine.py a.cpp
 ```

@@ -35,7 +35,7 @@ def check(source: str) -> subprocess.CompletedProcess:
     )
 
 
-def submission(path: Path, dirs: list[Path]) -> str:
+def submission(path: Path) -> str:
     headers: set[Path] = set()
 
     def collect(header: Path) -> bool:
@@ -43,17 +43,17 @@ def submission(path: Path, dirs: list[Path]) -> str:
         return True
 
     # Follow explicit includes first, including those in local helper files.
-    lines = _expanded(path, dirs, collect)
+    lines = _expanded(path, None, collect)
     if not headers:
-        return bundle(path, dirs)
+        return bundle(path)
     used = set(re.findall(r"\w+", "\n".join(line for kind, line in lines if kind == "code")))
     skip = frozenset(h for h in headers if (names := symbols(h)) and names.isdisjoint(used))
-    source = bundle(path, dirs, skip=skip.__contains__)
+    source = bundle(path, skip=skip.__contains__)
     if check(source).returncode == 0:
         return source
 
     print("Pruned code failed syntax check. Trying full bundle.", file=sys.stderr)
-    full = bundle(path, dirs)
+    full = bundle(path)
     result = check(full)
     if result.returncode:
         raise ValueError(result.stderr.decode(errors="replace"))

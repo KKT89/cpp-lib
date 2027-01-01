@@ -1,4 +1,7 @@
-import subprocess
+from contextlib import chdir
+from unittest.mock import patch
+
+import combine
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,12 +20,18 @@ class CombineTest(unittest.TestCase):
 
     def combine(self, source, *args, status=0):
         self.main.write_text(source, encoding="utf-8")
-        result = subprocess.run(
-            [str(Path(__file__).with_name("combine.py").resolve()), "--no-clipboard", *args],
-            cwd=self.root, capture_output=True,
-        )
-        self.assertEqual(result.returncode, status, result.stderr)
-        return self.output.read_text(encoding="utf-8")
+        with chdir(self.root), patch("sys.argv", ["combine", *args]), patch("combine.copy_to_clipboard") as copy:
+            self.assertEqual(combine.main(), status)
+        text = self.output.read_text(encoding="utf-8")
+        if status:
+            copy.assert_not_called()
+        else:
+            copy.assert_called_once_with(text)
+        return text
+
+    def test_custom_input(self):
+        self.main = self.root / "a.cpp"
+        self.assertIn("int main()", self.combine("int main() {}", "a.cpp"))
 
     def test_default(self):
         (self.root / "local.hpp").write_text("modint x;\n", encoding="utf-8")
@@ -34,7 +43,7 @@ class CombineTest(unittest.TestCase):
         self.assertNotIn("convolution.hpp", text)
 
     def test_category_and_explicit(self):
-        text = self.combine('#include "math/all"\n#include "math/crt.hpp"\nint main() { return is_prime(7); }', "--prune")
+        text = self.combine('#include "math/all"\n#include "math/crt.hpp"\nint main() { return is_prime(7); }')
         self.assertIn("crt.hpp", text)
         self.assertNotIn("factorize.hpp", text)
 
