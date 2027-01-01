@@ -82,5 +82,17 @@
     "title": "Convolution",
     "bundled_hash": "sha256:a57957630e55c754f5d5e3ebcde29193b461438f92fcfab8f40ab8a72d62e5c4",
     "verified_at": "2027-01-01T04:26:25+09:00"
+  },
+  "verify/atcoder/abc013_d_amida.cpp": {
+    "judge_url": "https://atcoder.jp/contests/abc013/tasks/abc013_4",
+    "title": "ABC013 D - 阿弥陀"
+  },
+  "verify/atcoder/abc377_e_permute_k_times_2.cpp": {
+    "judge_url": "https://atcoder.jp/contests/abc377/tasks/abc377_e",
+    "title": "ABC377 E - Permute K times 2"
+  },
+  "verify/atcoder/abc296_f_simultaneous_swap.cpp": {
+    "judge_url": "https://atcoder.jp/contests/abc296/tasks/abc296_f",
+    "title": "ABC296 F - Simultaneous Swap"
   }
 }

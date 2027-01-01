@@ -27,8 +27,10 @@ from _internal.docs_catalog import (
     build_note_nav,
     build_interface_sections,
     build_sub_library_sections,
+    check_sections,
     generate_library_index,
     generate_note_index,
+    insert_parent_library,
     mark_sub_library,
     scan_library_docs,
     scan_note_docs,
@@ -106,21 +108,17 @@ def generate() -> None:
         files[src_path] = path.read_bytes()
 
         # A library page gets its managed sections.
-        if src_path in interface_pages:
-            owner, selected = interface_pages[src_path]
-            sections = build_interface_sections(
-                owner, library_titles[owner], src_path, verify_map.get(owner, []), selected
-            )
-            files[src_path] = files[src_path].rstrip() + b"\n\n" + sections.encode("utf-8") + b"\n"
-            continue
         lib_header = src_path.removeprefix("library/").removesuffix(".md") + ".hpp"
-        if not (src_path.startswith("library/") and src_path.endswith(".md") and (INCLUDE_ROOT / lib_header).exists()):
+        if src_path in interface_pages:
+            parent_hpp, selected = interface_pages[src_path]
+            sections = build_interface_sections(parent_hpp, src_path, verify_map.get(parent_hpp, []), selected)
+        elif not (src_path.startswith("library/") and src_path.endswith(".md") and (INCLUDE_ROOT / lib_header).exists()):
             continue
-        parent_hpp = parent_of.get(lib_header)
-        if parent_hpp:
-            parent_title = library_titles.get(parent_hpp, parent_hpp)
-            sections = build_sub_library_sections(lib_header, src_path, parent_hpp, parent_title)
+        elif lib_header in parent_of:
+            parent_hpp = parent_of[lib_header]
+            sections = build_sub_library_sections(lib_header)
         else:
+            parent_hpp = None
             sections = build_library_sections(
                 lib_header,
                 src_path,
@@ -130,8 +128,15 @@ def generate() -> None:
             )
         markdown = files[src_path].decode("utf-8")
         if parent_hpp:
-            markdown = mark_sub_library(markdown)
-        files[src_path] = (markdown.rstrip() + "\n\n" + sections + "\n").encode("utf-8")
+            parent_title = library_titles.get(parent_hpp, parent_hpp)
+            markdown = insert_parent_library(markdown, parent_hpp, parent_title, src_path)
+            if lib_header in parent_of:
+                markdown = mark_sub_library(markdown)
+        page = (markdown.rstrip() + "\n\n" + sections).rstrip() + "\n"
+        errors = check_sections(src_path, page.splitlines(), source=False)
+        if errors:
+            raise ValueError("\n".join(errors))
+        files[src_path] = page.encode("utf-8")
 
     _sync_stage(files)
 
