@@ -66,7 +66,21 @@ parent: math/static_modint.hpp
 - `parent` には `include/` からの相対 hpp パスを書く。hpp 側でも親を include する。
 - hpp / md は親と同じカテゴリに置く。サブライブラリでも 2 階層より深くしない。
 - `parent` があると、スクリプトはそのページを親ページの `## Sub Libraries` に載せ、サブ側のページには `## Parent Library` を付ける。Library Top の一覧には、行を与えずに親の項目へリンクだけを添える。サイドバーには、そのページを開いているあいだだけ親のすぐ下に出す。verify ページでは、サブライブラリを直接 include していても親ライブラリ側へ集約する。
-- 分類に使う frontmatter は `parent:` だけである（`tags:` は使わない）。
+
+### アルゴリズムの独立ページ
+
+基本操作はライブラリ本体の md にまとめる。単独で探したいアルゴリズムは、同じカテゴリに md だけを置き、親の公開ヘッダを指定する。
+
+```yaml
+---
+library: permutation/permutation.hpp
+verify: verify/atcoder/abc013_d.cpp
+---
+```
+
+- `library:` には通常のライブラリを指定する。`parent:` との併用はできない。
+- Library Top と親の `## Algorithms` に掲載する。独立ページには親へのリンクと親の Bundled を載せる。
+- `verify:` は任意。親の Verify に登録済みのパスを空白区切りで指定する。省略すると独立ページの Verify を表示しない。
 
 ## 汎用ライブラリの設計方針
 
@@ -132,7 +146,7 @@ T ans = ex.query();   // 答えを取得
 - 先頭は `# タイトル`。タイトルの次に空行を入れ、概要文を書く。`docs.py` は概要文（サブライブラリを除く）を Library Top の一覧にも載せるので、その段落だけで何のライブラリか分かるように書く。
 - 基本的に `## Interface` を置き、使い方を短い C++ コードで示す。必要な場合のみ `## Notes` を追加する。
 - Interface の行末コメントは `//` の開始位置を揃える。同じコードブロック内で最も長いコード部分（コメントのない行も含める）を基準にし、その後ろに半角スペース 3 個を空けた列に置く。タブは使わない。コメントは短く、利用方法・計算量・前提を書く。
-- `## Code`、`## Bundled`、`## Verify`、`## Sub Libraries`、`## Parent Library` は `docs.py` が自動生成するため手で書かない。
+- `## Code`、`## Bundled`、`## Verify`、`## Sub Libraries`、`## Parent Library`、`## Algorithms`、`## Library` は `docs.py` が自動生成するため手で書かない。
 - 概要文・Notes・Interface のコメントでは受動態を避ける。
     - よい例: `整数の多重集合を管理し、XOR に関するクエリを高速に処理します。`
     - 避ける例: `整数の多重集合が管理され、XOR に関するクエリが処理されます。`

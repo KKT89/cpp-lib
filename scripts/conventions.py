@@ -14,12 +14,13 @@ import argparse
 import re
 from pathlib import Path
 
+from _internal.docs_catalog import algorithm_library
 from _internal.docs_common import read_meta
 from _internal.project_paths import DOCSRC_LIBRARY, INCLUDE_ROOT, ROOT, is_internal
 
 NAME_RE = re.compile(r"[a-z0-9_]+/[a-z0-9_]+")
 LOCAL_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
-GENERATED_HEADINGS = ("## Code", "## Bundled", "## Verify", "## Sub Libraries", "## Parent Library")
+GENERATED_HEADINGS = ("## Code", "## Bundled", "## Verify", "## Sub Libraries", "## Parent Library", "## Algorithms", "## Library")
 
 
 def _library_names(root: Path, suffix: str) -> set[str]:
@@ -37,7 +38,7 @@ def check_layout(hpps: set[str], mds: set[str]) -> list[str]:
             continue
         if name not in mds:
             errors.append(f"include/{name}.hpp: docsrc/library/{name}.md is missing")
-        if name not in hpps:
+        if name not in hpps and "library" not in read_meta(DOCSRC_LIBRARY / f"{name}.md"):
             errors.append(f"docsrc/library/{name}.md: include/{name}.hpp is missing")
     return errors
 
@@ -70,7 +71,15 @@ def check_doc(name: str) -> list[str]:
     lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
     errors: list[str] = []
 
-    parent = read_meta(ROOT / rel).get("parent")
+    meta = read_meta(ROOT / rel)
+    if "library" in meta:
+        try:
+            algorithm_library(name, meta)
+        except ValueError as error:
+            errors.append(str(error))
+        if "parent" in meta:
+            return errors
+    parent = meta.get("parent")
     if parent is not None:
         if is_internal(parent):
             errors.append(f"{rel}: an internal header cannot be a parent library")
@@ -111,7 +120,9 @@ def main() -> int:
 
     errors = check_layout(hpps, mds)
     for name in sorted(hpps & mds):
-        errors += check_header(name) + check_doc(name)
+        errors += check_header(name)
+    for name in sorted(mds):
+        errors += check_doc(name)
     for error in errors:
         print(error)
     return 1 if errors else 0

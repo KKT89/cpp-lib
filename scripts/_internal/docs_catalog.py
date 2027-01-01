@@ -30,6 +30,42 @@ def _relative_doc_link(from_doc_path: str, to_doc_path: str) -> str:
     return posixpath.relpath(to_doc_path, start=posixpath.dirname(from_doc_path))
 
 
+def algorithm_library(name: str, meta: dict[str, str]) -> str:
+    """Validate the owner of a headerless algorithm page."""
+    owner = meta["library"]
+    path = PurePosixPath(owner)
+    page = DOCSRC_LIBRARY / f"{name}.md"
+    if "parent" in meta or (INCLUDE_ROOT / f"{name}.hpp").exists():
+        raise ValueError(f"{page}: an algorithm cannot have a header or parent:")
+    if (len(path.parts) != 2 or path.parts[0] != name.split("/")[0]
+            or path.as_posix() != owner or path.suffix != ".hpp" or is_internal(owner)
+            or path.parts[0] == ".." or path.stem == "index"):
+        raise ValueError(f"{page}: expected a public library in the same category")
+    doc = DOCSRC / _doc_path_from_header(owner)
+    if not (INCLUDE_ROOT / owner).is_file() or not doc.is_file() or {"parent", "library"} & read_meta(doc).keys():
+        raise ValueError(f"{page}: library '{owner}' must be a top-level library")
+    return owner
+
+
+def build_algorithm_sections(owner: str, title: str, doc_path: str,
+                             verifies: list[DocEntry], selected: str) -> str:
+    link = _relative_doc_link(doc_path, _doc_path_from_header(owner))
+    lines = ["## Library", "", f"- [{title}]({link})", ""]
+    targets = set(selected.split())
+    if targets:
+        lines.extend(["## Verify", ""])
+        for label, path in verifies:
+            key = "verify/" + path.removesuffix(".md") + ".cpp"
+            if key in targets:
+                targets.remove(key)
+                lines.append(f"- [{label}](../../verify/{path})")
+        if targets:
+            raise ValueError(f"{doc_path}: not registered for {owner}: {sorted(targets)}")
+        lines.append("")
+    lines.extend(_bundled_section(owner))
+    return "\n".join(lines)
+
+
 def _code_sections(lib_header: str) -> list[str]:
     return [
         "## Code",
@@ -40,6 +76,12 @@ def _code_sections(lib_header: str) -> list[str]:
         f'--8<-- "include/{lib_header}"',
         "```",
         "",
+        *_bundled_section(lib_header),
+    ]
+
+
+def _bundled_section(lib_header: str) -> list[str]:
+    return [
         "## Bundled",
         "",
         "```cpp",
@@ -53,9 +95,16 @@ def build_library_sections(
     current_doc_path: str,
     verifies: list[tuple[str, str]],
     sub_libraries: list[SubLibEntry],
+    algorithms: list[DocEntry],
 ) -> str:
     """Build managed sections for a top-level library page."""
     lines: list[str] = []
+
+    if algorithms:
+        lines.extend(["## Algorithms", ""])
+        for title, doc_path in algorithms:
+            lines.append(f"- [{title}]({_relative_doc_link(current_doc_path, doc_path)})")
+        lines.append("")
 
     if sub_libraries:
         lines.extend(["## Sub Libraries", ""])
@@ -96,6 +145,7 @@ def scan_library_docs() -> tuple[
     dict[str, str],
     dict[str, list[SubLibEntry]],
     dict[str, str],
+    dict[str, tuple[str, str]],
 ]:
     """Scan docsrc/library/ for .md files.
 
@@ -104,11 +154,13 @@ def scan_library_docs() -> tuple[
         titles: hpp path -> title (all libraries including sub-libraries)
         sub_map: parent_hpp -> list of sub-library entries
         parent_of: sub_hpp -> parent_hpp
+        algorithms: doc path -> (owner header, selected verifies)
     """
     groups: dict[str, list[DocEntry]] = defaultdict(list)
     titles: dict[str, str] = {}
     sub_map: dict[str, list[SubLibEntry]] = defaultdict(list)
     parent_of: dict[str, str] = {}
+    algorithms: dict[str, tuple[str, str]] = {}
 
     for md_path in sorted(DOCSRC_LIBRARY.rglob("*.md")):
         rel = md_path.relative_to(DOCSRC_LIBRARY)
@@ -123,9 +175,13 @@ def scan_library_docs() -> tuple[
         title = read_title(md_path)
         doc_path = f"library/{rel.as_posix()}"
         hpp_key = rel.with_suffix(".hpp").as_posix()
-        titles[hpp_key] = title
-
         meta = read_meta(md_path)
+        if "library" in meta:
+            owner = algorithm_library(rel.with_suffix("").as_posix(), meta)
+            algorithms[doc_path] = (owner, meta.get("verify", ""))
+            groups[category_name].append((title, doc_path))
+            continue
+        titles[hpp_key] = title
         parent_hpp = meta.get("parent")
         if parent_hpp and is_internal(parent_hpp):
             raise ValueError(f"{md_path}: an internal header cannot be a parent library")
@@ -140,7 +196,7 @@ def scan_library_docs() -> tuple[
     for entries in sub_map.values():
         entries.sort(key=lambda entry: entry[0].casefold())
 
-    return sorted(groups.items()), titles, dict(sub_map), parent_of
+    return sorted(groups.items()), titles, dict(sub_map), parent_of, algorithms
 
 
 def mark_sub_library(markdown: str) -> str:
