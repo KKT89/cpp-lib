@@ -64,6 +64,9 @@ jobs:
           sed -i "s|^site_url: .*|&$PREVIEW_DIR/|" mkdocs.yml
           make docs
           find site -name '*.html' -exec sed -i 's|<head>|<head><meta name="robots" content="noindex">|' {} +
+          # Preview の更新後に古い CSS を再利用しないよう、ローカルの CSS にコミット SHA を付ける。
+          find site -name '*.html' -exec sed -E -i \
+            's#(<link rel="stylesheet" href="(\.{1,2}/|/|[[:alnum:]_-]+/)*css/[^"/?]+\.css)"#\1?v='"$HEAD_SHA"'"#g' {} +
           echo "$HEAD_SHA" > site/commit.txt
 
       - name: Prepare an empty site to remove the preview
