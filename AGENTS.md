@@ -83,6 +83,7 @@ verify: verify/atcoder/abc013_d.cpp
 - カテゴリと同名の公開ヘッダ（例 `permutation/permutation.hpp`）に独立ページがあるとき、Library Top のカテゴリ見出しから親ページにリンクする。親は一覧に重ねて載せず、サイドバーではカテゴリ先頭の「概要」に置く。
 - Library Top と親の `## Interface Pages` に掲載する。独立ページには親へのリンクを載せ、`Code` と `Bundled` は親ページにまとめる。
 - `verify:` は任意。親の Verify に登録済みのパスを空白区切りで指定する。省略すると独立ページの Verify を表示しない。
+- Verify ページの Target Library は親ごとに 1 行とし、同じ問題を指定した独立ページを `親 › 操作 A・操作 B` の形で並べる。
 
 ## 汎用ライブラリの設計方針
 
