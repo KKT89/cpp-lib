@@ -2,7 +2,7 @@
 library: permutation/permutation.hpp
 ---
 
-# 置換の累乗
+# 累乗
 
 サイクル分解を用いた置換の $k$ 乗の計算
 
