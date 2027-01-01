@@ -15,7 +15,7 @@ $ uv run scripts/docs.py serve
 
 ### プレビュー
 
-GitHub Actions がビルドごとに新しい URL を PR にコメントします。更新後はコメントのリンクを開き直してください。固定の入口 `https://kkt89.github.io/cpp-lib/pr-preview/pr-<番号>/` からも最新版に移動できます。公開するのは各 PR の最新版のみで、PR を閉じると削除します。
+PR コメントのリンクから最新のプレビューを開けます。
 
 ### 開発用スクリプト
 
