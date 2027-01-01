@@ -42,14 +42,14 @@
     "title": "ABC458 D - Chalkboard Median"
   },
   "verify/library_checker/primality_test.cpp": {
-    "bundled_hash": "sha256:2d508204c1e5d80a85301362fc4b84e93cdc0dd9bfa204d76ff050aa6588291a",
-    "verified_at": "2026-12-30T15:46:41+09:00",
+    "bundled_hash": "sha256:61c9cc7fa200ef769fbffcba416c8123235101ccba922cbafaf0b59095771c50",
+    "verified_at": "2027-01-01T03:42:02+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/primality_test",
     "title": "Primality Test"
   },
   "verify/library_checker/factorize.cpp": {
-    "bundled_hash": "sha256:f55dc4af032ecbee61b1ba6225c30dc8649f5ce7256cd5eb6a05f23b90849a83",
-    "verified_at": "2026-12-30T15:46:41+09:00",
+    "bundled_hash": "sha256:f7d5ca6fcd61992c5c91df6276ae7f8ecab7a556bd2f4464d06e778c0181975e",
+    "verified_at": "2027-01-01T03:42:02+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/factorize",
     "title": "Factorize"
   },
@@ -70,5 +70,17 @@
     "verified_at": "2026-10-12T14:54:42+09:00",
     "judge_url": "https://judge.yosupo.jp/problem/point_add_rectangle_sum",
     "title": "Point Add Rectangle Sum"
+  },
+  "verify/library_checker/primitive_root.cpp": {
+    "judge_url": "https://judge.yosupo.jp/problem/primitive_root",
+    "title": "Primitive Root",
+    "bundled_hash": "sha256:23cff78d166babb36bbd1b86e65af9eba6061e28490742a3cee3379d347ed7d4",
+    "verified_at": "2027-01-01T03:42:02+09:00"
+  },
+  "verify/library_checker/convolution_mod.cpp": {
+    "judge_url": "https://judge.yosupo.jp/problem/convolution_mod",
+    "title": "Convolution",
+    "bundled_hash": "sha256:a57957630e55c754f5d5e3ebcde29193b461438f92fcfab8f40ab8a72d62e5c4",
+    "verified_at": "2027-01-01T04:26:25+09:00"
   }
 }

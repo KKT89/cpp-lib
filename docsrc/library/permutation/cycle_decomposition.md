@@ -1,17 +1,22 @@
-# 巡回分解
+---
+library: permutation/permutation.hpp
+---
 
-置換を互いに素な巡回置換に分解し、各サイクルの要素や長さを求めます
+# サイクル分解
+
+固定点を含む順列のサイクル分解
 
 ## Interface
 
 ```cpp
-vector<int> p = {2, 1, 3, 0};
-auto cycles = cycle_decomposition(p);   // {{0, 2, 3}, {1}}
-auto lengths = cycle_lengths(p);        // {3, 1}
+auto cycles = p.cycles();   // vector<vector<int>>, O(n)
 ```
 
 ## Notes
 
-- 長さ $n$ の配列 `p` に $0$ から $n-1$ までの整数を 1 回ずつ指定します。`p[i]` は $i$ の移動先です。
-- 各サイクルは最小の要素から始め、移動先を順にたどります。サイクルは先頭の要素の昇順に並べ、固定点も長さ $1$ のサイクルとして含めます。
-- どちらの関数も時間計算量・空間計算量は $O(n)$ です。
+各サイクルは最小の要素から始め、移動先を順にたどります。サイクルは先頭の要素の昇順に並びます。
+
+```cpp
+Permutation p = {2, 1, 3, 0};
+auto cycles = p.cycles();   // {{0, 2, 3}, {1}}
+```
