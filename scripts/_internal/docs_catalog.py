@@ -54,10 +54,19 @@ def interface_owner(name: str, meta: dict[str, str]) -> str:
     return owner
 
 
-def build_interface_sections(owner: str, title: str, doc_path: str,
-                             verifies: list[DocEntry], selected: str) -> str:
+def _parent_section(owner: str, title: str, doc_path: str) -> list[str]:
     link = _relative_doc_link(doc_path, _doc_path_from_header(owner))
-    lines = ["## Library", "", f"- [{title}]({link})", ""]
+    return ["## Parent Library", "", f"- [{title}]({link})", ""]
+
+
+def build_interface_sections(
+    owner: str,
+    title: str,
+    doc_path: str,
+    verifies: list[DocEntry],
+    selected: str,
+) -> str:
+    lines = _parent_section(owner, title, doc_path)
     targets = set(selected.split())
     if targets:
         lines.extend(["## Verify", ""])
@@ -107,15 +116,15 @@ def build_library_sections(
     """Build managed sections for a top-level library page."""
     lines: list[str] = []
 
-    if interface_pages:
-        lines.extend(["## Interface Pages", ""])
-        for title, doc_path in interface_pages:
-            lines.append(f"- [{title}]({_relative_doc_link(current_doc_path, doc_path)})")
-        lines.append("")
-
     if sub_libraries:
         lines.extend(["## Sub Libraries", ""])
         for title, doc_path, _ in sub_libraries:
+            lines.append(f"- [{title}]({_relative_doc_link(current_doc_path, doc_path)})")
+        lines.append("")
+
+    if interface_pages:
+        lines.extend(["## Interface Pages", ""])
+        for title, doc_path in interface_pages:
             lines.append(f"- [{title}]({_relative_doc_link(current_doc_path, doc_path)})")
         lines.append("")
 
@@ -136,14 +145,8 @@ def build_sub_library_sections(
     parent_title: str,
 ) -> str:
     """Build managed sections for a sub-library page."""
-    parent_doc_path = _doc_path_from_header(parent_hpp)
-    lines = [
-        "## Parent Library",
-        "",
-        f"- [{parent_title}]({_relative_doc_link(current_doc_path, parent_doc_path)})",
-        "",
-        *_code_sections(lib_header),
-    ]
+    lines = _parent_section(parent_hpp, parent_title, current_doc_path)
+    lines.extend(_code_sections(lib_header))
     return "\n".join(lines)
 
 
