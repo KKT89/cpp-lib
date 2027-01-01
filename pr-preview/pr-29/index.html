@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>PR Preview</title>
+<p>最新のプレビューに移動します。</p>
+<script>
+  async function openPreview() {
+    const response = await fetch("latest.txt?v=" + Date.now(), { cache: "no-store" });
+    const build = (await response.text()).trim();
+    if (!response.ok || !/^\d+-\d+$/.test(build)) throw new Error("Invalid preview");
+    location.replace(build + "/library/");
+  }
+  openPreview().catch(() => {
+    document.querySelector("p").textContent = "プレビューを取得できませんでした。PR のコメントから開き直してください。";
+  });
+</script>
+</html>
