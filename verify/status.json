@@ -85,14 +85,20 @@
   },
   "verify/atcoder/abc013_d_amida.cpp": {
     "judge_url": "https://atcoder.jp/contests/abc013/tasks/abc013_4",
-    "title": "ABC013 D - 阿弥陀"
+    "title": "ABC013 D - 阿弥陀",
+    "bundled_hash": "sha256:ec1a785318244b6f816586c7bb76e10bb6bdd3e6f3e0704fe27e215312189f1e",
+    "verified_at": "2027-01-01T18:22:33+09:00"
   },
   "verify/atcoder/abc377_e_permute_k_times_2.cpp": {
     "judge_url": "https://atcoder.jp/contests/abc377/tasks/abc377_e",
-    "title": "ABC377 E - Permute K times 2"
+    "title": "ABC377 E - Permute K times 2",
+    "bundled_hash": "sha256:2f8d7b3f89490984cc0546cefa1d2a3df90aa36fa485a91b082d8034181c98d8",
+    "verified_at": "2027-01-01T18:22:33+09:00"
   },
   "verify/atcoder/abc296_f_simultaneous_swap.cpp": {
     "judge_url": "https://atcoder.jp/contests/abc296/tasks/abc296_f",
-    "title": "ABC296 F - Simultaneous Swap"
+    "title": "ABC296 F - Simultaneous Swap",
+    "bundled_hash": "sha256:ac1e54ff60133ca352cc3c0133f2d20e7ab95d57082339556ff767b2b44b3f81",
+    "verified_at": "2027-01-01T18:22:33+09:00"
   }
 }
