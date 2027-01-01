@@ -49,6 +49,15 @@
         <loc>https://kkt89.github.io/cpp-lib/library/math/static_modint_998244353/</loc>
       </url>
       <url>
+        <loc>https://kkt89.github.io/cpp-lib/library/permutation/cycle_decomposition/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/library/permutation/permutation/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/library/permutation/permutation_power/</loc>
+      </url>
+      <url>
         <loc>https://kkt89.github.io/cpp-lib/library/polynomial/convolution/</loc>
       </url>
       <url>
@@ -110,6 +119,15 @@
       </url>
       <url>
         <loc>https://kkt89.github.io/cpp-lib/verify/aizu/aoj_3327_beam_beam_beam/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/verify/atcoder/abc013_d_amida/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/verify/atcoder/abc296_f_simultaneous_swap/</loc>
+      </url>
+      <url>
+        <loc>https://kkt89.github.io/cpp-lib/verify/atcoder/abc377_e_permute_k_times_2/</loc>
       </url>
       <url>
         <loc>https://kkt89.github.io/cpp-lib/verify/atcoder/abc451_g_minimum_xor_walk/</loc>
