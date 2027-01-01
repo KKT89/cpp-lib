@@ -47,12 +47,15 @@ class CombineTest(unittest.TestCase):
         self.assertIn("crt.hpp", text)
         self.assertNotIn("factorize.hpp", text)
 
-    def test_full_and_fallback(self):
+    def test_syntax_failure_preserves_output(self):
         source = '#include "all"\n#define JOIN(a,b) a##b\nJOIN(Union,Find) uf(2);'
         full = self.combine(source, "--full")
         self.assertEqual(full, bundle(self.main, [INCLUDE_ROOT]))
-        self.assertEqual(self.combine(source), full)
-        self.assertEqual(self.combine(source + "\n#error invalid", status=1), full)
+        self.output.write_text("previous", encoding="utf-8")
+        with patch("sys.stderr") as stderr:
+            self.assertEqual(self.combine(source, status=1), "previous")
+            self.assertIn("--full", str(stderr.write.call_args_list))
+        self.assertEqual(self.combine(source + "\n#error invalid", status=1), "previous")
 
 
 if __name__ == "__main__":

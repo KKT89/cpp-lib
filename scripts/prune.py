@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 from bundle_header import _expanded, bundle
 
@@ -49,12 +48,8 @@ def submission(path: Path) -> str:
     used = set(re.findall(r"\w+", "\n".join(line for kind, line in lines if kind == "code")))
     skip = frozenset(h for h in headers if (names := symbols(h)) and names.isdisjoint(used))
     source = bundle(path, skip=skip.__contains__)
-    if check(source).returncode == 0:
-        return source
-
-    print("Pruned code failed syntax check. Trying full bundle.", file=sys.stderr)
-    full = bundle(path)
-    result = check(full)
+    result = check(source)
     if result.returncode:
-        raise ValueError(result.stderr.decode(errors="replace"))
-    return full
+        error = result.stderr.decode(errors="replace").rstrip()
+        raise ValueError(f"{error}\nSyntax check failed. Use --full to expand all headers.")
+    return source
