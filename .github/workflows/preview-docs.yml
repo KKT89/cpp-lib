@@ -70,8 +70,6 @@ jobs:
           # PR ごとにディレクトリ全体を置き換え、過去のビルドを残さない。
           mkdir preview
           mv site "preview/$build"
-          echo "$build" > preview/latest.txt
-          cp .github/preview-index.html preview/index.html
 
       - name: Prepare an empty site to remove the preview
         if: github.event.action == 'closed'
