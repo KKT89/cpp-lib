@@ -120,8 +120,6 @@ def build_interface_sections(owner: str, doc_path: str, verifies: list[DocEntry]
                 lines.append(f"- [{label}](../../verify/{path})")
         if targets:
             raise ValueError(f"{doc_path}: not registered for {owner}: {sorted(targets)}")
-        lines.append("")
-    lines.extend(_bundled_section(owner))
     return "\n".join(lines)
 
 
@@ -135,12 +133,6 @@ def _code_sections(lib_header: str) -> list[str]:
         f'--8<-- "include/{lib_header}"',
         "```",
         "",
-        *_bundled_section(lib_header),
-    ]
-
-
-def _bundled_section(lib_header: str) -> list[str]:
-    return [
         "## Bundled",
         "",
         "```cpp",

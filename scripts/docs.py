@@ -132,7 +132,7 @@ def generate() -> None:
             markdown = insert_parent_library(markdown, parent_hpp, parent_title, src_path)
             if lib_header in parent_of:
                 markdown = mark_sub_library(markdown)
-        page = markdown.rstrip() + "\n\n" + sections + "\n"
+        page = (markdown.rstrip() + "\n\n" + sections).rstrip() + "\n"
         errors = check_sections(src_path, page.splitlines(), source=False)
         if errors:
             raise ValueError("\n".join(errors))
