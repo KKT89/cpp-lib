@@ -9,9 +9,8 @@ from pathlib import Path
 
 from bundle_header import bundle
 from generate_all import generate_all
-
-LIB_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_INCLUDE_DIR = LIB_ROOT / "include"
+from _internal.project_paths import INCLUDE_ROOT
+from prune import submission
 
 
 def copy_to_clipboard(text: str) -> bool:
@@ -37,7 +36,7 @@ def copy_to_clipboard(text: str) -> bool:
     return False
 
 
-def main() -> int:
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Bundle main.cpp with cpp-lib headers for submission."
     )
@@ -66,17 +65,27 @@ def main() -> int:
         default=[],
         help="additional include directories (repeatable)",
     )
-    args = parser.parse_args()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--full", action="store_true", help="expand all headers without a syntax check")
+    mode.add_argument("--prune", dest="full", action="store_false", help="trim umbrella includes (default)")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
 
     try:
+        if args.input.resolve() == args.output.resolve():
+            raise ValueError("input and output must differ")
         generate_all()
-        text = bundle(args.input, [DEFAULT_INCLUDE_DIR, *args.include_dir])
-    except FileNotFoundError as e:
-        print(f"input not found: {e}", file=sys.stderr)
+        build = bundle if args.full else submission
+        text = build(args.input, [INCLUDE_ROOT, *args.include_dir])
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(text, encoding="utf-8")
+    except (OSError, ValueError) as e:
+        print(e, file=sys.stderr)
         return 1
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(text, encoding="utf-8")
     print(f"Bundled: {args.input} -> {args.output}")
 
     if not args.no_clipboard:
