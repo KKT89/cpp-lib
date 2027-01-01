@@ -15,7 +15,7 @@ $ uv run scripts/docs.py serve
 
 ### プレビュー
 
-pull request を作ると、GitHub Actions がその内容のサイトを `https://kkt89.github.io/cpp-lib/pr-preview/pr-<番号>/` に公開し、URL を PR にコメントします。PR を閉じると削除します。
+PR コメントのリンクから最新のプレビューを開けます。
 
 ### 開発用スクリプト
 

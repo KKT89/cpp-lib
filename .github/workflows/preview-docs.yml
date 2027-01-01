@@ -60,21 +60,26 @@ jobs:
       - name: Build preview
         if: github.event.action != 'closed'
         run: |
-          # instant navigation のために site_url を公開先に合わせる
-          sed -i "s|^site_url: .*|&$PREVIEW_DIR/|" mkdocs.yml
+          # 再実行も含め、HTML と依存ファイルを毎回新しい URL で配信する。
+          build="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          sed -i "s|^site_url: .*|&$PREVIEW_DIR/$build/|" mkdocs.yml
           make docs
           find site -name '*.html' -exec sed -i 's|<head>|<head><meta name="robots" content="noindex">|' {} +
           echo "$HEAD_SHA" > site/commit.txt
 
+          # PR ごとにディレクトリ全体を置き換え、過去のビルドを残さない。
+          mkdir preview
+          mv site "preview/$build"
+
       - name: Prepare an empty site to remove the preview
         if: github.event.action == 'closed'
-        run: mkdir site
+        run: mkdir preview
 
       - name: Deploy to gh-pages
         id: deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: site
+          folder: preview
           branch: gh-pages
           target-folder: ${{ env.PREVIEW_DIR }}
           force: false
