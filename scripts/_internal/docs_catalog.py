@@ -4,13 +4,20 @@ import posixpath
 import re
 from collections import defaultdict
 from pathlib import PurePosixPath
+from typing import NamedTuple
 
 from .docs_common import GENERATED_COMMENT, read_meta, read_summary, read_title, write_if_changed
 from .project_paths import DOCSRC, DOCSRC_LIBRARY, DOCSRC_NOTE, INCLUDE_ROOT, is_internal
 
 type DocEntry = tuple[str, str]
-type GroupedDocEntries = list[tuple[str, list[DocEntry]]]
 type SubLibEntry = tuple[str, str, str]  # (title, doc_path, sub_hpp)
+
+
+class LibraryGroup(NamedTuple):
+    title: str
+    overview: str | None
+    entries: list[DocEntry]
+
 
 SUB_LIBRARY_ICON = "lucide/corner-down-right"  # the sidebar shows it before the title of a sub-library
 
@@ -30,6 +37,42 @@ def _relative_doc_link(from_doc_path: str, to_doc_path: str) -> str:
     return posixpath.relpath(to_doc_path, start=posixpath.dirname(from_doc_path))
 
 
+def interface_owner(name: str, meta: dict[str, str]) -> str:
+    """Validate the owner of a headerless interface page."""
+    owner = meta["library"]
+    path = PurePosixPath(owner)
+    page = DOCSRC_LIBRARY / f"{name}.md"
+    if "parent" in meta or (INCLUDE_ROOT / f"{name}.hpp").exists():
+        raise ValueError(f"{page}: an interface page cannot have a header or parent:")
+    if (len(path.parts) != 2 or path.parts[0] != name.split("/")[0]
+            or path.as_posix() != owner or path.suffix != ".hpp" or is_internal(owner)
+            or path.parts[0] == ".." or path.stem == "index"):
+        raise ValueError(f"{page}: expected a public library in the same category")
+    doc = DOCSRC / _doc_path_from_header(owner)
+    if not (INCLUDE_ROOT / owner).is_file() or not doc.is_file() or {"parent", "library"} & read_meta(doc).keys():
+        raise ValueError(f"{page}: library '{owner}' must be a top-level library")
+    return owner
+
+
+def build_interface_sections(owner: str, title: str, doc_path: str,
+                             verifies: list[DocEntry], selected: str) -> str:
+    link = _relative_doc_link(doc_path, _doc_path_from_header(owner))
+    lines = ["## Library", "", f"- [{title}]({link})", ""]
+    targets = set(selected.split())
+    if targets:
+        lines.extend(["## Verify", ""])
+        for label, path in verifies:
+            key = "verify/" + path.removesuffix(".md") + ".cpp"
+            if key in targets:
+                targets.remove(key)
+                lines.append(f"- [{label}](../../verify/{path})")
+        if targets:
+            raise ValueError(f"{doc_path}: not registered for {owner}: {sorted(targets)}")
+        lines.append("")
+    lines.extend(_bundled_section(owner))
+    return "\n".join(lines)
+
+
 def _code_sections(lib_header: str) -> list[str]:
     return [
         "## Code",
@@ -40,6 +83,12 @@ def _code_sections(lib_header: str) -> list[str]:
         f'--8<-- "include/{lib_header}"',
         "```",
         "",
+        *_bundled_section(lib_header),
+    ]
+
+
+def _bundled_section(lib_header: str) -> list[str]:
+    return [
         "## Bundled",
         "",
         "```cpp",
@@ -53,9 +102,16 @@ def build_library_sections(
     current_doc_path: str,
     verifies: list[tuple[str, str]],
     sub_libraries: list[SubLibEntry],
+    interface_pages: list[DocEntry],
 ) -> str:
     """Build managed sections for a top-level library page."""
     lines: list[str] = []
+
+    if interface_pages:
+        lines.extend(["## Interface Pages", ""])
+        for title, doc_path in interface_pages:
+            lines.append(f"- [{title}]({_relative_doc_link(current_doc_path, doc_path)})")
+        lines.append("")
 
     if sub_libraries:
         lines.extend(["## Sub Libraries", ""])
@@ -92,10 +148,11 @@ def build_sub_library_sections(
 
 
 def scan_library_docs() -> tuple[
-    GroupedDocEntries,
+    list[LibraryGroup],
     dict[str, str],
     dict[str, list[SubLibEntry]],
     dict[str, str],
+    dict[str, tuple[str, str]],
 ]:
     """Scan docsrc/library/ for .md files.
 
@@ -104,11 +161,13 @@ def scan_library_docs() -> tuple[
         titles: hpp path -> title (all libraries including sub-libraries)
         sub_map: parent_hpp -> list of sub-library entries
         parent_of: sub_hpp -> parent_hpp
+        interface_pages: doc path -> (owner header, selected verifies)
     """
     groups: dict[str, list[DocEntry]] = defaultdict(list)
     titles: dict[str, str] = {}
     sub_map: dict[str, list[SubLibEntry]] = defaultdict(list)
     parent_of: dict[str, str] = {}
+    interface_pages: dict[str, tuple[str, str]] = {}
 
     for md_path in sorted(DOCSRC_LIBRARY.rglob("*.md")):
         rel = md_path.relative_to(DOCSRC_LIBRARY)
@@ -123,9 +182,13 @@ def scan_library_docs() -> tuple[
         title = read_title(md_path)
         doc_path = f"library/{rel.as_posix()}"
         hpp_key = rel.with_suffix(".hpp").as_posix()
-        titles[hpp_key] = title
-
         meta = read_meta(md_path)
+        if "library" in meta:
+            owner = interface_owner(rel.with_suffix("").as_posix(), meta)
+            interface_pages[doc_path] = (owner, meta.get("verify", ""))
+            groups[category_name].append((title, doc_path))
+            continue
+        titles[hpp_key] = title
         parent_hpp = meta.get("parent")
         if parent_hpp and is_internal(parent_hpp):
             raise ValueError(f"{md_path}: an internal header cannot be a parent library")
@@ -135,12 +198,26 @@ def scan_library_docs() -> tuple[
         else:
             groups[category_name].append((title, doc_path))
 
-    for entries in groups.values():
+    overviews = {
+        _doc_path_from_header(owner)
+        for owner, _ in interface_pages.values()
+        if PurePosixPath(owner).parent.name == PurePosixPath(owner).stem
+    }
+    catalog = []
+    for category, entries in sorted(groups.items()):
+        # Only promote the category's namesake when it actually owns interface pages.
+        overview = None
+        for title, path in entries:
+            if path in overviews:
+                category, overview = title, path
+                break
+        entries = [(title, path) for title, path in entries if path != overview]
         entries.sort(key=lambda entry: entry[0].casefold())
+        catalog.append(LibraryGroup(category, overview, entries))
     for entries in sub_map.values():
         entries.sort(key=lambda entry: entry[0].casefold())
 
-    return sorted(groups.items()), titles, dict(sub_map), parent_of
+    return catalog, titles, dict(sub_map), parent_of, interface_pages
 
 
 def mark_sub_library(markdown: str) -> str:
@@ -149,11 +226,15 @@ def mark_sub_library(markdown: str) -> str:
     return f"{opening}\nicon: {SUB_LIBRARY_ICON}\n{rest}"
 
 
-def build_library_nav(groups: GroupedDocEntries, sub_map: dict[str, list[SubLibEntry]]) -> list:
+def build_library_nav(groups: list[LibraryGroup], sub_map: dict[str, list[SubLibEntry]]) -> list:
     """Build the nav of the Library tab: one flat section per category, each sub-library right after its parent."""
     nav: list = [{"Library Top": "library/index.md"}]
-    for category_name, entries in groups:
+    for category_name, overview, entries in groups:
         items: list = []
+        if overview:
+            items.append({"概要": overview})
+            for sub_title, sub_path, _ in sub_map.get(_header_from_doc_path(overview), []):
+                items.append({sub_title: sub_path})
         for title, doc_path in entries:
             items.append({title: doc_path})
             for sub_title, sub_doc_path, _ in sub_map.get(_header_from_doc_path(doc_path), []):
@@ -177,16 +258,23 @@ def _index_item(title: str, doc_path: str, subs: list[SubLibEntry]) -> list[str]
     return lines
 
 
-def generate_library_index(groups: GroupedDocEntries, sub_map: dict[str, list[SubLibEntry]]) -> None:
+def generate_library_index(groups: list[LibraryGroup], sub_map: dict[str, list[SubLibEntry]]) -> None:
     lines = [
         "# Library Top",
         "",
         GENERATED_COMMENT,
         "",
     ]
-    for category_name, entries in groups:
+    for category_name, overview, entries in groups:
         # css/index.css lays out the lists in .library-index; a sub-library is a link nested in its parent.
-        lines.extend([f"## {category_name}", "", '<div class="library-index" markdown>', ""])
+        heading = _index_link(category_name, overview) if overview else category_name
+        lines.extend([f"## {heading}", ""])
+        if overview:
+            subs = sub_map.get(_header_from_doc_path(overview), [])
+            if subs:
+                lines.extend(f"- {_index_link(title, path)}" for title, path, _ in subs)
+                lines.append("")
+        lines.extend(['<div class="library-index" markdown>', ""])
         for title, doc_path in entries:
             lines.extend(_index_item(title, doc_path, sub_map.get(_header_from_doc_path(doc_path), [])))
         lines.extend(["</div>", ""])
