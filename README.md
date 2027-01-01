@@ -2,13 +2,6 @@
 
 [![pages](https://img.shields.io/badge/pages-GitHub%20Pages-blue)](https://kkt89.github.io/cpp-lib/)
 
-## 一括 include
-
-```cpp
-#include "math/all"  // 数学
-#include "all"       // 全カテゴリ
-```
-
 ## リファレンス生成方法
 
 [Zensical](https://zensical.org/) を用いて作成しています。
@@ -46,10 +39,12 @@ add_executable(main main.cpp)
 target_link_libraries(main PRIVATE cpplib)
 ```
 
-## ライブラリの追加・編集
+### 一括 include
 
-規約は [`AGENTS.md`](AGENTS.md) にあります。`make check` で規約を検査できます。
-PR では GitHub Actions が、clang-tidy と verify のコンパイルを加えて実行します。
+```cpp
+#include "math/all"  // 数学
+#include "all"       // 全カテゴリ
+```
 
 ## Verify
 
