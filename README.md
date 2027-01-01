@@ -65,3 +65,7 @@ uv run scripts/verify.py add main.cpp \
 ### 検証
 
 main に push すると、stale な verify があるときは GitHub Actions が `verify/status.json` を更新する PR を作ります。AC を確認したらマージします。
+
+## ライセンス
+
+このリポジトリのソースコードは [0BSD](LICENSE) で公開しています。
