@@ -14,7 +14,7 @@ int main() {
     Permutation p(n);
     for (int& x : p) {
         cin >> x;
-        --x;
+        x -= 1;
     }
 
     using modint = dynamic_modint<0>;

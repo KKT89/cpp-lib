@@ -13,11 +13,13 @@ int main() {
     vector<int> count_a(n), count_b(n);
     for (int& x : a) {
         cin >> x;
-        count_a[--x] += 1;
+        x -= 1;
+        count_a[x] += 1;
     }
     for (int& x : b) {
         cin >> x;
-        count_b[--x] += 1;
+        x -= 1;
+        count_b[x] += 1;
     }
 
     if (count_a != count_b) {
