@@ -9,9 +9,7 @@ from pathlib import Path
 
 from bundle_header import bundle
 from generate_all import generate_all
-
-LIB_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_INCLUDE_DIR = LIB_ROOT / "include"
+from prune import submission
 
 
 def copy_to_clipboard(text: str) -> bool:
@@ -37,9 +35,9 @@ def copy_to_clipboard(text: str) -> bool:
     return False
 
 
-def main() -> int:
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Bundle main.cpp with cpp-lib headers for submission."
+        description="Write submit.cpp and copy it to the clipboard. Trim umbrella includes by default."
     )
     parser.add_argument(
         "input",
@@ -48,42 +46,31 @@ def main() -> int:
         default=Path("main.cpp"),
         help="entry .cpp file (default: main.cpp)",
     )
-    parser.add_argument(
-        "-o", "--output",
-        type=Path,
-        default=Path("submit.cpp"),
-        help="output bundled file (default: submit.cpp)",
-    )
-    parser.add_argument(
-        "--no-clipboard",
-        action="store_true",
-        help="skip copying result to clipboard",
-    )
-    parser.add_argument(
-        "--include-dir",
-        action="append",
-        type=Path,
-        default=[],
-        help="additional include directories (repeatable)",
-    )
-    args = parser.parse_args()
+    parser.add_argument("--full", action="store_true", help="expand all headers without a syntax check")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    output = Path("submit.cpp")
 
     try:
+        if args.input.resolve() == output.resolve():
+            raise ValueError("input and output must differ")
         generate_all()
-        text = bundle(args.input, [DEFAULT_INCLUDE_DIR, *args.include_dir])
-    except FileNotFoundError as e:
-        print(f"input not found: {e}", file=sys.stderr)
+        build = bundle if args.full else submission
+        text = build(args.input)
+        output.write_text(text, encoding="utf-8")
+    except (OSError, ValueError) as e:
+        print(e, file=sys.stderr)
         return 1
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(text, encoding="utf-8")
-    print(f"Bundled: {args.input} -> {args.output}")
+    print(f"Bundled: {args.input} -> {output}")
 
-    if not args.no_clipboard:
-        if copy_to_clipboard(text):
-            print("Copied to clipboard.")
-        else:
-            print("(clipboard unavailable)", file=sys.stderr)
+    if copy_to_clipboard(text):
+        print("Copied to clipboard.")
+    else:
+        print("(clipboard unavailable)", file=sys.stderr)
 
     return 0
 

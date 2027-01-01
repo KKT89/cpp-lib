@@ -46,6 +46,8 @@ target_link_libraries(main PRIVATE cpplib)
 #include "all"       // 全カテゴリ
 ```
 
+サブライブラリは一括 include に含めません。必要なものを個別に include してください。
+
 ## Verify
 
 ジャッジへの提出は手動です。ドキュメント生成時に、登録済みコードと依存ライブラリの変更を検出します。

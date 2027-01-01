@@ -37,14 +37,18 @@ tidy:
 		printf '%s\n' "$$out" | grep -v -e 'Processing file' -e 'warnings generated' -e '^$$'; exit $$status
 
 # 各ヘッダを単体で include できる。
-# 全ヘッダを 2 回ずつ、2 つの翻訳単位から include してリンクできる（include guard、名前の衝突、inline の付け忘れ）。
+# 通常のライブラリと内部ヘッダに、サブライブラリを 1 つずつ加えて検査する。
+# 各ヘッダを 2 回ずつ、2 つの翻訳単位から include してリンクできる。
 compile: generate-all
 	@printf '%s\n' $(LIBRARIES) | xargs -P 4 -I {} $(CXX) $(CXXFLAGS) -fsyntax-only -x c++ -include {} /dev/null
-	@tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
-		printf '#include "%s"\n' $(LIBRARIES) $(LIBRARIES) > "$$tmp/all.hpp" && \
-		printf '#include "all.hpp"\n' > "$$tmp/a.cpp" && \
-		printf '#include "all.hpp"\nint main() {}\n' > "$$tmp/b.cpp" && \
-		$(CXX) $(CXXFLAGS) -I "$$tmp" "$$tmp/a.cpp" "$$tmp/b.cpp" -o "$$tmp/a.out"
+	@set -e; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	subs=$$(uv run scripts/generate_all.py --list-subs); \
+	printf '#include "check.hpp"\n#include "check.hpp"\n' > "$$tmp/a.cpp"; \
+	printf '#include "check.hpp"\n#include "check.hpp"\nint main() {}\n' > "$$tmp/b.cpp"; \
+	for sub in "" $$subs; do \
+		printf '#include "%s"\n' all $(patsubst include/%,%,$(wildcard include/internal/*.hpp)) $$sub > "$$tmp/check.hpp"; \
+		$(CXX) $(CXXFLAGS) "$$tmp/a.cpp" "$$tmp/b.cpp" -o "$$tmp/a.out"; \
+	done
 
 # verify のコードをコンパイルできる（ライブラリのテンプレートを実体化する）
 compile-verify: generate-all

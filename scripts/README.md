@@ -9,7 +9,7 @@
 - `verify.py`
   Verify コードを登録し、AC 後に検証状況を更新します。
 - `combine.py`
-  提出用の `submit.cpp` を生成し、必要ならクリップボードへコピーします。
+  提出用コードを生成します。
 
 ## `verify.py`
 
@@ -36,6 +36,18 @@ uv run scripts/verify.py mark --stale
 ```shell
 uv run scripts/verify.py stale
 ```
+
+## `combine.py`
+
+提出用の `submit.cpp` を生成し、クリップボードにコピーします。
+
+```shell
+./cpp-lib/scripts/combine.py
+./cpp-lib/scripts/combine.py a.cpp
+./cpp-lib/scripts/combine.py --full
+```
+
+入力の既定値は `main.cpp` です。一括 include は必要なヘッダに絞り、`--full` ですべて展開します。
 
 ## 内部処理
 
