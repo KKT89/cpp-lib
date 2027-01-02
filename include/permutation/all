@@ -1,3 +1,4 @@
 #pragma once
 
 #include "permutation/permutation.hpp"
+#include "permutation/weighted_cycle_sums.hpp"
