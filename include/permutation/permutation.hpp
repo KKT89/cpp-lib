@@ -45,6 +45,16 @@ struct Permutation : std::vector<int> {
         return res;
     }
 
+    std::vector<std::pair<int, int>> sorting_swaps() const {
+        std::vector<std::pair<int, int>> res;
+        for (const auto& cycle : cycles()) {
+            for (int i = 1; i < int(cycle.size()); i += 1) {
+                res.emplace_back(cycle[0], cycle[i]);
+            }
+        }
+        return res;
+    }
+
     int sign() const { return (size() - cycles().size()) % 2 ? -1 : 1; }
 
     Permutation pow(long long k) const {
